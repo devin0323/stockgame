@@ -1,0 +1,5145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我要成為mama首富</title>
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結） -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-panel: #101726;
+      --bg-card: #162033;
+      --bg-elev: #1e2b42;
+      --border: #25334d;
+      --border-light: #354768;
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --up: #ef4444;
+      --up-bg: rgba(239, 68, 68, 0.16);
+      --down: #22c55e;
+      --down-bg: rgba(34, 197, 94, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: #fbbf24;
+      --blue: #38bdf8;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-up { color: var(--up); }
+    .c-down { color: var(--down); }
+    .c-flat { color: var(--text-sub); }
+
+    .bg-up {
+      background: var(--up-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+    .bg-down {
+      background: var(--down-bg);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+    .bg-flat {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-sub);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b0f17;
+      padding: 12px 20px;
+      font-size: 1.08rem;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-subtle {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      padding: 9px 15px;
+      font-size: 0.96rem;
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: #273549;
+    }
+
+    .btn-reveal {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #0b0f17;
+      padding: 11px 18px;
+      font-size: 1.05rem;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    /* =====================================================================
+       畫面一：大廳登入頁
+       ===================================================================== */
+    #lobby-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 55%), var(--bg);
+    }
+
+    .lobby-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lobby-badge {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .lobby-title {
+      font-size: 2.05rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .lobby-sub {
+      font-size: 1rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .nick-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .nick-input:focus {
+      border-color: var(--gold);
+    }
+
+    .pace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pace-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0d1524;
+      color: var(--text-sub);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .pace-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--text);
+    }
+    .pace-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+    .pace-meta {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .lobby-start-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.12rem;
+      margin-top: 6px;
+    }
+
+    .ghost-lobby-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 21, 34, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+    .ghost-lobby-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ghost-lobby-count {
+      color: var(--gold-soft);
+      font-weight: 800;
+    }
+    .ghost-preview-details summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 700;
+      margin-top: 8px;
+      user-select: none;
+    }
+    .ghost-preview-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 125px;
+      overflow-y: auto;
+    }
+    .ghost-preview-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(31, 41, 55, 0.6);
+    }
+
+    /* =====================================================================
+       畫面二：新手 4 格視覺玩法說明頁
+       ===================================================================== */
+    #tutorial-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .tut-wrap {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .tut-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tut-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+    .tut-welcome {
+      font-size: 1rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .tut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tut-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tut-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tut-card p, .tut-card li {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .tut-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tut-card strong {
+      color: var(--text);
+    }
+
+    .mini-grid-demo {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .mini-key {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .mini-key.cash {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #475569;
+    }
+
+    .tut-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       畫面三：主交易終端（桌面 100vh 零捲動，手機自然堆疊）
+       ===================================================================== */
+    #game-screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      flex-shrink: 0;
+      height: 58px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stock-brand {
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .round-badge {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
+    .price-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .live-price {
+      font-size: 1.48rem;
+      font-weight: 900;
+    }
+
+    .pct-pill {
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .timer-pill {
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 8px;
+      background: #0d1524;
+      border: 1px solid var(--border-light);
+      color: var(--gold-soft);
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .arena-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      overflow: hidden;
+    }
+
+    /* 左側 K 線區 */
+    .chart-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #090d14;
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .chart-header {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-bottom: 1px solid rgba(38, 50, 72, 0.5);
+    }
+
+    .chart-canvas-wrap {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+      width: 100%;
+    }
+
+    #kline-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 局部遮罩（僅蓋住左側 K 線區，不擋右側下單鍵） */
+    .chart-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 20, 0.86);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .overlay-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      max-height: 94%;
+      overflow-y: auto;
+    }
+
+    .pre-count-num {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      line-height: 1;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .bailout-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-soft);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .news-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .news-cat-tag {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .news-sub-tag {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+    }
+
+    .news-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+
+    .news-body {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .host-note-details {
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed var(--border-light);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .host-note-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--gold-soft);
+      user-select: none;
+    }
+    .host-note-details p {
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .reserve-hint {
+      font-size: 0.96rem;
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .settle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .settle-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .settle-label {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .settle-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+
+    /* 右側：上操作 ＋ 下排行榜 */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .control-box {
+      flex-shrink: 0;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #0f1623;
+    }
+
+    .asset-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .my-equity {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .asset-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pos-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      margin-bottom: 9px;
+    }
+
+    .pos-active-pill {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* 7 鍵上下對齊下單區 */
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .order-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 4px;
+      border-radius: 9px;
+      border: 2px solid transparent;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+    .order-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .order-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .order-btn .kbd {
+      font-size: 0.76rem;
+      opacity: 0.8;
+      font-weight: 700;
+    }
+
+    .btn-l5 { background: #991b1b; }
+    .btn-l2 { background: #dc2626; }
+    .btn-l1 { background: #ef4444; }
+    .btn-s5 { background: #166534; }
+    .btn-s2 { background: #16a34a; }
+    .btn-s1 { background: #22c55e; }
+    .btn-cash {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      background: #475569;
+      font-size: 1.08rem;
+    }
+
+    .order-btn.is-active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .order-btn.is-queued {
+      border: 2px dashed var(--gold-soft);
+      animation: pulseQueue 1s infinite;
+    }
+
+    .queue-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      background: var(--gold);
+      color: #0b0f17;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    @keyframes pulseQueue {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5); }
+      50% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0); }
+    }
+
+    /* 固定高度冷卻條（置於按鈕下方，防跳動） */
+    .cd-bar-wrap {
+      margin-top: 8px;
+      height: 38px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .cd-bar-wrap.is-cooling {
+      background: #1e293b;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .cd-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .cd-bar-wrap.is-cooling .cd-bar-top {
+      color: var(--gold-soft);
+    }
+    .cd-bar-track {
+      height: 5px;
+      background: #0b1220;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cd-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      width: 0%;
+      transition: width 0.05s linear;
+    }
+
+    .status-foot {
+      margin-top: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      min-height: 20px;
+    }
+
+    /* 排行榜 */
+    .rank-box {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px;
+      overflow: hidden;
+    }
+
+    .rank-head {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .rank-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 2px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(22, 31, 48, 0.75);
+      border: 1px solid transparent;
+      font-size: 0.96rem;
+    }
+    .rank-row.is-me {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    #rank-list .rank-row.is-me {
+      position: sticky;
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      background: #281f12;
+      border-color: rgba(245, 158, 11, 0.72);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .rank-row.is-dead {
+      opacity: 0.55;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rank-idx {
+      width: 24px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .rank-idx.r1 { color: #fbbf24; }
+    .rank-idx.r2 { color: #e2e8f0; }
+    .rank-idx.r3 { color: #fb923c; }
+
+    .dir-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-long { background: var(--up); }
+    .dot-short { background: var(--down); }
+    .dot-cash { background: var(--text-muted); }
+
+    .rank-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .npc-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .tag-real {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .tag-ai {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .dead-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      flex-shrink: 0;
+    }
+
+    .rank-nums {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .rank-money {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .rank-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       畫面四：終局 7 年結算與歷史真相揭曉頁
+       ===================================================================== */
+    #final-screen {
+      min-height: 100vh;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .final-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .final-hero {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-rank-badge {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+    .hero-equity {
+      font-size: 2.35rem;
+      font-weight: 900;
+    }
+    .hero-money-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ghost-saved-toast {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .final-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .final-card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .final-two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .overview-canvas-box {
+      width: 100%;
+      height: 290px;
+      position: relative;
+    }
+    .bar-canvas-box {
+      width: 100%;
+      height: 240px;
+      position: relative;
+    }
+    .overview-canvas-box canvas,
+    .bar-canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .perf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    .perf-table th, .perf-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    .perf-table th:first-child, .perf-table td:first-child {
+      text-align: left;
+    }
+    .perf-table th {
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .final-rank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* 玩法說明彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    /* =====================================================================
+       響應式適配（平板與手機）
+       ===================================================================== */
+    @media (max-width: 960px) {
+      #game-screen {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      .top-bar {
+        height: auto;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+      }
+      .arena-main {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .chart-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .chart-canvas-wrap {
+        height: 360px;
+      }
+      .right-panel {
+        overflow: visible;
+      }
+      .rank-box {
+        max-height: 360px;
+      }
+      .tut-grid,
+      .final-two-col,
+      .final-rank-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .lobby-title { font-size: 1.75rem; }
+      .live-price { font-size: 1.25rem; }
+      .my-equity { font-size: 1.35rem; }
+      .order-btn { font-size: 0.92rem; padding: 8px 2px; }
+      .order-btn .kbd { display: none; }
+      .news-title { font-size: 1.18rem; }
+      .news-body { font-size: 1rem; }
+    }
+
+    /* =====================================================================
+       多人連線模式：大廳分流、講座大螢幕大廳、主控面板與手機遙控器
+       ===================================================================== */
+    .lobby-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 14px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .lobby-divider::before,
+    .lobby-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .multi-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .join-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .room-code-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: inherit;
+      outline: none;
+    }
+    .room-code-input:focus {
+      border-color: var(--blue);
+    }
+
+    .cloud-bar {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .cloud-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--gold);
+    }
+    .cloud-dot.online {
+      background: var(--down);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    /* 講座大螢幕等待大廳 */
+    #host-lobby-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%), var(--bg);
+    }
+    .host-lobby-wrap {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      gap: 12px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 210px;
+      min-height: 210px;
+    }
+    .qr-frame img, .qr-frame svg {
+      display: block;
+      width: 200px;
+      height: 200px;
+    }
+    .room-big-code {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--gold-soft);
+      line-height: 1.1;
+    }
+    .join-url-preview {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      word-break: break-all;
+      text-align: left;
+    }
+    .host-roster-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 14px;
+    }
+    .roster-grid {
+      flex: 1;
+      min-height: 210px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+      padding: 12px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .roster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .roster-kick {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .roster-kick:hover { color: var(--up); }
+
+    /* 主控台右側控制箱（講座大螢幕模式取代個人下單鍵） */
+    .host-panel-box {
+      flex-shrink: 0;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #0f1623;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sentiment-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #1e293b;
+      border: 1px solid var(--border);
+    }
+    .sent-long { background: var(--up); transition: width 0.25s ease; }
+    .sent-cash { background: #64748b; transition: width 0.25s ease; }
+    .sent-short { background: var(--down); transition: width 0.25s ease; }
+    .sentiment-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .host-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 玩家手機極簡遙控器畫面（不渲染 K 線，專注大按鈕低延遲） */
+    #remote-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .remote-topbar {
+      padding: 12px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .remote-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .remote-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+    }
+    .remote-banner-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .remote-banner-desc {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .remote-asset-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .remote-big-money {
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .remote-order-wrap .order-btn {
+      min-height: 68px;
+      font-size: 1.06rem;
+    }
+
+    /* 非阻斷提示條 Toast */
+    .app-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    @media (max-width: 820px) {
+      .host-lobby-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       畫面一：大廳登入
+       ===================================================================== -->
+  <section id="lobby-screen">
+    <div class="lobby-card">
+      <span class="lobby-badge">7 年多空對決</span>
+      <h1 class="lobby-title">我要成為mama首富</h1>
+      <p class="lobby-sub">起始 100 萬，歷經 7 年行情與新聞，衝出最高資產！</p>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <label for="nick-input">玩家暱稱</label>
+          <span id="char-counter" class="tabular">4 / 8</span>
+        </div>
+        <input id="nick-input" class="nick-input" type="text" maxlength="8" placeholder="輸入暱稱（最多 8 字）" value="股神小明" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <span>遊戲節奏</span>
+        </div>
+        <div class="pace-grid">
+          <button type="button" class="pace-btn active" data-pace="standard">
+            <span class="pace-name">標準講座節奏</span>
+            <span class="pace-meta">盤前 5s / 盤中 30s</span>
+          </button>
+          <button type="button" class="pace-btn" data-pace="fast">
+            <span class="pace-name">快速試玩模式</span>
+            <span class="pace-meta">盤前 3s / 盤中 15s</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="to-tutorial-btn" class="btn btn-primary lobby-start-btn">單人挑戰：查看玩法 →</button>
+
+      <div class="lobby-divider">講座多人現場連線</div>
+
+      <div class="multi-box">
+        <button id="open-host-btn" class="btn btn-subtle" style="width:100%;padding:12px;">🖥️ 我是主持人：開啟講座大螢幕 (QR Code)</button>
+        <div class="join-row">
+          <input id="join-room-input" class="room-code-input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off" />
+          <button id="join-room-btn" class="btn btn-primary" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
+        </div>
+      </div>
+
+      <div class="cloud-bar">
+        <div style="display:flex;align-items:center;">
+          <span class="cloud-dot" id="cloud-dot"></span>
+          <span id="cloud-status-text">本機模式（單機／雙分頁試測）</span>
+        </div>
+        <button id="open-cloud-modal-btn" class="btn btn-subtle" style="padding:5px 10px;font-size:0.84rem;">⚙️ 雲端設定</button>
+      </div>
+
+      <div class="ghost-lobby-box">
+        <div class="ghost-lobby-head">
+          <span>👻 歷屆真人對手</span>
+          <span class="ghost-lobby-count tabular" id="ghost-lobby-count">讀取中...</span>
+        </div>
+        <details class="ghost-preview-details hidden" id="ghost-preview-details">
+          <summary>查看收錄名單</summary>
+          <div class="ghost-preview-list" id="ghost-preview-list"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       畫面 1.5：講座大螢幕等待大廳（主持人專用，顯示 QR Code 與參賽名單）
+       ===================================================================== -->
+  <section id="host-lobby-screen" class="hidden">
+    <div class="host-lobby-wrap">
+      <div class="qr-panel">
+        <span class="round-badge">掃碼加入戰局</span>
+        <div id="host-qr-frame" class="qr-frame"></div>
+        <div>
+          <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">房間代碼</div>
+          <div id="host-room-code" class="room-big-code tabular">----</div>
+        </div>
+        <div id="host-join-url" class="join-url-preview"></div>
+        <div style="display:flex;gap:8px;width:100%;">
+          <button id="copy-join-url-btn" class="btn btn-primary" style="flex:1;padding:10px;font-size:0.94rem;">📋 複製加入網址</button>
+          <button id="open-demo-phone-btn" class="btn btn-subtle" style="padding:10px;font-size:0.9rem;" title="開新分頁模擬玩家手機">📱 模擬手機</button>
+        </div>
+        <div id="host-net-mode-hint" style="font-size:0.82rem;color:var(--text-sub);line-height:1.4;"></div>
+      </div>
+
+      <div class="host-roster-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="font-size:1.6rem;font-weight:900;">我要成為mama首富・講座大螢幕</h2>
+            <p style="font-size:0.96rem;color:var(--text-sub);margin-top:4px;">請現場來賓掃描左側 QR Code 輸入暱稱報到</p>
+          </div>
+          <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
+        </div>
+
+        <div class="roster-grid" id="host-roster-grid">
+          <span style="color:var(--text-muted);font-size:0.96rem;">等待玩家掃碼加入中...（可點左側「模擬手機」先在瀏覽器實測）</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="host-back-lobby-btn" class="btn btn-subtle">← 返回首頁</button>
+            <button id="host-cloud-btn" class="btn btn-subtle">⚙️ 雲端連線</button>
+          </div>
+          <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;font-size:1.1rem;">🚀 開始全員比賽（第 1 年）</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       畫面二：新手 4 格視覺玩法說明頁
+       ===================================================================== -->
+  <section id="tutorial-screen" class="hidden">
+    <div class="tut-wrap">
+      <div class="tut-top">
+        <div>
+          <h2 class="tut-title">玩法說明</h2>
+          <p class="tut-welcome" id="tut-welcome-text">沒玩過股票也能馬上上手</p>
+        </div>
+        <span class="round-badge" id="tut-pace-badge">標準節奏：5s / 30s</span>
+      </div>
+
+      <div class="tut-grid">
+        <div class="tut-card">
+          <h3>📈 1. 多空與漲跌</h3>
+          <ul>
+            <li><strong>紅漲綠跌</strong>：看漲按做多、看跌按做空、觀望按空手。</li>
+            <li>跨回合<strong>自動留倉</strong>，保留原本建倉價。</li>
+          </ul>
+        </div>
+
+        <div class="tut-card">
+          <h3>⚡ 2. 槓桿、斷頭與冷卻</h3>
+          <ul>
+            <li><strong>1X / 2X / 5X</strong> 槓桿同步放大盈虧。</li>
+            <li>歸 0 立即<strong>斷頭</strong>，下回合盤前發 <strong>20 萬紓困金</strong>。</li>
+            <li>每次換倉需冷卻 <strong>1 秒</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="tut-card">
+          <h3>📰 3. 新聞與小提示</h3>
+          <ul>
+            <li>盤中新聞暫停時可<strong>預約下單</strong>，繼續後立刻成交。</li>
+            <li>👀 留意<strong>財報(過去) vs 法說(未來)</strong>與投顧性格！</li>
+          </ul>
+        </div>
+
+        <div class="tut-card">
+          <h3>🎮 4. 下單鍵與快捷鍵</h3>
+          <div class="mini-grid-demo">
+            <div class="mini-key" style="background:#991b1b;">5X多 Q</div>
+            <div class="mini-key" style="background:#dc2626;">2X多 W</div>
+            <div class="mini-key" style="background:#ef4444;">做多 E</div>
+            <div class="mini-key cash">空手<br>Space</div>
+            <div class="mini-key" style="background:#166534;">5X空 A</div>
+            <div class="mini-key" style="background:#16a34a;">2X空 S</div>
+            <div class="mini-key" style="background:#22c55e;">做空 D</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tut-footer">
+        <button id="back-lobby-btn" class="btn btn-subtle">← 返回</button>
+        <button id="start-game-btn" class="btn btn-primary">開始第 1 年 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       畫面三：主交易終端
+       ===================================================================== -->
+  <section id="game-screen" class="hidden">
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="stock-brand">mama</span>
+        <span class="round-badge" id="top-round-badge">第 1 年</span>
+        <div class="price-group">
+          <span class="live-price tabular" id="top-price">100</span>
+          <span class="pct-pill tabular bg-flat" id="top-year-pct">本年 0.0%</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="timer-pill tabular" id="top-timer">05.0s</div>
+        <button id="help-btn" class="btn btn-subtle" title="玩法說明">? 玩法</button>
+      </div>
+    </header>
+
+    <main class="arena-main">
+      <!-- 左側：K 線圖與局部遮罩 -->
+      <section class="chart-section">
+        <div class="chart-header">
+          <span id="chart-title-label">mama 月 K 線（晶片通路商）</span>
+          <span class="tabular" id="chart-month-label">0 / 12 月</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="kline-canvas"></canvas>
+
+          <!-- 局部遮罩 1：盤前倒數 -->
+          <div id="overlay-premarket" class="chart-overlay hidden">
+            <div class="overlay-card" style="text-align:center;">
+              <span class="round-badge" id="pre-round-label">第 1 年 盤前</span>
+              <div class="pre-count-num tabular" id="pre-count-num">5</div>
+              <p style="font-size:1.05rem;color:var(--text-sub);">請點右側按鈕調整開盤倉位</p>
+              <div id="pre-bailout-banner" class="bailout-banner hidden"></div>
+            </div>
+          </div>
+
+          <!-- 局部遮罩 2：盤中新聞暫停 -->
+          <div id="overlay-intraday-news" class="chart-overlay hidden">
+            <div class="overlay-card">
+              <div class="news-meta-row">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <span class="news-cat-tag" id="in-news-cat">黑天鵝</span>
+                  <span class="news-sub-tag hidden" id="in-news-sub"></span>
+                </div>
+                <span style="font-size:0.9rem;color:var(--gold-soft);font-weight:800;">⏸ 盤中快報</span>
+              </div>
+              <h3 class="news-title" id="in-news-title"></h3>
+              <p class="news-body" id="in-news-body"></p>
+              <details class="host-note-details">
+                <summary>🎤 主持人提詞</summary>
+                <p id="in-news-host"></p>
+              </details>
+              <div class="reserve-hint" id="in-reserve-hint">
+                💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！
+              </div>
+              <button id="resume-game-btn" class="btn btn-primary" style="width:100%;">▶ 繼續遊戲</button>
+            </div>
+          </div>
+
+          <!-- 局部遮罩 3：年度結算卡 -->
+          <div id="overlay-settle" class="chart-overlay hidden">
+            <div class="overlay-card" style="text-align:center;">
+              <span class="round-badge" id="settle-round-title">第 1 年 結算</span>
+              <div style="margin-top:12px;">
+                <span class="pct-pill" id="settle-verdict-badge" style="font-size:1.05rem;padding:5px 14px;">跑贏大盤 🏆</span>
+              </div>
+              <div class="settle-grid">
+                <div class="settle-box">
+                  <div class="settle-label">你的績效</div>
+                  <div class="settle-val tabular" id="settle-my-roi">+0.0%</div>
+                </div>
+                <div class="settle-box">
+                  <div class="settle-label">mama 漲跌</div>
+                  <div class="settle-val tabular" id="settle-mama-roi">+0.0%</div>
+                </div>
+              </div>
+              <p style="font-size:1rem;color:var(--text-sub);margin-bottom:16px;" id="settle-summary-text"></p>
+              <button id="to-aftermarket-btn" class="btn btn-primary" style="width:100%;">查看盤後解盤 →</button>
+            </div>
+          </div>
+
+          <!-- 局部遮罩 4：盤後新聞與投顧解盤 -->
+          <div id="overlay-aftermarket" class="chart-overlay hidden">
+            <div class="overlay-card" id="am-card">
+              <div class="news-meta-row">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="news-cat-tag" id="am-news-cat">盤後新聞</span>
+                  <span class="news-sub-tag hidden" id="am-news-sub"></span>
+                </div>
+                <span style="font-size:0.9rem;color:var(--text-sub);font-weight:700;" id="am-news-step">1 / 3</span>
+              </div>
+              <h3 class="news-title" id="am-news-title"></h3>
+              <p class="news-body" id="am-news-body"></p>
+              <details class="host-note-details">
+                <summary>🎤 主持人提詞</summary>
+                <p id="am-news-host"></p>
+              </details>
+              <button id="am-next-btn" class="btn btn-primary" style="width:100%;">下一則 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側：上操盤區 ＋ 下排行榜 -->
+      <aside class="right-panel">
+        <!-- 單人模式：個人操盤區 -->
+        <div class="control-box" id="solo-control-box">
+          <div class="asset-header">
+            <span class="my-equity tabular" id="my-equity">1,000,000</span>
+            <div class="asset-badges">
+              <span class="pct-pill tabular bg-flat" id="my-pos-roi">部位 0.0%</span>
+              <span class="pct-pill tabular bg-flat" id="my-year-roi">本年 0.0%</span>
+            </div>
+          </div>
+
+          <div class="pos-status-row">
+            <span class="pos-active-pill" id="my-pos-label">空手｜部位 0</span>
+            <span class="tabular" id="my-name-tag">股神小明</span>
+          </div>
+
+          <div class="order-grid" id="order-grid">
+            <button type="button" class="order-btn btn-l5" data-pos="long_5x"><span>5X 做多</span><span class="kbd">Q</span></button>
+            <button type="button" class="order-btn btn-l2" data-pos="long_2x"><span>2X 做多</span><span class="kbd">W</span></button>
+            <button type="button" class="order-btn btn-l1" data-pos="long_1x"><span>做多</span><span class="kbd">E</span></button>
+            <button type="button" class="order-btn btn-cash is-active" data-pos="cash"><span>空手</span><span class="kbd">Space</span></button>
+            <button type="button" class="order-btn btn-s5" data-pos="short_5x"><span>5X 做空</span><span class="kbd">A</span></button>
+            <button type="button" class="order-btn btn-s2" data-pos="short_2x"><span>2X 做空</span><span class="kbd">S</span></button>
+            <button type="button" class="order-btn btn-s1" data-pos="short_1x"><span>做空</span><span class="kbd">D</span></button>
+          </div>
+
+          <!-- 固定高度冷卻條（置於按鈕下方，防跳動） -->
+          <div id="cd-bar-wrap" class="cd-bar-wrap">
+            <div class="cd-bar-top">
+              <span id="cd-label-text">✓ 就緒（換倉冷卻 1s）</span>
+              <span class="tabular" id="cd-time-text">就緒</span>
+            </div>
+            <div class="cd-bar-track">
+              <div class="cd-bar-fill" id="cd-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="status-foot" id="status-foot">⌨️ Q/W/E 多・A/S/D 空・Space 空手</div>
+        </div>
+
+        <!-- 講座大螢幕模式：主持人控場區（取代個人下單鍵） -->
+        <div class="host-panel-box hidden" id="host-control-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="round-badge tabular" id="host-live-room-badge">房號 ----</span>
+            <span style="font-size:0.92rem;font-weight:800;color:var(--text-sub);" id="host-alive-stat">線上 0 人・斷頭 0 人</span>
+          </div>
+          <div>
+            <div class="sentiment-legend" style="margin-bottom:5px;">
+              <span class="c-up" id="sent-long-txt">做多 0%</span>
+              <span class="c-flat" id="sent-cash-txt">空手 100%</span>
+              <span class="c-down" id="sent-short-txt">做空 0%</span>
+            </div>
+            <div class="sentiment-bar">
+              <div class="sent-long" id="sent-long-bar" style="width:0%;"></div>
+              <div class="sent-cash" id="sent-cash-bar" style="width:100%;"></div>
+              <div class="sent-short" id="sent-short-bar" style="width:0%;"></div>
+            </div>
+          </div>
+          <div class="host-btn-row">
+            <button id="host-copy-ingame-btn" class="btn btn-subtle" style="padding:8px;font-size:0.88rem;">📋 複製房號網址</button>
+            <button id="host-reset-btn" class="btn btn-subtle" style="padding:8px;font-size:0.88rem;color:#fca5a5;">🔄 重設本局</button>
+          </div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-head">
+            <span>🏆 排行榜</span>
+            <span id="rank-sub-label">依總資產</span>
+          </div>
+          <div class="rank-list" id="rank-list"></div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       畫面四：終局 7 年結算與歷史真相揭曉頁
+       ===================================================================== -->
+  <section id="final-screen" class="hidden">
+    <div class="final-wrap">
+      <div class="final-hero">
+        <div>
+          <div class="hero-rank-badge" id="final-rank-badge">👑 第 1 名・mama 首富！</div>
+          <div class="hero-equity tabular" id="final-equity">1,000,000 元</div>
+          <div class="hero-money-row">
+            <span class="pct-pill tabular bg-flat" id="final-total-roi">總報酬 0.0%</span>
+            <span class="pct-pill tabular bg-flat" id="final-bailout-stat">跑贏 0/7 年・紓困 0 次</span>
+          </div>
+          <div class="ghost-saved-toast hidden" id="ghost-saved-badge">
+            ✨ 已收錄您的操盤紀錄，未來玩家將在排行榜與您同場較勁！
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="reveal-truth-btn" class="btn btn-reveal">✨ 揭曉 mama 真實身分</button>
+          <button id="toggle-truth-btn" class="btn btn-subtle hidden">🔀 切換 mama / 台灣加權指數</button>
+          <button id="final-replay-btn" class="btn btn-primary">↻ 再玩一局</button>
+        </div>
+      </div>
+
+      <div class="final-card">
+        <div class="final-card-title">
+          <span id="overview-chart-title">mama 7 年完整月 K 線</span>
+          <span class="round-badge" id="overview-mode-badge">模擬視角</span>
+        </div>
+        <div class="overview-canvas-box">
+          <canvas id="overview-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="final-two-col">
+        <div class="final-card">
+          <div class="final-card-title">
+            <span>📋 7 年年度績效明細</span>
+          </div>
+          <table class="perf-table">
+            <thead>
+              <tr>
+                <th>年度</th>
+                <th id="th-market-col">mama</th>
+                <th>你的績效</th>
+                <th>年底資產</th>
+                <th>結果</th>
+              </tr>
+            </thead>
+            <tbody id="perf-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="final-card">
+          <div class="final-card-title">
+            <span>📊 7 年績效對比</span>
+          </div>
+          <div class="bar-canvas-box">
+            <canvas id="bar-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-card">
+        <div class="final-card-title">
+          <span>🏆 最終資產總排行</span>
+        </div>
+        <div class="final-rank-grid" id="final-rank-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       畫面五：玩家手機極簡遙控器（掃 QR Code 加入房間後專用，不渲染 K 線）
+       ===================================================================== -->
+  <section id="remote-screen" class="hidden">
+    <header class="remote-topbar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="stock-brand" style="font-size:1.15rem;">mama</span>
+        <span class="round-badge" id="rem-round-badge">等待開盤</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="live-price tabular" id="rem-price" style="font-size:1.25rem;">100</span>
+        <span class="round-badge tabular" id="rem-room-tag" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">房號 ----</span>
+      </div>
+    </header>
+
+    <div class="remote-body" id="remote-play-body">
+      <div class="remote-banner" id="rem-status-banner">
+        <div class="remote-banner-title" id="rem-banner-title">⏳ 等待主持人開始遊戲</div>
+        <div class="remote-banner-desc" id="rem-banner-desc">您已成功報到！請抬頭看大螢幕，開盤前 5 秒將開放下單。</div>
+      </div>
+
+      <div class="remote-asset-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:0.94rem;font-weight:800;color:var(--text-sub);" id="rem-player-name">玩家</span>
+          <span class="round-badge tabular" id="rem-rank-badge">目前排名 --</span>
+        </div>
+        <div class="remote-big-money tabular" id="rem-equity">1,000,000</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <span class="pct-pill tabular bg-flat" id="rem-pos-roi">部位 0.0%</span>
+          <span class="pct-pill tabular bg-flat" id="rem-year-roi">本年 0.0%</span>
+        </div>
+        <div style="margin-top:10px;font-size:0.96rem;font-weight:800;color:var(--text);" id="rem-pos-label">空手｜部位 0</div>
+      </div>
+
+      <div class="remote-order-wrap">
+        <div class="order-grid" id="remote-order-grid">
+          <button type="button" class="order-btn btn-l5" data-pos="long_5x"><span>5X 做多</span></button>
+          <button type="button" class="order-btn btn-l2" data-pos="long_2x"><span>2X 做多</span></button>
+          <button type="button" class="order-btn btn-l1" data-pos="long_1x"><span>做多</span></button>
+          <button type="button" class="order-btn btn-cash is-active" data-pos="cash"><span>空手</span></button>
+          <button type="button" class="order-btn btn-s5" data-pos="short_5x"><span>5X 做空</span></button>
+          <button type="button" class="order-btn btn-s2" data-pos="short_2x"><span>2X 做空</span></button>
+          <button type="button" class="order-btn btn-s1" data-pos="short_1x"><span>做空</span></button>
+        </div>
+
+        <div id="rem-cd-wrap" class="cd-bar-wrap">
+          <div class="cd-bar-top">
+            <span id="rem-cd-label">✓ 就緒（換倉冷卻 1s）</span>
+            <span class="tabular" id="rem-cd-time">就緒</span>
+          </div>
+          <div class="cd-bar-track">
+            <div class="cd-bar-fill" id="rem-cd-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;">
+        <button id="rem-help-btn" class="btn btn-subtle" style="padding:8px 12px;font-size:0.88rem;">? 玩法速查</button>
+        <button id="rem-leave-btn" class="btn btn-subtle" style="padding:8px 12px;font-size:0.88rem;">離開房間</button>
+      </div>
+    </div>
+
+    <!-- 手機端終局個人成績單 -->
+    <div class="remote-body hidden" id="remote-final-body">
+      <div class="remote-asset-card" style="text-align:center;">
+        <div class="hero-rank-badge" id="rem-final-rank">🏆 戰績結算</div>
+        <div class="remote-big-money tabular" id="rem-final-equity" style="margin:6px 0;">1,000,000 元</div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <span class="pct-pill tabular bg-flat" id="rem-final-roi">總報酬 0.0%</span>
+          <span class="pct-pill tabular bg-flat" id="rem-final-bail">紓困 0 次</span>
+        </div>
+        <p id="rem-truth-banner" class="hidden" style="margin-top:12px;font-size:0.98rem;font-weight:800;color:var(--gold-soft);">
+          🇹🇼 真相揭曉：mama 就是 2020–2026 台灣加權指數！
+        </p>
+      </div>
+      <div class="final-card" style="padding:14px;">
+        <div class="final-card-title" style="font-size:1rem;"><span>📋 你的 7 年績效</span></div>
+        <table class="perf-table" style="font-size:0.9rem;">
+          <thead>
+            <tr><th>年度</th><th id="rem-th-mkt">mama</th><th>你的績效</th><th>年底資產</th></tr>
+          </thead>
+          <tbody id="rem-perf-tbody"></tbody>
+        </table>
+      </div>
+      <button id="rem-back-home-btn" class="btn btn-primary" style="width:100%;">返回首頁</button>
+    </div>
+  </section>
+
+  <!-- Firebase 雲端連線設定彈窗 -->
+  <div id="cloud-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:1.28rem;font-weight:900;">☁️ 跨手機多人連線設定（Firebase）</h3>
+        <button id="close-cloud-btn" class="btn btn-subtle" style="padding:6px 12px;">✕</button>
+      </div>
+      <p style="font-size:0.94rem;color:var(--text-sub);line-height:1.55;margin-bottom:12px;">
+        填入免費的 <strong>Firebase Realtime Database 網址</strong>，採用<strong>單一連線低流量模式</strong>（每支手機僅佔 1 條連線，免費版即可穩撐 90+ 位來賓掃碼同玩），同時跨裝置保存歷屆玩家排行榜！
+      </p>
+      <div class="form-group">
+        <div class="form-label-row"><label for="firebase-url-input">Realtime Database URL</label></div>
+        <input id="firebase-url-input" class="nick-input" style="font-size:0.96rem;" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+      <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;background:#0b1220;padding:10px 12px;border-radius:8px;border:1px solid var(--border);">
+        <strong>3 步驟免費申請：</strong><br>
+        1. 前往 Firebase Console 建立專案 → 左側選擇「Realtime Database」→ 建立資料庫（選測試模式）。<br>
+        2. 複製畫面上方的 <code style="color:var(--gold-soft);">https://...firebasedatabase.app</code> 網址貼到此處。<br>
+        3. 儲存後，主持人產生的 QR Code 會自動夾帶連線設定，來賓掃碼即玩！
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="clear-cloud-btn" class="btn btn-subtle">切回本機模式</button>
+        <button id="save-cloud-btn" class="btn btn-primary">儲存並啟用雲端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 盤中「? 玩法」彈窗 -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:1.35rem;font-weight:900;">📖 玩法速查（已暫停）</h3>
+        <button id="close-help-btn" class="btn btn-primary" style="padding:8px 16px;font-size:0.96rem;">繼續遊戲</button>
+      </div>
+      <div class="tut-grid" style="margin-bottom:0;">
+        <div class="tut-card">
+          <h3>📈 多空與留倉</h3>
+          <p><strong>紅漲綠跌</strong>。看漲做多、看跌做空、觀望空手。跨年<strong>自動留倉</strong>。</p>
+        </div>
+        <div class="tut-card">
+          <h3>⚡ 槓桿與紓困</h3>
+          <p>1X/2X/5X 放大盈虧。歸 0 斷頭，下回合發 <strong>20 萬紓困</strong>。換倉冷卻 <strong>1 秒</strong>。</p>
+        </div>
+        <div class="tut-card">
+          <h3>📰 新聞預約</h3>
+          <p>盤中新聞暫停時可先<strong>預約下單</strong>，按繼續瞬間立即成交。</p>
+        </div>
+        <div class="tut-card">
+          <h3>⌨️ 快捷鍵</h3>
+          <p><strong>Q / W / E</strong>：5X / 2X / 1X 多<br><strong>A / S / D</strong>：5X / 2X / 1X 空<br><strong>Space / 0</strong>：空手</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全域非阻斷提示條 -->
+  <div id="app-toast" class="app-toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       0. 部署專用快速設定（若已申請 Firebase RTDB，可直接貼在此處免每次手動填）
+          範例："https://mama-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app"
+       ========================================================================= */
+    const DEFAULT_FIREBASE_DB_URL = "";
+
+    /* =========================================================================
+       1. 核心遊戲資料（7 回合 84 根月 K 棒＋精簡新聞＋投顧設定）
+       ========================================================================= */
+    const GAME_DATA = {
+      config: {
+        initialCash: 1000000,
+        bailoutCash: 200000,
+        maxNameLength: 8,
+        cooldownMs: 1000,
+        paces: {
+          standard: { preSec: 5, intraSec: 30 },
+          fast:     { preSec: 3, intraSec: 15 }
+        }
+      },
+      positions: {
+        long_5x:  { id: "long_5x",  label: "5X 做多", leverage: 5 },
+        long_2x:  { id: "long_2x",  label: "2X 做多", leverage: 2 },
+        long_1x:  { id: "long_1x",  label: "做多",    leverage: 1 },
+        cash:     { id: "cash",     label: "空手",    leverage: 0 },
+        short_1x: { id: "short_1x", label: "做空",    leverage: -1 },
+        short_2x: { id: "short_2x", label: "2X 做空", leverage: -2 },
+        short_5x: { id: "short_5x", label: "5X 做空", leverage: -5 }
+      },
+      analysts: {
+        chaichai: { name: "拆拆", badge: "永遠看多", color: "#dc2626" },
+        weijia:   { name: "偉嘉", badge: "空軍總司令", color: "#16a34a" },
+        laowang:  { name: "老王", badge: "技術派", color: "#2563eb" }
+      },
+      rounds: [
+        {
+          round: 1, hiddenYear: 2020,
+          intradayEvents: [
+            {
+              afterMonth: 2, category: "黑天鵝",
+              title: "全球封城！跨國物流中斷，mama 出貨急凍",
+              content: "多國突發封城、組裝廠停線，市場恐慌 mama 晶片庫存交貨停擺。",
+              hostNote: "暴跌前利空！第 3 根急殺至 71 元，但第 4 根起立刻 V 轉。"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "FED利率會議",
+              title: "聯準會零利率大寬鬆，融資壓力驟減",
+              content: "央行利率砍至谷底大撒幣，晶片通路商 mama 進貨資金成本大降。",
+              hostNote: "資金大寬鬆，通路商重大利多。"
+            },
+            {
+              category: "法人報告", subTag: "多頭起點",
+              title: "遠距搶芯潮！mama 訂單與未來毛利雙升",
+              content: "法人升評：筆電晶片需求旺盛、訂單能見度達下半年，漲價將推升未來毛利率。",
+              hostNote: "未來式基本面：需求旺盛、訂單能見度、未來毛利提升。"
+            },
+            {
+              category: "投顧解盤", analystId: "laowang",
+              title: "老王：「月 K 破底翻，標準多頭成型！」",
+              content: "71 元拉長下影線後帶量突破 100 元頸線，均線翻揚。守穩趨勢線就順勢做多！",
+              hostNote: "老王首次登場，冷靜技術派口吻。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 100, h: 101, l: 95,  c: 96,  ro: 12026, rh: 12197, rl: 11423, rc: 11495 },
+            { m: 2,  o: 96,  h: 99,  l: 93,  c: 94,  ro: 11495, rh: 11854, rl: 11138, rc: 11292 },
+            { m: 3,  o: 94,  h: 96,  l: 71,  c: 81,  ro: 11292, rh: 11525, rl: 8523,  rc: 9708  },
+            { m: 4,  o: 81,  h: 92,  l: 80,  c: 91,  ro: 9708,  rh: 11012, rl: 9633,  rc: 10992 },
+            { m: 5,  o: 91,  h: 92,  l: 88,  c: 91,  ro: 10992, rh: 11087, rl: 10529, rc: 10942 },
+            { m: 6,  o: 91,  h: 98,  l: 91,  c: 97,  ro: 10942, rh: 11771, rl: 10942, rc: 11621 },
+            { m: 7,  o: 97,  h: 108, l: 97,  c: 105, ro: 11621, rh: 13031, rl: 11621, rc: 12664 },
+            { m: 8,  o: 105, h: 108, l: 101, c: 105, ro: 12664, rh: 13021, rl: 12144, rc: 12591 },
+            { m: 9,  o: 105, h: 108, l: 101, c: 104, ro: 12591, rh: 13021, rl: 12149, rc: 12515 },
+            { m: 10, o: 104, h: 108, l: 104, c: 104, ro: 12515, rh: 12997, rl: 12480, rc: 12546 },
+            { m: 11, o: 104, h: 116, l: 104, c: 114, ro: 12546, rh: 13951, rl: 12480, rc: 13722 },
+            { m: 12, o: 114, h: 123, l: 114, c: 123, ro: 13722, rh: 14760, rl: 13722, rc: 14732 }
+          ]
+        },
+        {
+          round: 2, hiddenYear: 2021,
+          intradayEvents: [
+            {
+              afterMonth: 5, category: "黑天鵝",
+              title: "防疫警戒升級！mama 倉儲調度拉警報",
+              content: "突發管制引發恐慌，市場擔憂本地晶片出貨停滯，盤面劇烈震盪。",
+              hostNote: "急殺後的底部誘空陷阱！第 6 根起馬上創高。"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "公司財報公布", subTag: "過去財報",
+              title: "mama 財報：去年營收與獲利創歷史新高！",
+              content: "受惠先前搶貨潮，去年已實現營收、淨利與 EPS 皆創高，並配發高股利。",
+              hostNote: "陷阱題：全篇只講「過去已發生」，沒提明年展望。"
+            },
+            {
+              category: "FED利率會議",
+              title: "通膨失控！聯準會轉鷹，明年恐啟動升息",
+              content: "物價運費飆升，寬鬆派對結束。升息將打擊消費並墊高 mama 囤貨利息。",
+              hostNote: "明年大空頭的總經伏筆。"
+            },
+            {
+              category: "投顧解盤", analystId: "chaichai",
+              title: "拆拆：「去年賺翻還怕升息？明年全押做多！」",
+              content: "去年營收創紀錄、站上 151 元！喊崩盤的懂基本面嗎？明年盤前買就對了！",
+              hostNote: "拆拆初登場！極度激昂喊多。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 123, h: 135, l: 123, c: 126, ro: 14732, rh: 16238, rl: 14732, rc: 15138 },
+            { m: 2,  o: 126, h: 138, l: 126, c: 133, ro: 15138, rh: 16579, rl: 15138, rc: 15953 },
+            { m: 3,  o: 133, h: 138, l: 130, c: 137, ro: 15953, rh: 16576, rl: 15636, rc: 16431 },
+            { m: 4,  o: 137, h: 147, l: 137, c: 146, ro: 16431, rh: 17709, rl: 16431, rc: 17566 },
+            { m: 5,  o: 146, h: 146, l: 126, c: 142, ro: 17566, rh: 17566, rl: 15159, rc: 17068 },
+            { m: 6,  o: 142, h: 148, l: 141, c: 148, ro: 17068, rh: 17797, rl: 16907, rc: 17755 },
+            { m: 7,  o: 148, h: 150, l: 140, c: 143, ro: 17755, rh: 18034, rl: 16893, rc: 17247 },
+            { m: 8,  o: 143, h: 147, l: 135, c: 145, ro: 17247, rh: 17643, rl: 16248, rc: 17490 },
+            { m: 9,  o: 145, h: 147, l: 139, c: 141, ro: 17490, rh: 17633, rl: 16768, rc: 16934 },
+            { m: 10, o: 141, h: 143, l: 134, c: 141, ro: 16934, rh: 17137, rl: 16162, rc: 16987 },
+            { m: 11, o: 141, h: 149, l: 141, c: 145, ro: 16987, rh: 17986, rl: 16987, rc: 17427 },
+            { m: 12, o: 145, h: 152, l: 145, c: 151, ro: 17427, rh: 18291, rl: 17427, rc: 18218 }
+          ]
+        },
+        {
+          round: 3, hiddenYear: 2022,
+          intradayEvents: [
+            {
+              afterMonth: 2, category: "法人報告", subTag: "空頭起點",
+              title: "消費電子急凍！mama 庫存爆表遭外資降評",
+              content: "下游狂砍單、高價庫存堆滿倉又逢升息，外資警告未來數季毛利壓縮。",
+              hostNote: "大空頭起點！聽拆拆開高槓桿多單將面臨斷頭。"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "FED利率會議",
+              title: "暴力升息可望放緩，利率高點漸露曙光",
+              content: "聯準會暗示最猛緊縮近尾聲，科技供應鏈資金壓力有望緩解。",
+              hostNote: "總經出現止跌訊號。"
+            },
+            {
+              category: "法人報告", subTag: "空頭尾聲",
+              title: "mama 庫存去化見底，空頭循環步入尾聲",
+              content: "過剩晶片大幅出清、跌價收斂，且已有大廠洽詢次世代高速運算晶片配額。",
+              hostNote: "空頭結束訊號，排在偉嘉前製造拉鋸。"
+            },
+            {
+              category: "投顧解盤", analystId: "weijia",
+              title: "偉嘉：「滿手庫存還敢買？早就叫你放空！」",
+              content: "去年信過去財報追高的，都在排隊領紓困金了吧？摔到 118 元剛好，明年繼續空！",
+              hostNote: "偉嘉初登場！極度囂張嘲諷。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 151, h: 155, l: 147, c: 147, ro: 18218, rh: 18619, rl: 17674, rc: 17674 },
+            { m: 2,  o: 147, h: 153, l: 146, c: 147, ro: 17674, rh: 18338, rl: 17520, rc: 17652 },
+            { m: 3,  o: 147, h: 148, l: 139, c: 142, ro: 17652, rh: 17820, rl: 16764, rc: 17080 },
+            { m: 4,  o: 142, h: 145, l: 135, c: 138, ro: 17080, rh: 17450, rl: 16219, rc: 16592 },
+            { m: 5,  o: 138, h: 140, l: 130, c: 140, ro: 16592, rh: 16811, rl: 15616, rc: 16807 },
+            { m: 6,  o: 140, h: 140, l: 123, c: 123, ro: 16807, rh: 16811, rl: 14825, rc: 14825 },
+            { m: 7,  o: 123, h: 125, l: 116, c: 125, ro: 14825, rh: 15035, rl: 13928, rc: 15000 },
+            { m: 8,  o: 125, h: 129, l: 122, c: 126, ro: 15000, rh: 15475, rl: 14702, rc: 15095 },
+            { m: 9,  o: 126, h: 126, l: 111, c: 112, ro: 15095, rh: 15095, rl: 13274, rc: 13424 },
+            { m: 10, o: 112, h: 115, l: 105, c: 108, ro: 13424, rh: 13804, rl: 12629, rc: 12949 },
+            { m: 11, o: 108, h: 124, l: 107, c: 124, ro: 12949, rh: 14900, rl: 12880, rc: 14879 },
+            { m: 12, o: 124, h: 126, l: 116, c: 118, ro: 14879, rh: 15152, rl: 13981, rc: 14137 }
+          ]
+        },
+        {
+          round: 4, hiddenYear: 2023,
+          intradayEvents: [
+            {
+              afterMonth: 4, category: "公司法說會", subTag: "未來財測",
+              title: "mama 奪「智慧運算晶片」代理，未來毛利大躍進！",
+              content: "資料中心需求極旺、訂單能見度直達明年，高階晶片將大幅推升未來毛利率！",
+              hostNote: "未來式大利多！第 5 根起一路反攻。"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "全國經濟發展報告",
+              title: "高階半導體出口翻紅，景氣擺脫低迷",
+              content: "新興運算硬體潮帶動晶片外銷回溫，科技製造業重返擴張。",
+              hostNote: "總經確認走出谷底。"
+            },
+            {
+              category: "投顧解盤", analystId: "laowang",
+              title: "老王：「W 底確立、黃金交叉，全面翻多！」",
+              content: "築底後帶量突破下降壓力線，均線重返多頭排列。守住 135 元，準備挑戰前高 151 元！",
+              hostNote: "技術面確認多頭回歸。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 118, h: 129, l: 117, c: 127, ro: 14137, rh: 15493, rl: 14001, rc: 15265 },
+            { m: 2,  o: 127, h: 132, l: 127, c: 129, ro: 15265, rh: 15879, rl: 15265, rc: 15503 },
+            { m: 3,  o: 129, h: 133, l: 126, c: 132, ro: 15503, rh: 15951, rl: 15186, rc: 15868 },
+            { m: 4,  o: 132, h: 133, l: 127, c: 130, ro: 15868, rh: 15973, rl: 15284, rc: 15579 },
+            { m: 5,  o: 130, h: 139, l: 129, c: 138, ro: 15579, rh: 16681, rl: 15424, rc: 16578 },
+            { m: 6,  o: 138, h: 144, l: 137, c: 141, ro: 16578, rh: 17346, rl: 16505, rc: 16915 },
+            { m: 7,  o: 141, h: 145, l: 138, c: 143, ro: 16915, rh: 17463, rl: 16593, rc: 17145 },
+            { m: 8,  o: 143, h: 144, l: 135, c: 138, ro: 17145, rh: 17269, rl: 16264, rc: 16634 },
+            { m: 9,  o: 138, h: 141, l: 135, c: 136, ro: 16634, rh: 16920, rl: 16202, rc: 16353 },
+            { m: 10, o: 136, h: 140, l: 133, c: 133, ro: 16353, rh: 16825, rl: 15975, rc: 16001 },
+            { m: 11, o: 133, h: 145, l: 133, c: 145, ro: 16001, rh: 17441, rl: 15975, rc: 17433 },
+            { m: 12, o: 145, h: 149, l: 144, c: 149, ro: 17433, rh: 17945, rl: 17252, rc: 17930 }
+          ]
+        },
+        {
+          round: 5, hiddenYear: 2024,
+          intradayEvents: [
+            {
+              afterMonth: 7, category: "黑天鵝",
+              title: "鄰國意外升息！套利資金大逃殺，外資狂提款",
+              content: "匯市劇震引發降槓桿，外資大舉拋售科技股，mama 高檔爆量重挫。",
+              hostNote: "第 8 根急殺至 176 元，考驗高檔逃命。"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "公司財報公布", subTag: "過去財報",
+              title: "mama 結算：去年營收再破紀錄、EPS 達標！",
+              content: "公布過去一年已實現財報，累計營收與帳面獲利雙創歷史新高、現金充沛。",
+              hostNote: "第二次過去式財報陷阱，不談明年展望。"
+            },
+            {
+              category: "全國經濟發展報告",
+              title: "貿易保護升溫！高關稅陰影籠罩晶片通路",
+              content: "海外強權擬大幅加徵關稅，高度仰賴跨境調度的晶片供應鏈面臨政策亂流。",
+              hostNote: "埋下第 6 年關稅崩盤伏筆。"
+            },
+            {
+              category: "投顧解盤", analystId: "chaichai",
+              title: "拆拆：「去年賺翻了，明年上看 300 買就對！」",
+              content: "年中大跌洗不掉我們！去年營收又創高、站穩 192 元，關稅都是嚇散戶的，明年全力做多！",
+              hostNote: "拆拆二度發功！觀察現場有沒有人開始笑。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 149, h: 151, l: 143, c: 149, ro: 17930, rh: 18138, rl: 17151, rc: 17889 },
+            { m: 2,  o: 149, h: 158, l: 148, c: 158, ro: 17889, rh: 19023, rl: 17830, rc: 18966 },
+            { m: 3,  o: 158, h: 169, l: 157, c: 169, ro: 18966, rh: 20397, rl: 18881, rc: 20294 },
+            { m: 4,  o: 169, h: 174, l: 160, c: 170, ro: 20294, rh: 20883, rl: 19291, rc: 20396 },
+            { m: 5,  o: 170, h: 182, l: 168, c: 176, ro: 20396, rh: 21937, rl: 20190, rc: 21174 },
+            { m: 6,  o: 176, h: 195, l: 176, c: 192, ro: 21174, rh: 23406, rl: 21174, rc: 23032 },
+            { m: 7,  o: 192, h: 203, l: 191, c: 196, ro: 23032, rh: 24416, rl: 22950, rc: 23570 },
+            { m: 8,  o: 196, h: 196, l: 164, c: 176, ro: 23570, rh: 23570, rl: 19662, rc: 21165 },
+            { m: 9,  o: 176, h: 191, l: 174, c: 185, ro: 21165, rh: 22980, rl: 20922, rc: 22224 },
+            { m: 10, o: 185, h: 197, l: 184, c: 190, ro: 22224, rh: 23713, rl: 22150, rc: 22820 },
+            { m: 11, o: 190, h: 197, l: 184, c: 185, ro: 22820, rh: 23650, rl: 22124, rc: 22262 },
+            { m: 12, o: 185, h: 194, l: 185, c: 192, ro: 22262, rh: 23387, rl: 22262, rc: 23035 }
+          ]
+        },
+        {
+          round: 6, hiddenYear: 2025,
+          intradayEvents: [
+            {
+              afterMonth: 3, category: "黑天鵝",
+              title: "「對等重稅」落地！跨國晶片急凍帶量跳水",
+              content: "海外強權突徵超高額關稅，市場恐慌晶片通路首當其衝，引爆無差別拋售。",
+              hostNote: "第 4 根跳水至 144/155 元，但第 5 根起暴漲至 241 元，小心軋空！"
+            }
+          ],
+          afterMarketNews: [
+            {
+              category: "公司法說會", subTag: "未來財測",
+              title: "關稅烏雲散！mama 高階算力與記憶體「供不應求」",
+              content: "政策轉彎＋算力倍增，高階晶片需求空前旺盛、訂單滿載至明年底，未來毛利將創新高！",
+              hostNote: "最強未來式財測，點火最後一年大行情。"
+            },
+            {
+              category: "法人報告", subTag: "超級主升段",
+              title: "法人狂調目標價！宣告晶片通路「超級主升段」",
+              content: "機構一致看好高階算力與記憶體獲利大躍進，認定這是史無前例的大多頭起點。",
+              hostNote: "趨勢起點報告，預告終局狂飆。"
+            },
+            {
+              category: "投顧解盤", analystId: "laowang",
+              title: "老王：「史詩深 V 創天價，留意正乖離過大！」",
+              content: "超級深 V 站上 241 元天價！但急漲後與月線正乖離擴大，明年務必嚴守均線紀律！",
+              hostNote: "悄悄預告高檔爆量跌破要跑。"
+            }
+          ],
+          candles: [
+            { m: 1,  o: 192, h: 199, l: 187, c: 196, ro: 23035, rh: 23943, rl: 22458, rc: 23525 },
+            { m: 2,  o: 196, h: 198, l: 188, c: 192, ro: 23525, rh: 23732, rl: 22610, rc: 23053 },
+            { m: 3,  o: 192, h: 193, l: 172, c: 172, ro: 23053, rh: 23200, rl: 20695, rc: 20695 },
+            { m: 4,  o: 172, h: 174, l: 144, c: 155, ro: 20695, rh: 20920, rl: 17306, rc: 18640 },
+            { m: 5,  o: 155, h: 181, l: 155, c: 178, ro: 18640, rh: 21780, rl: 18640, rc: 21350 },
+            { m: 6,  o: 178, h: 187, l: 175, c: 185, ro: 21350, rh: 22480, rl: 21040, rc: 22250 },
+            { m: 7,  o: 185, h: 198, l: 184, c: 195, ro: 22250, rh: 23810, rl: 22120, rc: 23500 },
+            { m: 8,  o: 195, h: 206, l: 193, c: 203, ro: 23500, rh: 24750, rl: 23210, rc: 24400 },
+            { m: 9,  o: 203, h: 217, l: 201, c: 215, ro: 24400, rh: 26100, rl: 24180, rc: 25800 },
+            { m: 10, o: 215, h: 229, l: 213, c: 226, ro: 25800, rh: 27540, rl: 25610, rc: 27200 },
+            { m: 11, o: 226, h: 236, l: 222, c: 232, ro: 27200, rh: 28380, rl: 26700, rc: 27950 },
+            { m: 12, o: 232, h: 242, l: 231, c: 241, ro: 27950, rh: 29110, rl: 27780, rc: 28963 }
+          ]
+        },
+        {
+          round: 7, hiddenYear: 2026,
+          intradayEvents: [
+            {
+              afterMonth: 4, category: "黑天鵝", subTag: "高檔警報",
+              title: "高檔突襲！市場瘋傳新晶片良率卡關、出貨遞延",
+              content: "外資突發警示報告，稱新晶片良率不佳恐遞延出貨，質疑 mama 短線漲過頭。",
+              hostNote: "5 月恐嚇多軍假警報！把高槓桿多軍嚇出場，其實後面一路飆到 416 元！"
+            },
+            {
+              afterMonth: 10, category: "黑天鵝",
+              title: "高檔天崩！上游晶片巨頭突傳高層震撼彈",
+              content: "算力變現疑慮未消，上游龍頭突傳靈魂人物去留風波，外資狂倒貨引爆踩踏！",
+              hostNote: "終極真崩跌！第 11 根跳水至 323 元，果斷逃命或放空者逆襲奪冠！"
+            }
+          ],
+          afterMarketNews: [],
+          candles: [
+            { m: 1,  o: 241, h: 262, l: 240, c: 259, ro: 28963, rh: 31520, rl: 28860, rc: 31200 },
+            { m: 2,  o: 259, h: 278, l: 256, c: 275, ro: 31200, rh: 33430, rl: 30780, rc: 33100 },
+            { m: 3,  o: 275, h: 298, l: 271, c: 294, ro: 33100, rh: 35840, rl: 32590, rc: 35400 },
+            { m: 4,  o: 294, h: 314, l: 289, c: 309, ro: 35400, rh: 37760, rl: 34750, rc: 37200 },
+            { m: 5,  o: 309, h: 332, l: 305, c: 328, ro: 37200, rh: 39930, rl: 36680, rc: 39500 },
+            { m: 6,  o: 328, h: 352, l: 324, c: 348, ro: 39500, rh: 42330, rl: 38960, rc: 41800 },
+            { m: 7,  o: 348, h: 372, l: 342, c: 368, ro: 41800, rh: 44740, rl: 41130, rc: 44200 },
+            { m: 8,  o: 368, h: 388, l: 360, c: 383, ro: 44200, rh: 46660, rl: 43290, rc: 46100 },
+            { m: 9,  o: 383, h: 405, l: 378, c: 402, ro: 46100, rh: 48705, rl: 45460, rc: 48300 },
+            { m: 10, o: 402, h: 416, l: 398, c: 407, ro: 48300, rh: 49968, rl: 47860, rc: 48900 },
+            { m: 11, o: 407, h: 408, l: 300, c: 323, ro: 48900, rh: 49060, rl: 36033, rc: 38800 },
+            { m: 12, o: 323, h: 348, l: 318, c: 341, ro: 38800, rh: 41850, rl: 38240, rc: 40963 }
+          ]
+        }
+      ]
+    };
+
+    /* 9 位預設 AI 同事（當真人幽靈不足 9 位時自動補齊） */
+    const AI_ROSTER = [
+      { name: "歐印阿宏", style: "yolo_bull" },
+      { name: "穩健小美", style: "steady_bull" },
+      { name: "空軍大衛", style: "permabear" },
+      { name: "當沖凱文", style: "momentum" },
+      { name: "拆拆鐵粉", style: "chaichai_fan" },
+      { name: "反指標傑克", style: "contrarian" },
+      { name: "技術老陳", style: "trend" },
+      { name: "人資安娜", style: "cautious" },
+      { name: "隔日沖阿凱", style: "news_hunter" }
+    ];
+
+    /* =========================================================================
+       2. 工具函式與歷屆真人幽靈儲存（localStorage + 記憶體備援）
+       ========================================================================= */
+    const $ = id => document.getElementById(id);
+    const fmtMoney = n => Math.round(n).toLocaleString("en-US");
+    const fmtPct = r => `${r > 0 ? "+" : ""}${(r * 100).toFixed(1)}%`;
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    let toastTimer = null;
+    function showToast(msg, durationMs = 2400) {
+      const el = $("app-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), durationMs);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✓ 已複製加入網址！");
+      } catch (e) {
+        showToast("請長按選取上方網址複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       2.5 雙模即時同步層 NetSync（Firebase RTDB REST+SSE / 本機 BroadcastChannel）
+       ========================================================================= */
+    const DB_URL_STORAGE_KEY = "mama_tycoon_firebase_url_v1";
+
+    function normalizeDbUrl(url) {
+      const s = String(url || "").trim().replace(/\/+$/, "");
+      if (!s) return "";
+      if (!/^https:\/\/[a-zA-Z0-9.-]+/.test(s)) return "";
+      return s;
+    }
+
+    // 將 Firebase EventSource 的 put / patch 事件精準套用到本機物件
+    function applyFirebaseTreePatch(root, eventType, path, data) {
+      const parts = String(path || "/").split("/").filter(Boolean);
+      if (parts.length === 0) {
+        if (eventType === "patch" && data && typeof data === "object") {
+          return Object.assign(root && typeof root === "object" ? root : {}, data);
+        }
+        return data && typeof data === "object" ? data : {};
+      }
+      if (!root || typeof root !== "object") root = {};
+      let cur = root;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const k = parts[i];
+        if (!cur[k] || typeof cur[k] !== "object") cur[k] = {};
+        cur = cur[k];
+      }
+      const leaf = parts[parts.length - 1];
+      if (data === null) {
+        delete cur[leaf];
+      } else if (eventType === "patch" && typeof data === "object") {
+        cur[leaf] = Object.assign(cur[leaf] && typeof cur[leaf] === "object" ? cur[leaf] : {}, data);
+      } else {
+        cur[leaf] = data;
+      }
+      return root;
+    }
+
+    const NetSync = {
+      dbUrl: "",
+      bc: null,
+      activeStreams: [],
+      pollTimers: [],
+
+      init() {
+        const params = new URLSearchParams(window.location.search);
+        const urlFromQuery = normalizeDbUrl(params.get("db"));
+        let saved = "";
+        try { saved = normalizeDbUrl(localStorage.getItem(DB_URL_STORAGE_KEY)); } catch (e) {}
+        this.dbUrl = urlFromQuery || normalizeDbUrl(DEFAULT_FIREBASE_DB_URL) || saved;
+        if (urlFromQuery) {
+          try { localStorage.setItem(DB_URL_STORAGE_KEY, urlFromQuery); } catch (e) {}
+        }
+        if (typeof BroadcastChannel !== "undefined") {
+          try { this.bc = new BroadcastChannel("mama_tycoon_live_bus_v1"); } catch (e) {}
+        }
+        this.updateStatusUI();
+      },
+
+      isCloud() {
+        return Boolean(this.dbUrl);
+      },
+
+      setDbUrl(url) {
+        const clean = normalizeDbUrl(url);
+        this.dbUrl = clean;
+        try {
+          if (clean) localStorage.setItem(DB_URL_STORAGE_KEY, clean);
+          else localStorage.removeItem(DB_URL_STORAGE_KEY);
+        } catch (e) {}
+        this.updateStatusUI();
+        GhostStore.load();
+      },
+
+      updateStatusUI() {
+        const dot = $("cloud-dot");
+        const txt = $("cloud-status-text");
+        if (dot) dot.classList.toggle("online", this.isCloud());
+        if (txt) {
+          txt.textContent = this.isCloud()
+            ? "雲端連線已啟用（可跨手機掃碼）"
+            : "本機模式（單機／雙分頁試測）";
+        }
+        const hostHint = $("host-net-mode-hint");
+        if (hostHint) {
+          hostHint.textContent = this.isCloud()
+            ? "☁️ 雲端單一連線低流量模式：免費版可穩撐 90+ 人手機掃碼即時對戰！"
+            : "💻 本機測試模式：目前僅支援同瀏覽器開新分頁測試；點右側「雲端連線」填入 Firebase 即可支援全場手機。";
+        }
+      },
+
+      stopAllListeners() {
+        this.activeStreams.forEach(s => { try { s.close(); } catch (e) {} });
+        this.activeStreams = [];
+        this.pollTimers.forEach(t => clearInterval(t));
+        this.pollTimers = [];
+        if (this.bc) this.bc.onmessage = null;
+      },
+
+      // ---- 寫入房間狀態（主持人呼叫）----
+      async writeRoomState(roomId, payload) {
+        if (this.isCloud()) {
+          try {
+            await fetch(`${this.dbUrl}/rooms/${roomId}/state.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+          } catch (e) {}
+        } else {
+          try { localStorage.setItem(`mama_room_${roomId}_state`, JSON.stringify(payload)); } catch (e) {}
+          if (this.bc) this.bc.postMessage({ type: "room_state", roomId, payload });
+        }
+      },
+
+      // ---- 寫入單一玩家狀態（玩家手機呼叫）----
+      async writePlayer(roomId, playerId, payload) {
+        if (this.isCloud()) {
+          try {
+            await fetch(`${this.dbUrl}/rooms/${roomId}/players/${playerId}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+          } catch (e) {}
+        } else {
+          const key = `mama_room_${roomId}_players`;
+          let map = {};
+          try { map = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+          map[playerId] = payload;
+          try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {}
+          if (this.bc) this.bc.postMessage({ type: "player_put", roomId, playerId, payload });
+        }
+      },
+
+      // ---- 踢除／移除單一玩家（主持人呼叫）----
+      async removePlayer(roomId, playerId) {
+        if (this.isCloud()) {
+          try {
+            await fetch(`${this.dbUrl}/rooms/${roomId}/players/${playerId}.json`, { method: "DELETE" });
+          } catch (e) {}
+        } else {
+          const key = `mama_room_${roomId}_players`;
+          let map = {};
+          try { map = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+          delete map[playerId];
+          try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {}
+          if (this.bc) this.bc.postMessage({ type: "player_del", roomId, playerId });
+        }
+      },
+
+      async clearRoomPlayers(roomId) {
+        if (this.isCloud()) {
+          try {
+            await fetch(`${this.dbUrl}/rooms/${roomId}/players.json`, { method: "DELETE" });
+          } catch (e) {}
+        } else {
+          try { localStorage.removeItem(`mama_room_${roomId}_players`); } catch (e) {}
+        }
+      },
+
+      // ---- 訂閱房間狀態（玩家手機呼叫）----
+      subscribeRoomState(roomId, onData) {
+        if (this.isCloud()) {
+          let cache = {};
+          const url = `${this.dbUrl}/rooms/${roomId}/state.json`;
+          let fallbackStarted = false;
+          const startPoll = () => {
+            if (fallbackStarted) return;
+            fallbackStarted = true;
+            const timer = setInterval(async () => {
+              try {
+                const res = await fetch(url);
+                if (res.ok) {
+                  const d = await res.json();
+                  if (d) onData(d);
+                }
+              } catch (e) {}
+            }, 1200);
+            this.pollTimers.push(timer);
+          };
+
+          if (typeof EventSource !== "undefined") {
+            const es = new EventSource(url);
+            const handle = (type, ev) => {
+              try {
+                const msg = JSON.parse(ev.data);
+                cache = applyFirebaseTreePatch(cache, type, msg.path, msg.data);
+                if (cache && Object.keys(cache).length > 0) onData(cache);
+              } catch (e) {}
+            };
+            es.addEventListener("put", ev => handle("put", ev));
+            es.addEventListener("patch", ev => handle("patch", ev));
+            es.onerror = () => startPoll();
+            this.activeStreams.push(es);
+          } else {
+            startPoll();
+          }
+        } else {
+          const readLocal = () => {
+            try {
+              const raw = localStorage.getItem(`mama_room_${roomId}_state`);
+              if (raw) onData(JSON.parse(raw));
+            } catch (e) {}
+          };
+          readLocal();
+          if (this.bc) {
+            this.bc.onmessage = ev => {
+              if (ev.data && ev.data.type === "room_state" && ev.data.roomId === roomId) {
+                onData(ev.data.payload);
+              }
+            };
+          }
+          const timer = setInterval(readLocal, 600);
+          this.pollTimers.push(timer);
+        }
+      },
+
+      // ---- 訂閱全部玩家名單（主持人呼叫）----
+      subscribePlayers(roomId, onMapChange) {
+        if (this.isCloud()) {
+          let cache = {};
+          const url = `${this.dbUrl}/rooms/${roomId}/players.json`;
+          let fallbackStarted = false;
+          const startPoll = () => {
+            if (fallbackStarted) return;
+            fallbackStarted = true;
+            const timer = setInterval(async () => {
+              try {
+                const res = await fetch(url);
+                if (res.ok) {
+                  const d = await res.json();
+                  cache = d && typeof d === "object" ? d : {};
+                  onMapChange(cache);
+                }
+              } catch (e) {}
+            }, 1500);
+            this.pollTimers.push(timer);
+          };
+
+          if (typeof EventSource !== "undefined") {
+            const es = new EventSource(url);
+            const handle = (type, ev) => {
+              try {
+                const msg = JSON.parse(ev.data);
+                cache = applyFirebaseTreePatch(cache, type, msg.path, msg.data);
+                onMapChange(cache || {});
+              } catch (e) {}
+            };
+            es.addEventListener("put", ev => handle("put", ev));
+            es.addEventListener("patch", ev => handle("patch", ev));
+            es.onerror = () => startPoll();
+            this.activeStreams.push(es);
+          } else {
+            startPoll();
+          }
+        } else {
+          const readLocal = () => {
+            try {
+              const raw = localStorage.getItem(`mama_room_${roomId}_players`);
+              onMapChange(raw ? JSON.parse(raw) : {});
+            } catch (e) { onMapChange({}); }
+          };
+          readLocal();
+          if (this.bc) {
+            this.bc.onmessage = ev => {
+              if (!ev.data || ev.data.roomId !== roomId) return;
+              if (ev.data.type === "player_put" || ev.data.type === "player_del") {
+                readLocal();
+              }
+            };
+          }
+          const timer = setInterval(readLocal, 700);
+          this.pollTimers.push(timer);
+        }
+      }
+    };
+
+    const GHOST_STORAGE_KEY = "mama_tycoon_ghosts_v2";
+
+    const GhostStore = {
+      records: [],
+      async load() {
+        let localList = [];
+        try {
+          const raw = localStorage.getItem(GHOST_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              localList = parsed.filter(r => r && r.name && Array.isArray(r.timeline) && r.timeline.length === 84);
+            }
+          }
+        } catch (err) {}
+
+        // 若已啟用雲端 Firebase，同步讀取跨裝置歷屆玩家幽靈紀錄
+        if (NetSync.isCloud()) {
+          try {
+            const res = await fetch(`${NetSync.dbUrl}/ghosts.json`);
+            if (res.ok) {
+              const cloudObj = await res.json();
+              if (cloudObj && typeof cloudObj === "object") {
+                const cloudList = Object.values(cloudObj).filter(r => r && r.name && Array.isArray(r.timeline) && r.timeline.length === 84);
+                const merged = new Map();
+                [...cloudList, ...localList].forEach(r => merged.set(r.id, r));
+                this.records = Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 40);
+                updateLobbyGhostUI();
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+
+        this.records = localList;
+        updateLobbyGhostUI();
+      },
+      save(record) {
+        this.records.unshift(record);
+        if (this.records.length > 30) {
+          this.records = this.records.slice(0, 30);
+        }
+        try {
+          localStorage.setItem(GHOST_STORAGE_KEY, JSON.stringify(this.records));
+        } catch (err) {}
+        if (NetSync.isCloud()) {
+          fetch(`${NetSync.dbUrl}/ghosts/${record.id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record)
+          }).catch(() => {});
+        }
+        updateLobbyGhostUI();
+        return true;
+      },
+      pickOpponents(limit = 9) {
+        if (this.records.length === 0) return [];
+        const byScore = [...this.records].sort((a, b) => b.finalEquity - a.finalEquity);
+        const picked = [];
+        const usedIds = new Set();
+
+        // 先挑最多 4 位高分強者
+        for (const r of byScore) {
+          if (picked.length >= Math.min(4, limit)) break;
+          picked.push(r);
+          usedIds.add(r.id);
+        }
+        // 其餘補入最新完賽玩家
+        for (const r of this.records) {
+          if (picked.length >= limit) break;
+          if (!usedIds.has(r.id)) {
+            picked.push(r);
+            usedIds.add(r.id);
+          }
+        }
+        return picked;
+      }
+    };
+
+    function updateLobbyGhostUI() {
+      const count = GhostStore.records.length;
+      const el = $("ghost-lobby-count");
+      const details = $("ghost-preview-details");
+      const listEl = $("ghost-preview-list");
+      if (!el) return;
+
+      if (count === 0) {
+        el.textContent = "尚無紀錄（AI 陪戰）";
+        details.classList.add("hidden");
+        return;
+      }
+
+      el.textContent = `已收錄 ${count} 人`;
+      details.classList.remove("hidden");
+      const topList = [...GhostStore.records].sort((a, b) => b.finalEquity - a.finalEquity).slice(0, 12);
+      listEl.innerHTML = topList.map(r => `
+        <div class="ghost-preview-item">
+          <span>${esc(r.name)}</span>
+          <span class="tabular" style="color:var(--gold-soft);font-weight:700;">${fmtMoney(r.finalEquity)} 元</span>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       3. 全域遊戲狀態
+       ========================================================================= */
+    const state = {
+      screen: "lobby",          // lobby | host-lobby | tutorial | game | final | remote
+      role: "solo",             // solo | host | remote
+      roomId: "",
+      pace: "standard",         // standard | fast
+      playerName: "股神小明",
+
+      phase: "idle",            // lobby | premarket | intraday | paused_news | settle | aftermarket | final
+      roundIdx: 0,              // 0..6
+      candleIdx: 0,             // 0..11
+      candleProgress: 0,        // 0..1 當前 K 棒進度
+      phaseTimeLeft: 0,
+
+      // 主持人事件遞增序號（確保手機端精準不重複結算）
+      roundStartSeq: 0,
+      candleCloseSeq: 0,
+      resumeSeq: 0,
+      lastClosePrice: 100,
+      lastClosedCandle: -1,
+      resumeExecPrice: 100,
+      lastNetPushTs: 0,
+      lastRankDrawTs: 0,
+      hostSyncTimer: null,
+      hostPlayersMap: {},
+      hostResetArmed: false,
+      pendingJoinRoom: "",
+
+      // 即時價格與由真實走勢推出的當根 K 棒高低
+      livePrice: 100,
+      liveHigh: 100,
+      liveLow: 100,
+      tickPath: [],             // 當根 K 棒的走勢節點陣列
+      yMinSmooth: null,
+      yMaxSmooth: null,
+
+      // 盤中事件與盤後新聞
+      triggeredMonths: new Set(),
+      pendingNews: null,
+      amNewsIdx: 0,
+
+      // 換倉冷卻（1 秒）
+      cdRemainingMs: 0,
+
+      // 玩法彈窗暫停
+      helpPaused: false,
+
+      // 參賽者陣列（index 0 固定為真人玩家）
+      participants: [],
+      // 記錄玩家 84 根 K 棒軌跡（存成未來幽靈對手）
+      myTimeline: [],
+      // 7 年年度戰績紀錄
+      yearHistory: [],
+
+      // 終局是否揭曉真實台股
+      truthRevealed: false,
+
+      // 主迴圈時間戳
+      lastFrameTs: 0,
+      rafId: null
+    };
+
+    function getTiming() {
+      return GAME_DATA.config.paces[state.pace];
+    }
+
+    function getCurrentRound() {
+      return GAME_DATA.rounds[state.roundIdx];
+    }
+
+    function getMe() {
+      return state.participants.find(p => p.isMe) || null;
+    }
+
+    function showScreen(name) {
+      state.screen = name;
+      ["lobby", "host-lobby", "tutorial", "game", "final", "remote"].forEach(s => {
+        const el = $(`${s}-screen`);
+        if (el) el.classList.toggle("hidden", s !== name);
+      });
+      if (name === "game") {
+        requestAnimationFrame(() => drawKlineChart());
+      } else if (name === "final") {
+        requestAnimationFrame(() => renderFinalTablesAndCharts());
+      }
+    }
+
+    function hideAllOverlays() {
+      ["overlay-premarket", "overlay-intraday-news", "overlay-settle", "overlay-aftermarket"].forEach(id => {
+        $(id).classList.add("hidden");
+      });
+    }
+
+    /* =========================================================================
+       4. 建倉、即時淨值與斷頭公式
+       ========================================================================= */
+    function calcEquity(p, price) {
+      if (p.isLiquidated) return 0;
+      if (p.leverage === 0 || !p.entryPrice) return p.entryEquity;
+      const pctMove = (price - p.entryPrice) / p.entryPrice;
+      const raw = p.entryEquity * (1 + p.leverage * pctMove);
+      return Math.max(0, raw);
+    }
+
+    function calcPositionRoi(p, price) {
+      if (p.isLiquidated || p.leverage === 0 || !p.entryPrice) return 0;
+      const pctMove = (price - p.entryPrice) / p.entryPrice;
+      return Math.max(-1, p.leverage * pctMove);
+    }
+
+    function setParticipantPosition(p, newPosId, execPrice, triggerCooldown = false) {
+      if (p.isLiquidated) return false;
+      const changed = (p.posId !== newPosId);
+      const currentEq = calcEquity(p, execPrice);
+      if (currentEq <= 0) {
+        liquidateParticipant(p);
+        return false;
+      }
+      const posObj = GAME_DATA.positions[newPosId];
+      p.posId = posObj.id;
+      p.leverage = posObj.leverage;
+      p.entryEquity = currentEq;
+      p.entryPrice = execPrice;
+      p.equity = currentEq;
+      p.queuedPosId = null;
+
+      if (p.isMe && changed && triggerCooldown) {
+        state.cdRemainingMs = GAME_DATA.config.cooldownMs;
+        updateCooldownUI();
+      }
+      return changed;
+    }
+
+    function liquidateParticipant(p) {
+      p.isLiquidated = true;
+      p.equity = 0;
+      p.entryEquity = 0;
+      p.posId = "cash";
+      p.leverage = 0;
+      p.queuedPosId = null;
+      if (p.isMe) {
+        state.cdRemainingMs = 0;
+        updateCooldownUI();
+      }
+    }
+
+    function updateCooldownUI() {
+      const wrap = $("cd-bar-wrap");
+      const label = $("cd-label-text");
+      const timeText = $("cd-time-text");
+      const fill = $("cd-bar-fill");
+      if (state.cdRemainingMs > 0) {
+        wrap.classList.add("is-cooling");
+        label.textContent = "⏳ 換倉冷卻中";
+        timeText.textContent = `${(state.cdRemainingMs / 1000).toFixed(1)}s`;
+        fill.style.width = `${(state.cdRemainingMs / GAME_DATA.config.cooldownMs) * 100}%`;
+      } else {
+        wrap.classList.remove("is-cooling");
+        label.textContent = "✓ 就緒（換倉冷卻 1s）";
+        timeText.textContent = "就緒";
+        fill.style.width = "0%";
+      }
+    }
+
+    /* =========================================================================
+       5. 真實 K 棒走勢路徑產生器（逐幀推出上下引線）
+       ========================================================================= */
+    function buildCandleTickPath(c) {
+      // 決定先探低再衝高，或先衝高再探低（紅 K 通常先下探再拉升，綠 K 先反彈再殺低）
+      const isUp = c.c >= c.o;
+      const firstExt = isUp ? c.l : c.h;
+      const secondExt = isUp ? c.h : c.l;
+
+      // 建立 24 個平滑微幅波動的真實跳動點，保證精準觸及 h 與 l 並收在 c
+      const anchors = [
+        { t: 0.00, p: c.o },
+        { t: 0.14, p: c.o + (firstExt - c.o) * 0.55 },
+        { t: 0.28, p: firstExt },
+        { t: 0.46, p: firstExt + (secondExt - firstExt) * 0.42 },
+        { t: 0.62, p: firstExt + (secondExt - firstExt) * 0.78 },
+        { t: 0.76, p: secondExt },
+        { t: 0.90, p: secondExt + (c.c - secondExt) * 0.65 },
+        { t: 1.00, p: c.c }
+      ];
+
+      const steps = 32;
+      const path = [];
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        let a0 = anchors[0], a1 = anchors[anchors.length - 1];
+        for (let k = 0; k < anchors.length - 1; k++) {
+          if (u >= anchors[k].t && u <= anchors[k + 1].t) {
+            a0 = anchors[k];
+            a1 = anchors[k + 1];
+            break;
+          }
+        }
+        const span = Math.max(0.0001, a1.t - a0.t);
+        const localT = (u - a0.t) / span;
+        let p = a0.p + (a1.p - a0.p) * localT;
+
+        // 加入極微小的盤中雜訊並嚴格限制在 [l, h] 區間，頭尾鎖死
+        if (i > 0 && i < steps && Math.abs(u - 0.28) > 0.04 && Math.abs(u - 0.76) > 0.04) {
+          const amp = (c.h - c.l) * 0.06;
+          p += (Math.sin(i * 2.7 + c.m * 1.9) * 0.6 + Math.cos(i * 4.1) * 0.4) * amp;
+          p = Math.max(c.l, Math.min(c.h, p));
+        }
+        path.push(p);
+      }
+      return path;
+    }
+
+    function sampleTickPrice(path, progress) {
+      if (!path || path.length === 0) return state.livePrice;
+      const clamped = Math.max(0, Math.min(1, progress));
+      const idxF = clamped * (path.length - 1);
+      const i0 = Math.floor(idxF);
+      const i1 = Math.min(path.length - 1, i0 + 1);
+      const frac = idxF - i0;
+      return path[i0] + (path[i1] - path[i0]) * frac;
+    }
+
+    function resetLiveCandle(candle) {
+      state.livePrice = candle.o;
+      state.liveHigh = candle.o;
+      state.liveLow = candle.o;
+      state.tickPath = buildCandleTickPath(candle);
+      state.candleProgress = 0;
+    }
+
+    /* =========================================================================
+       6. AI 同事決策邏輯（依性格回應盤勢與新聞）
+       ========================================================================= */
+    function decideAIPosition(ai, round, monthIdx, eventObj) {
+      if (ai.isLiquidated) return "cash";
+      const r = round.round;
+      const m = monthIdx + 1;
+
+      // 若是盤中新聞觸發點，依風格反應
+      if (eventObj) {
+        const isBullishNews = eventObj.category === "公司法說會";
+        if (ai.style === "yolo_bull") return isBullishNews ? "long_5x" : (Math.random() < 0.5 ? "long_2x" : "cash");
+        if (ai.style === "permabear") return isBullishNews ? "cash" : "short_2x";
+        if (ai.style === "news_hunter") {
+          if (r === 2 && m === 5) return "short_2x"; // 第2年急殺後誘空
+          if (r === 7 && m === 4) return "short_2x"; // 第7年5月恐嚇多軍上當
+          return isBullishNews ? "long_5x" : "short_5x";
+        }
+        if (ai.style === "contrarian") {
+          return isBullishNews ? "short_1x" : "long_2x";
+        }
+        if (ai.style === "cautious") return "cash";
+        return isBullishNews ? "long_2x" : "short_1x";
+      }
+
+      // 一般盤中月度微調
+      const candles = round.candles;
+      const prev = candles[Math.max(0, monthIdx - 1)];
+      const upPrev = prev.c >= prev.o;
+
+      switch (ai.style) {
+        case "yolo_bull":
+          return (r === 3 && m >= 4) ? "long_1x" : (Math.random() < 0.7 ? "long_5x" : "long_2x");
+        case "steady_bull":
+          return (r === 3 && m >= 3 && m <= 10) ? "cash" : "long_1x";
+        case "permabear":
+          return (r === 3 || (r === 6 && m <= 4) || (r === 7 && m >= 11)) ? "short_2x" : "short_1x";
+        case "chaichai_fan":
+          if (r === 3 || r === 6) return m <= 4 ? "long_5x" : "long_2x";
+          return "long_2x";
+        case "momentum":
+          return upPrev ? "long_2x" : "short_2x";
+        case "trend":
+          if (r === 3 && m >= 3 && m <= 10) return "short_1x";
+          if (r === 7 && m >= 11) return "short_2x";
+          return "long_2x";
+        case "contrarian":
+          return upPrev ? "short_1x" : "long_1x";
+        case "cautious":
+          return upPrev ? "long_1x" : "cash";
+        case "news_hunter":
+          return upPrev ? "long_2x" : "cash";
+        default:
+          return "long_1x";
+      }
+    }
+
+    /* =========================================================================
+       7. 賽程與狀態機控制（完整支援單人模式與講座大螢幕 Host 同步廣播）
+       ========================================================================= */
+    function buildHostRoomStatePayload() {
+      const round = getCurrentRound();
+      const openP = round ? round.candles[0].o : 100;
+      const amList = round ? (round.afterMarketNews || []) : [];
+      const amItem = (state.phase === "aftermarket" && amList[state.amNewsIdx]) ? amList[state.amNewsIdx] : null;
+
+      // 由主持人統一結算名次並壓縮成極簡 { playerId: rank }，大幅降低全場手機流量與連線數
+      const sorted = [...state.participants]
+        .map(p => ({
+          id: p.id,
+          eq: p.isLiquidated ? 0 : (state.phase === "intraday" ? calcEquity(p, state.livePrice) : p.equity)
+        }))
+        .sort((a, b) => b.eq - a.eq);
+      const ranks = {};
+      sorted.forEach((item, idx) => {
+        ranks[item.id] = idx + 1;
+      });
+
+      return {
+        roomId: state.roomId,
+        phase: state.phase,
+        roundIdx: state.roundIdx,
+        roundNum: round ? round.round : 1,
+        candleIdx: state.candleIdx,
+        openPrice: openP,
+        livePrice: Number(state.livePrice.toFixed(2)),
+        phaseTimeLeft: Number(Math.max(0, state.phaseTimeLeft).toFixed(1)),
+        roundStartSeq: state.roundStartSeq,
+        candleCloseSeq: state.candleCloseSeq,
+        lastClosePrice: state.lastClosePrice,
+        lastClosedCandle: state.lastClosedCandle,
+        resumeSeq: state.resumeSeq,
+        resumeExecPrice: state.resumeExecPrice,
+        pendingNews: state.pendingNews ? {
+          category: state.pendingNews.category,
+          title: state.pendingNews.title,
+          content: state.pendingNews.content
+        } : null,
+        afterMarketHeadline: amItem ? amItem.title : "",
+        truthRevealed: state.truthRevealed,
+        totalPlayers: sorted.length,
+        ranks,
+        updatedAt: Date.now()
+      };
+    }
+
+    function pushHostStateNow() {
+      if (state.hostSyncTimer) {
+        clearTimeout(state.hostSyncTimer);
+        state.hostSyncTimer = null;
+      }
+      if (state.role !== "host" || !state.roomId) return;
+      state.lastNetPushTs = performance.now();
+      NetSync.writeRoomState(state.roomId, buildHostRoomStatePayload());
+    }
+
+    // 節流推播（非盤中時段有玩家報到、預約或回報結算時，將最新名次打包廣播出去）
+    function scheduleHostStatePush() {
+      if (state.role !== "host" || !state.roomId || state.hostSyncTimer) return;
+      state.hostSyncTimer = setTimeout(() => {
+        state.hostSyncTimer = null;
+        if (state.role === "host" && state.roomId) {
+          pushHostStateNow();
+        }
+      }, 500);
+    }
+
+    function syncHostParticipantsFromMap(playersMap) {
+      state.hostPlayersMap = playersMap || {};
+      const list = Object.values(state.hostPlayersMap)
+        .filter(p => p && p.id && p.name)
+        .map(p => {
+          const item = {
+            id: p.id,
+            name: p.name,
+            isMe: false,
+            isGhost: false,
+            isAI: false,
+            posId: p.posId || "cash",
+            leverage: Number(p.leverage || 0),
+            entryEquity: Number(p.entryEquity ?? GAME_DATA.config.initialCash),
+            entryPrice: Number(p.entryPrice ?? 100),
+            equity: Number(p.equity ?? GAME_DATA.config.initialCash),
+            yearStartEquity: Number(p.yearStartEquity ?? GAME_DATA.config.initialCash),
+            isLiquidated: Boolean(p.isLiquidated),
+            queuedPosId: p.queuedPosId || null,
+            bailouts: Number(p.bailouts || 0)
+          };
+          if (state.phase === "intraday" && !item.isLiquidated) {
+            item.equity = calcEquity(item, state.livePrice);
+          }
+          return item;
+        });
+      state.participants = list;
+
+      if (state.screen === "host-lobby") {
+        renderHostLobbyRoster();
+        scheduleHostStatePush();
+      } else if (state.screen === "game") {
+        updateHostControlPanel();
+        renderLeaderboard();
+        if (state.phase !== "intraday") scheduleHostStatePush();
+      } else if (state.screen === "final") {
+        renderFinalRankList();
+        scheduleHostStatePush();
+      }
+    }
+
+    function buildJoinUrl(roomId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams();
+      params.set("room", roomId);
+      // 若使用者透過 UI 設定了 Firebase URL（非寫死在程式碼內），自動帶入網址讓手機掃碼即連
+      if (NetSync.isCloud() && NetSync.dbUrl !== normalizeDbUrl(DEFAULT_FIREBASE_DB_URL)) {
+        params.set("db", NetSync.dbUrl);
+      }
+      return `${base}?${params.toString()}`;
+    }
+
+    function renderQrCode(url) {
+      const box = $("host-qr-frame");
+      if (!box) return;
+      box.innerHTML = "";
+      try {
+        if (typeof qrcode === "function") {
+          const qr = qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+          return;
+        }
+      } catch (e) {}
+      box.innerHTML = `<div style="color:#0f172a;font-weight:900;font-size:1rem;padding:12px;">請複製下方網址<br>或輸入房號加入</div>`;
+    }
+
+    function openHostLobby() {
+      NetSync.stopAllListeners();
+      state.role = "host";
+      state.roomId = String(Math.floor(1000 + Math.random() * 9000));
+      state.phase = "lobby";
+      state.roundIdx = 0;
+      state.roundStartSeq = 0;
+      state.candleCloseSeq = 0;
+      state.resumeSeq = 0;
+      state.truthRevealed = false;
+      state.participants = [];
+      state.hostPlayersMap = {};
+
+      const joinUrl = buildJoinUrl(state.roomId);
+      $("host-room-code").textContent = state.roomId;
+      $("host-join-url").textContent = joinUrl;
+      renderQrCode(joinUrl);
+      NetSync.updateStatusUI();
+
+      NetSync.clearRoomPlayers(state.roomId);
+      pushHostStateNow();
+      NetSync.subscribePlayers(state.roomId, map => syncHostParticipantsFromMap(map));
+
+      renderHostLobbyRoster();
+      showScreen("host-lobby");
+    }
+
+    function renderHostLobbyRoster() {
+      const count = state.participants.length;
+      $("host-player-count").textContent = `已報到 ${count} 人`;
+      const grid = $("host-roster-grid");
+      if (count === 0) {
+        grid.innerHTML = `<span style="color:var(--text-muted);font-size:0.96rem;">等待玩家掃碼加入中...（可點左側「模擬手機」先在瀏覽器實測）</span>`;
+        return;
+      }
+      grid.innerHTML = state.participants.map(p => `
+        <span class="roster-pill">
+          <span>${esc(p.name)}</span>
+          <button type="button" class="roster-kick" data-kick-id="${esc(p.id)}" title="移除玩家">×</button>
+        </span>
+      `).join("");
+
+      grid.querySelectorAll(".roster-kick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.kickId;
+          NetSync.removePlayer(state.roomId, pid);
+          showToast("已移除該名玩家");
+        });
+      });
+    }
+
+    function startHostGame() {
+      state.role = "host";
+      state.yearHistory = [];
+      state.roundIdx = 0;
+      state.truthRevealed = false;
+      state.helpPaused = false;
+      state.hostResetArmed = false;
+
+      $("solo-control-box").classList.add("hidden");
+      $("host-control-box").classList.remove("hidden");
+      $("host-live-room-badge").textContent = `房號 ${state.roomId}`;
+      $("rank-sub-label").textContent = "即時戰況";
+
+      showScreen("game");
+      startRound(0);
+
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      state.lastFrameTs = performance.now();
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function updateHostControlPanel() {
+      if (state.role !== "host") return;
+      const total = state.participants.length;
+      let nLong = 0, nShort = 0, nCash = 0, nDead = 0;
+      state.participants.forEach(p => {
+        if (p.isLiquidated) { nDead++; nCash++; }
+        else if (p.leverage > 0) nLong++;
+        else if (p.leverage < 0) nShort++;
+        else nCash++;
+      });
+      const denom = Math.max(1, total);
+      const pLong = Math.round((nLong / denom) * 100);
+      const pShort = Math.round((nShort / denom) * 100);
+      const pCash = Math.max(0, 100 - pLong - pShort);
+
+      $("host-alive-stat").textContent = `線上 ${total} 人・斷頭 ${nDead} 人`;
+      $("sent-long-txt").textContent = `做多 ${pLong}%`;
+      $("sent-cash-txt").textContent = `空手 ${pCash}%`;
+      $("sent-short-txt").textContent = `做空 ${pShort}%`;
+      $("sent-long-bar").style.width = `${pLong}%`;
+      $("sent-cash-bar").style.width = `${pCash}%`;
+      $("sent-short-bar").style.width = `${pShort}%`;
+    }
+
+    function initNewGame() {
+      NetSync.stopAllListeners();
+      state.role = "solo";
+      state.roomId = "";
+      $("solo-control-box").classList.remove("hidden");
+      $("host-control-box").classList.add("hidden");
+      $("rank-sub-label").textContent = "依總資產";
+
+      const ghosts = GhostStore.pickOpponents(9);
+      const participants = [];
+
+      // index 0：玩家本人
+      participants.push({
+        id: "me",
+        name: state.playerName,
+        isMe: true,
+        isGhost: false,
+        isAI: false,
+        posId: "cash",
+        leverage: 0,
+        entryEquity: GAME_DATA.config.initialCash,
+        entryPrice: 100,
+        equity: GAME_DATA.config.initialCash,
+        yearStartEquity: GAME_DATA.config.initialCash,
+        isLiquidated: false,
+        queuedPosId: null,
+        bailouts: 0
+      });
+
+      // 加入歷屆真人幽靈對手
+      ghosts.forEach((g, idx) => {
+        participants.push({
+          id: `ghost_${idx}`,
+          name: g.name,
+          isMe: false,
+          isGhost: true,
+          isAI: false,
+          ghostTimeline: g.timeline,
+          posId: "cash",
+          leverage: 0,
+          entryEquity: GAME_DATA.config.initialCash,
+          entryPrice: 100,
+          equity: GAME_DATA.config.initialCash,
+          yearStartEquity: GAME_DATA.config.initialCash,
+          isLiquidated: false,
+          queuedPosId: null,
+          bailouts: 0
+        });
+      });
+
+      // 不足 9 位對手時由內建 AI 補滿
+      const needAI = Math.max(0, 9 - ghosts.length);
+      for (let i = 0; i < needAI; i++) {
+        const tmpl = AI_ROSTER[i];
+        participants.push({
+          id: `ai_${i}`,
+          name: tmpl.name,
+          style: tmpl.style,
+          isMe: false,
+          isGhost: false,
+          isAI: true,
+          posId: "cash",
+          leverage: 0,
+          entryEquity: GAME_DATA.config.initialCash,
+          entryPrice: 100,
+          equity: GAME_DATA.config.initialCash,
+          yearStartEquity: GAME_DATA.config.initialCash,
+          isLiquidated: false,
+          queuedPosId: null,
+          bailouts: 0
+        });
+      }
+
+      state.participants = participants;
+      state.myTimeline = [];
+      state.yearHistory = [];
+      state.roundIdx = 0;
+      state.truthRevealed = false;
+      state.helpPaused = false;
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+
+      showScreen("game");
+      startRound(0);
+
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      state.lastFrameTs = performance.now();
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function startRound(rIdx) {
+      state.roundIdx = rIdx;
+      const round = getCurrentRound();
+      const firstCandle = round.candles[0];
+      const openPrice = firstCandle.o;
+
+      state.candleIdx = 0;
+      state.triggeredMonths = new Set();
+      state.pendingNews = null;
+      state.amNewsIdx = 0;
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+
+      // 重置本回合即時 K 棒與平滑 Y 軸
+      resetLiveCandle(firstCandle);
+      state.yMinSmooth = null;
+      state.yMaxSmooth = null;
+
+      // 盤前處理：斷頭者發放 20 萬紓困金，其餘玩家保留跨回合留倉
+      let bailCount = 0;
+      let meBailed = false;
+
+      if (state.role === "host") {
+        // 主持人模式：遞增 roundStartSeq，由各玩家手機自動執行紓困與留倉初始化
+        state.roundStartSeq++;
+        bailCount = state.participants.filter(p => rIdx > 0 && p.isLiquidated).length;
+      } else {
+        state.participants.forEach(p => {
+          if (p.isGhost) {
+            const prevSnap = rIdx > 0 ? p.ghostTimeline[rIdx * 12 - 1] : null;
+            if (prevSnap && prevSnap.dead) {
+              p.equity = GAME_DATA.config.bailoutCash;
+              p.yearStartEquity = GAME_DATA.config.bailoutCash;
+              p.isLiquidated = false;
+              p.posId = "cash";
+              p.leverage = 0;
+              bailCount++;
+            } else {
+              p.equity = prevSnap ? prevSnap.eq : GAME_DATA.config.initialCash;
+              p.yearStartEquity = Math.max(1, p.equity);
+              p.isLiquidated = false;
+            }
+            return;
+          }
+
+          if (rIdx > 0 && p.isLiquidated) {
+            p.isLiquidated = false;
+            p.equity = GAME_DATA.config.bailoutCash;
+            p.entryEquity = GAME_DATA.config.bailoutCash;
+            p.entryPrice = openPrice;
+            p.posId = "cash";
+            p.leverage = 0;
+            p.bailouts++;
+            bailCount++;
+            if (p.isMe) meBailed = true;
+          } else {
+            p.equity = calcEquity(p, openPrice);
+          }
+
+          p.yearStartEquity = Math.max(1, p.equity);
+          p.queuedPosId = null;
+
+          if (p.isAI) {
+            const aiPos = decideAIPosition(p, round, 0, null);
+            setParticipantPosition(p, aiPos, openPrice, false);
+          }
+        });
+      }
+
+      state.phase = "premarket";
+      state.phaseTimeLeft = getTiming().preSec;
+
+      hideAllOverlays();
+      $("overlay-premarket").classList.remove("hidden");
+      $("pre-round-label").textContent = `第 ${round.round} 年 盤前`;
+      $("pre-count-num").textContent = Math.ceil(state.phaseTimeLeft);
+
+      const banner = $("pre-bailout-banner");
+      if (meBailed) {
+        banner.textContent = "💰 已領 20 萬紓困金，重設空手再出發！";
+        banner.classList.remove("hidden");
+      } else if (bailCount > 0) {
+        banner.textContent = `💰 本回合發放 20 萬紓困金給 ${bailCount} 位玩家`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      $("top-round-badge").textContent = `第 ${round.round} 年`;
+      $("chart-month-label").textContent = "盤前準備";
+      pushHostStateNow();
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function beginIntraday() {
+      const round = getCurrentRound();
+      const firstCandle = round.candles[0];
+      state.phase = "intraday";
+      state.candleIdx = 0;
+      state.phaseTimeLeft = getTiming().intraSec;
+      resetLiveCandle(firstCandle);
+
+      hideAllOverlays();
+      $("chart-month-label").textContent = "1 / 12 月";
+      pushHostStateNow();
+      updateHUD();
+      updateOrderUI();
+      drawKlineChart();
+    }
+
+    function triggerIntradayNews(ev) {
+      state.phase = "paused_news";
+      state.pendingNews = ev;
+      state.triggeredMonths.add(ev.afterMonth);
+
+      // 盤中新聞暫停時解除冷卻，讓玩家思考預約下一根倉位
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+
+      // AI 預約新聞後的部位
+      const round = getCurrentRound();
+      state.participants.forEach(p => {
+        if (p.isAI && !p.isLiquidated) {
+          p.queuedPosId = decideAIPosition(p, round, state.candleIdx, ev);
+        }
+      });
+
+      hideAllOverlays();
+      $("overlay-intraday-news").classList.remove("hidden");
+      $("in-news-cat").textContent = ev.category;
+      const subEl = $("in-news-sub");
+      if (ev.subTag) {
+        subEl.textContent = ev.subTag;
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.classList.add("hidden");
+      }
+      $("in-news-title").textContent = ev.title;
+      $("in-news-body").textContent = ev.content;
+      $("in-news-host").textContent = ev.hostNote || "主控請依現場節奏解說。";
+
+      const me = getMe();
+      const hint = $("in-reserve-hint");
+      if (state.role === "host") {
+        hint.innerHTML = "📱 現場玩家正透過手機<strong>預約下單</strong>，解說完畢請按下繼續！";
+      } else if (me && me.isLiquidated) {
+        hint.innerHTML = "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。";
+      } else {
+        hint.innerHTML = "💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！";
+      }
+
+      pushHostStateNow();
+      updateOrderUI();
+      drawKlineChart();
+    }
+
+    function resumeFromNews() {
+      if (state.phase !== "paused_news") return;
+      const round = getCurrentRound();
+      const prevClose = round.candles[state.candleIdx].c;
+
+      if (state.role === "host") {
+        state.resumeSeq++;
+        state.resumeExecPrice = prevClose;
+      } else {
+        // 在恢復瞬間將所有預約單以前一根收盤價（＝下一根開盤價）成交
+        state.participants.forEach(p => {
+          if (p.isGhost || p.isLiquidated) return;
+          if (p.queuedPosId) {
+            setParticipantPosition(p, p.queuedPosId, prevClose, p.isMe);
+          }
+        });
+      }
+
+      state.pendingNews = null;
+      state.candleIdx++;
+      resetLiveCandle(round.candles[state.candleIdx]);
+      state.phase = "intraday";
+
+      hideAllOverlays();
+      $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+      pushHostStateNow();
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function finalizeCandle(cIdx) {
+      const round = getCurrentRound();
+      const candle = round.candles[cIdx];
+      const closePrice = candle.c;
+      const globalIdx = state.roundIdx * 12 + cIdx;
+
+      state.livePrice = closePrice;
+      state.liveHigh = Math.max(state.liveHigh, candle.h);
+      state.liveLow = Math.min(state.liveLow, candle.l);
+
+      if (state.role === "host") {
+        state.candleCloseSeq++;
+        state.lastClosePrice = closePrice;
+        state.lastClosedCandle = cIdx;
+        // 同步先在本機更新顯示值，各手機收到 candleCloseSeq 後會回報最終精確結算
+        state.participants.forEach(p => {
+          if (!p.isLiquidated) {
+            const eq = calcEquity(p, closePrice);
+            if (eq <= 0) liquidateParticipant(p);
+            else p.equity = eq;
+          }
+        });
+        pushHostStateNow();
+        return;
+      }
+
+      state.participants.forEach(p => {
+        if (p.isGhost) {
+          const snap = p.ghostTimeline[globalIdx];
+          if (snap) {
+            p.equity = snap.eq;
+            p.isLiquidated = !!snap.dead;
+            p.leverage = snap.lev || 0;
+          }
+          return;
+        }
+        if (p.isLiquidated) return;
+
+        // 依收盤價結算損益並判定是否歸 0 斷頭
+        const eq = calcEquity(p, closePrice);
+        if (eq <= 0) {
+          liquidateParticipant(p);
+        } else {
+          p.equity = eq;
+          if (p.isAI && cIdx < 11 && Math.random() < 0.45) {
+            const nextPos = decideAIPosition(p, round, cIdx + 1, null);
+            setParticipantPosition(p, nextPos, closePrice, false);
+          }
+        }
+      });
+
+      const me = getMe();
+      if (me) {
+        state.myTimeline[globalIdx] = {
+          eq: Math.round(me.equity),
+          lev: me.leverage,
+          dead: me.isLiquidated ? 1 : 0
+        };
+      }
+    }
+
+    function finishRound() {
+      const round = getCurrentRound();
+      const me = getMe();
+      const openP = round.candles[0].o;
+      const closeP = round.candles[11].c;
+      const mamaRoi = (closeP - openP) / openP;
+
+      if (state.role === "host") {
+        const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+        const topPlayer = sorted[0];
+        const avgRoi = state.participants.length > 0
+          ? state.participants.reduce((s, p) => s + (p.isLiquidated ? -1 : (p.equity - p.yearStartEquity) / Math.max(1, p.yearStartEquity)), 0) / state.participants.length
+          : 0;
+        const deadCount = state.participants.filter(p => p.isLiquidated).length;
+
+        state.yearHistory.push({
+          round: round.round,
+          hiddenYear: round.hiddenYear,
+          mamaRoi,
+          myRoi: avgRoi,
+          endEquity: topPlayer ? topPlayer.equity : GAME_DATA.config.initialCash,
+          liquidated: false
+        });
+
+        state.phase = "settle";
+        hideAllOverlays();
+        $("overlay-settle").classList.remove("hidden");
+        $("settle-round-title").textContent = `第 ${round.round} 年 全場結算`;
+        $("settle-my-roi").textContent = fmtPct(avgRoi);
+        $("settle-my-roi").className = `settle-val tabular ${avgRoi > 0 ? "c-up" : avgRoi < 0 ? "c-down" : "c-flat"}`;
+        $("settle-mama-roi").textContent = fmtPct(mamaRoi);
+        $("settle-mama-roi").className = `settle-val tabular ${mamaRoi > 0 ? "c-up" : mamaRoi < 0 ? "c-down" : "c-flat"}`;
+
+        const badge = $("settle-verdict-badge");
+        badge.textContent = topPlayer ? `目前首富：${topPlayer.name} 👑` : "本回合結算";
+        badge.className = "pct-pill bg-up";
+        $("settle-summary-text").textContent = deadCount > 0
+          ? `本回合共 ${deadCount} 人斷頭（下回合盤前發放 20 萬紓困金）`
+          : `全場平均績效 ${fmtPct(avgRoi)}（全員存活！）`;
+      } else {
+        const myRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / me.yearStartEquity;
+        state.yearHistory.push({
+          round: round.round,
+          hiddenYear: round.hiddenYear,
+          mamaRoi,
+          myRoi,
+          endEquity: me.equity,
+          liquidated: me.isLiquidated
+        });
+
+        state.phase = "settle";
+        state.cdRemainingMs = 0;
+        updateCooldownUI();
+
+        hideAllOverlays();
+        $("overlay-settle").classList.remove("hidden");
+        $("settle-round-title").textContent = `第 ${round.round} 年 結算`;
+        $("settle-my-roi").textContent = fmtPct(myRoi);
+        $("settle-my-roi").className = `settle-val tabular ${myRoi > 0 ? "c-up" : myRoi < 0 ? "c-down" : "c-flat"}`;
+        $("settle-mama-roi").textContent = fmtPct(mamaRoi);
+        $("settle-mama-roi").className = `settle-val tabular ${mamaRoi > 0 ? "c-up" : mamaRoi < 0 ? "c-down" : "c-flat"}`;
+
+        const badge = $("settle-verdict-badge");
+        if (me.isLiquidated) {
+          badge.textContent = "本年斷頭 💥";
+          badge.className = "pct-pill bg-down";
+          $("settle-summary-text").textContent = round.round < 7
+            ? "下回合盤前將發放 20 萬紓困金助你復活！"
+            : "7 年對決結束，準備揭曉總結算！";
+        } else if (myRoi >= mamaRoi) {
+          badge.textContent = "跑贏大盤 🏆";
+          badge.className = "pct-pill bg-up";
+          $("settle-summary-text").textContent = `年底資產 ${fmtMoney(me.equity)} 元`;
+        } else {
+          badge.textContent = "跑輸大盤";
+          badge.className = "pct-pill bg-flat";
+          $("settle-summary-text").textContent = `年底資產 ${fmtMoney(me.equity)} 元`;
+        }
+      }
+
+      const toAmBtn = $("to-aftermarket-btn");
+      if (!round.afterMarketNews || round.afterMarketNews.length === 0) {
+        toAmBtn.textContent = "🏆 查看最終結算 →";
+      } else {
+        toAmBtn.textContent = "查看盤後解盤 →";
+      }
+
+      $("top-timer").textContent = "收盤";
+      pushHostStateNow();
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function openAfterMarketNews() {
+      const round = getCurrentRound();
+      const list = round.afterMarketNews || [];
+      if (list.length === 0) {
+        if (state.roundIdx < 6) {
+          startRound(state.roundIdx + 1);
+        } else {
+          enterFinalScreen();
+        }
+        return;
+      }
+      state.phase = "aftermarket";
+      state.amNewsIdx = 0;
+      renderAfterMarketCard();
+      hideAllOverlays();
+      $("overlay-aftermarket").classList.remove("hidden");
+      pushHostStateNow();
+    }
+
+    function renderAfterMarketCard() {
+      const round = getCurrentRound();
+      const list = round.afterMarketNews;
+      const item = list[state.amNewsIdx];
+      const card = $("am-card");
+      const catEl = $("am-news-cat");
+      const subEl = $("am-news-sub");
+
+      card.style.borderColor = "var(--border-light)";
+      card.style.boxShadow = "0 18px 40px rgba(0, 0, 0, 0.6)";
+      catEl.style.background = "rgba(56, 189, 248, 0.18)";
+      catEl.style.color = "#7dd3fc";
+      catEl.style.borderColor = "rgba(56, 189, 248, 0.45)";
+
+      if (item.analystId && GAME_DATA.analysts[item.analystId]) {
+        const an = GAME_DATA.analysts[item.analystId];
+        card.style.borderColor = an.color;
+        card.style.boxShadow = `0 0 28px ${an.color}44`;
+        catEl.textContent = `投顧解盤｜${an.name}`;
+        catEl.style.background = `${an.color}33`;
+        catEl.style.color = "#ffffff";
+        catEl.style.borderColor = an.color;
+        subEl.textContent = an.badge;
+        subEl.classList.remove("hidden");
+      } else {
+        catEl.textContent = item.category;
+        if (item.subTag) {
+          subEl.textContent = item.subTag;
+          subEl.classList.remove("hidden");
+        } else {
+          subEl.classList.add("hidden");
+        }
+      }
+
+      $("am-news-step").textContent = `${state.amNewsIdx + 1} / ${list.length}`;
+      $("am-news-title").textContent = item.title;
+      $("am-news-body").textContent = item.content;
+      $("am-news-host").textContent = item.hostNote || "主控可自由補充講評。";
+
+      const nextBtn = $("am-next-btn");
+      if (state.amNewsIdx < list.length - 1) {
+        nextBtn.textContent = "下一則 →";
+      } else if (state.roundIdx < 6) {
+        nextBtn.textContent = `進入第 ${round.round + 1} 年 →`;
+      } else {
+        nextBtn.textContent = "🏆 查看最終結算 →";
+      }
+      pushHostStateNow();
+    }
+
+    function renderFinalRankList() {
+      const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+      $("final-rank-grid").innerHTML = sorted.map((p, idx) => {
+        const rank = idx + 1;
+        const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
+        const tot = (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
+        const tagHtml = (p.isMe || state.role === "host")
+          ? ""
+          : (p.isGhost ? `<span class="npc-tag tag-real">真人</span>` : `<span class="npc-tag tag-ai">AI</span>`);
+        return `
+          <div class="rank-row ${p.isMe ? "is-me" : ""}">
+            <div class="rank-left">
+              <span class="rank-idx ${rClass}">${rank}</span>
+              <span class="rank-name">${esc(p.name)}</span>
+              ${tagHtml}
+            </div>
+            <div class="rank-nums">
+              <div class="rank-money tabular">${fmtMoney(p.equity)}</div>
+              <div class="rank-pct tabular ${tot > 0 ? "c-up" : tot < 0 ? "c-down" : "c-flat"}">${fmtPct(tot)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function enterFinalScreen() {
+      state.phase = "final";
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+
+      const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+      if (state.role === "host") {
+        const champ = sorted[0];
+        const champRoi = champ ? (champ.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash : 0;
+        $("final-rank-badge").textContent = champ ? `👑 mama 首富誕生：${champ.name}` : "🏆 全員對決結束";
+        $("final-equity").textContent = champ ? `${fmtMoney(champ.equity)} 元` : "1,000,000 元";
+        $("final-total-roi").textContent = `冠軍總報酬 ${fmtPct(champRoi)}`;
+        $("final-total-roi").className = `pct-pill tabular ${champRoi > 0 ? "bg-up" : champRoi < 0 ? "bg-down" : "bg-flat"}`;
+        $("final-bailout-stat").textContent = `共 ${sorted.length} 位玩家參賽`;
+        $("ghost-saved-badge").classList.add("hidden");
+        pushHostStateNow();
+      } else {
+        const me = getMe();
+        if (me && state.myTimeline.length === 84) {
+          const saved = GhostStore.save({
+            id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: me.name,
+            finalEquity: Math.round(me.equity),
+            timeline: state.myTimeline,
+            createdAt: Date.now()
+          });
+          $("ghost-saved-badge").classList.toggle("hidden", !saved);
+        }
+        const myRank = sorted.findIndex(p => p.isMe) + 1;
+        const totalRoi = (me.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
+        const beatCount = state.yearHistory.filter(y => !y.liquidated && y.myRoi >= y.mamaRoi).length;
+
+        $("final-rank-badge").textContent = myRank === 1 ? "👑 第 1 名・mama 首富！" : `🏆 第 ${myRank} 名 / ${sorted.length} 人`;
+        $("final-equity").textContent = `${fmtMoney(me.equity)} 元`;
+        $("final-total-roi").textContent = `總報酬 ${fmtPct(totalRoi)}`;
+        $("final-total-roi").className = `pct-pill tabular ${totalRoi > 0 ? "bg-up" : totalRoi < 0 ? "bg-down" : "bg-flat"}`;
+        $("final-bailout-stat").textContent = `跑贏 ${beatCount}/7 年・紓困 ${me.bailouts} 次`;
+      }
+
+      $("reveal-truth-btn").classList.remove("hidden");
+      $("toggle-truth-btn").classList.add("hidden");
+
+      renderFinalRankList();
+      showScreen("final");
+    }
+
+    function renderFinalTablesAndCharts() {
+      const reveal = state.truthRevealed;
+      $("overview-chart-title").textContent = reveal
+        ? "🇹🇼 台灣加權指數 2020–2026（12,026 → 49,968 → 40,963）"
+        : "mama 7 年完整月 K 線";
+      $("overview-mode-badge").textContent = reveal ? "真實台股" : "模擬視角";
+      $("th-market-col").textContent = reveal ? "台股" : "mama";
+
+      $("perf-tbody").innerHTML = state.yearHistory.map(y => {
+        const yrLabel = reveal ? `${y.hiddenYear} 年` : `第 ${y.round} 年`;
+        const verdict = y.liquidated
+          ? `<span class="c-down" style="font-weight:800;">斷頭 💥</span>`
+          : (y.myRoi >= y.mamaRoi
+            ? `<span class="c-up" style="font-weight:800;">勝 🏆</span>`
+            : `<span class="c-flat">敗</span>`);
+        return `
+          <tr>
+            <td style="font-weight:700;">${yrLabel}</td>
+            <td class="tabular ${y.mamaRoi > 0 ? "c-up" : y.mamaRoi < 0 ? "c-down" : "c-flat"}">${fmtPct(y.mamaRoi)}</td>
+            <td class="tabular ${y.myRoi > 0 ? "c-up" : y.myRoi < 0 ? "c-down" : "c-flat"}" style="font-weight:800;">${fmtPct(y.myRoi)}</td>
+            <td class="tabular">${fmtMoney(y.endEquity)}</td>
+            <td>${verdict}</td>
+          </tr>
+        `;
+      }).join("");
+
+      drawOverviewChart();
+      drawComparisonBarChart();
+    }
+
+    /* =========================================================================
+       8. 主迴圈（requestAnimationFrame）
+       ========================================================================= */
+    function gameLoop(now) {
+      const dtMs = Math.min(80, Math.max(0, now - state.lastFrameTs));
+      state.lastFrameTs = now;
+      const dt = dtMs / 1000;
+
+      if (!state.helpPaused && state.screen === "game") {
+        // 更新換倉冷卻倒數
+        if (state.cdRemainingMs > 0) {
+          state.cdRemainingMs = Math.max(0, state.cdRemainingMs - dtMs);
+          updateCooldownUI();
+          if (state.cdRemainingMs === 0) {
+            updateOrderUI();
+          }
+        }
+
+        if (state.phase === "premarket") {
+          state.phaseTimeLeft -= dt;
+          const ceilSec = Math.max(1, Math.ceil(state.phaseTimeLeft));
+          $("pre-count-num").textContent = ceilSec;
+          $("top-timer").textContent = `${Math.max(0, state.phaseTimeLeft).toFixed(1)}s`;
+          if (state.phaseTimeLeft <= 0) {
+            beginIntraday();
+          }
+        } else if (state.phase === "intraday") {
+          const round = getCurrentRound();
+          const candleDur = getTiming().intraSec / 12;
+          state.candleProgress += dt / candleDur;
+          state.phaseTimeLeft = Math.max(0, (12 - state.candleIdx - Math.min(1, state.candleProgress)) * candleDur);
+
+          if (state.candleProgress >= 1) {
+            // 結束當前這根月 K 棒
+            finalizeCandle(state.candleIdx);
+            const finishedMonth = state.candleIdx + 1;
+
+            // 檢查此根與下一根之間是否有盤中新聞
+            const hitEvent = (round.intradayEvents || []).find(ev => ev.afterMonth === finishedMonth);
+            if (hitEvent && state.candleIdx < 11) {
+              updateHUD();
+              renderLeaderboard();
+              triggerIntradayNews(hitEvent);
+            } else if (state.candleIdx < 11) {
+              state.candleIdx++;
+              resetLiveCandle(round.candles[state.candleIdx]);
+              $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+              updateHUD();
+              renderLeaderboard();
+            } else {
+              finishRound();
+            }
+          } else {
+            // 沿著真實走勢路徑取樣即時價，動態推出當根 K 棒的 liveHigh 與 liveLow
+            const pNow = sampleTickPrice(state.tickPath, state.candleProgress);
+            state.livePrice = pNow;
+            if (pNow > state.liveHigh) state.liveHigh = pNow;
+            if (pNow < state.liveLow) state.liveLow = pNow;
+
+            // 即時刷新非幽靈玩家的浮動資產（盤中顯示用，收盤 finalizeCandle 才判定斷頭）
+            const globalIdx = state.roundIdx * 12 + state.candleIdx;
+            state.participants.forEach(p => {
+              if (p.isGhost) {
+                const prevEq = globalIdx > 0 ? (p.ghostTimeline[globalIdx - 1]?.eq ?? GAME_DATA.config.initialCash) : GAME_DATA.config.initialCash;
+                const nextEq = p.ghostTimeline[globalIdx]?.eq ?? prevEq;
+                p.equity = prevEq + (nextEq - prevEq) * state.candleProgress;
+              } else if (!p.isLiquidated) {
+                p.equity = calcEquity(p, state.livePrice);
+              }
+            });
+
+            $("top-timer").textContent = `${state.phaseTimeLeft.toFixed(1)}s`;
+            updateHUD();
+            if (now - state.lastRankDrawTs >= 150) {
+              state.lastRankDrawTs = now;
+              renderLeaderboard();
+            }
+            if (state.role === "host" && now - state.lastNetPushTs >= 500) {
+              pushHostStateNow();
+            }
+          }
+          drawKlineChart();
+        }
+      }
+
+      if (state.screen === "game") {
+        state.rafId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    /* =========================================================================
+       9. HUD、按鈕與排行榜渲染
+       ========================================================================= */
+    function updateHUD() {
+      const round = getCurrentRound();
+      if (!round) return;
+
+      const openP = round.candles[0].o;
+      const yearPct = (state.livePrice - openP) / openP;
+
+      $("top-price").textContent = state.livePrice.toFixed(1).replace(/\.0$/, "");
+      const topPctEl = $("top-year-pct");
+      topPctEl.textContent = `本年 ${fmtPct(yearPct)}`;
+      topPctEl.className = `pct-pill tabular ${yearPct > 0 ? "bg-up" : yearPct < 0 ? "bg-down" : "bg-flat"}`;
+
+      if (state.role === "host") {
+        updateHostControlPanel();
+        return;
+      }
+
+      const me = getMe();
+      if (!me) return;
+
+      const posRoi = calcPositionRoi(me, state.livePrice);
+      const myYearRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / me.yearStartEquity;
+
+      $("my-equity").textContent = fmtMoney(me.equity);
+
+      const posPill = $("my-pos-roi");
+      posPill.textContent = `部位 ${fmtPct(posRoi)}`;
+      posPill.className = `pct-pill tabular ${posRoi > 0 ? "bg-up" : posRoi < 0 ? "bg-down" : "bg-flat"}`;
+
+      const yrPill = $("my-year-roi");
+      yrPill.textContent = `本年 ${fmtPct(myYearRoi)}`;
+      yrPill.className = `pct-pill tabular ${myYearRoi > 0 ? "bg-up" : myYearRoi < 0 ? "bg-down" : "bg-flat"}`;
+
+      const posInfo = GAME_DATA.positions[me.posId];
+      const notional = Math.abs(me.leverage) * me.equity;
+      $("my-pos-label").textContent = me.isLiquidated
+        ? "已斷頭（下回合盤前復活）"
+        : `${posInfo.label}｜部位 ${fmtMoney(notional)}`;
+      $("my-name-tag").textContent = me.name;
+    }
+
+    function updateOrderUI() {
+      const me = getMe();
+      if (!me) return;
+
+      const isTradeable = (state.phase === "premarket" || state.phase === "intraday");
+      const isReserve = (state.phase === "paused_news");
+      const locked = me.isLiquidated || (!isTradeable && !isReserve) || (isTradeable && state.cdRemainingMs > 0);
+
+      document.querySelectorAll("#order-grid .order-btn").forEach(btn => {
+        const pid = btn.dataset.pos;
+        const isActive = (!me.isLiquidated && me.posId === pid);
+        const isQueued = (!me.isLiquidated && isReserve && me.queuedPosId === pid);
+
+        btn.disabled = locked;
+        btn.classList.toggle("is-active", isActive);
+        btn.classList.toggle("is-queued", isQueued);
+
+        let qTag = btn.querySelector(".queue-tag");
+        if (isQueued) {
+          if (!qTag) {
+            qTag = document.createElement("span");
+            qTag.className = "queue-tag";
+            qTag.textContent = "預約";
+            btn.appendChild(qTag);
+          }
+        } else if (qTag) {
+          qTag.remove();
+        }
+      });
+
+      const foot = $("status-foot");
+      if (me.isLiquidated) {
+        foot.textContent = "💥 已斷頭！下回合盤前發 20 萬紓困金";
+      } else if (state.phase === "paused_news") {
+        foot.textContent = me.queuedPosId
+          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，繼續後生效`
+          : "⏸ 可點上方按鈕預約下一根倉位";
+      } else if (state.phase === "settle" || state.phase === "aftermarket") {
+        foot.textContent = "🔒 收盤鎖定，請看左側結算與新聞";
+      } else if (state.cdRemainingMs > 0) {
+        foot.textContent = "⏳ 冷卻中...";
+      } else {
+        foot.textContent = "⌨️ Q/W/E 多・A/S/D 空・Space 空手";
+      }
+    }
+
+    function handleOrderClick(posId) {
+      const me = getMe();
+      if (!me || me.isLiquidated || state.helpPaused) return;
+
+      if (state.phase === "paused_news") {
+        me.queuedPosId = posId;
+        updateOrderUI();
+        return;
+      }
+
+      if (state.phase === "premarket" || state.phase === "intraday") {
+        if (state.cdRemainingMs > 0) return;
+        if (me.posId === posId) return;
+        setParticipantPosition(me, posId, state.livePrice, true);
+        updateHUD();
+        updateOrderUI();
+        renderLeaderboard();
+      }
+    }
+
+    function renderLeaderboard() {
+      const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+      if (state.role === "host" && sorted.length === 0) {
+        $("rank-list").innerHTML = `<div style="color:var(--text-muted);font-size:0.92rem;padding:10px;">尚無玩家連線</div>`;
+        return;
+      }
+      $("rank-list").innerHTML = sorted.slice(0, 30).map((p, idx) => {
+        const rank = idx + 1;
+        const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
+        const dotClass = p.leverage > 0 ? "dot-long" : p.leverage < 0 ? "dot-short" : "dot-cash";
+        const yrRoi = p.isLiquidated ? -1 : (p.equity - p.yearStartEquity) / Math.max(1, p.yearStartEquity);
+        const tagHtml = (p.isMe || state.role === "host")
+          ? ""
+          : (p.isGhost ? `<span class="npc-tag tag-real">真人</span>` : `<span class="npc-tag tag-ai">AI</span>`);
+        const deadHtml = p.isLiquidated ? `<span class="dead-pill">斷頭</span>` : "";
+
+        return `
+          <div class="rank-row ${p.isMe ? "is-me" : ""} ${p.isLiquidated ? "is-dead" : ""}">
+            <div class="rank-left">
+              <span class="rank-idx ${rClass}">${rank}</span>
+              <span class="dir-dot ${dotClass}"></span>
+              <span class="rank-name">${esc(p.name)}</span>
+              ${tagHtml}${deadHtml}
+            </div>
+            <div class="rank-nums">
+              <div class="rank-money tabular">${fmtMoney(p.equity)}</div>
+              <div class="rank-pct tabular ${yrRoi > 0 ? "c-up" : yrRoi < 0 ? "c-down" : "c-flat"}">${fmtPct(yrRoi)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       10. Canvas 圖表繪製（盤中即時月 K、終局 84 根全景圖、7 年雙柱圖）
+       ========================================================================= */
+    function setupCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(100, Math.floor(rect.width));
+      const h = Math.max(100, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawKlineChart() {
+      const canvas = $("kline-canvas");
+      const round = getCurrentRound();
+      if (!canvas || !round) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const candles = round.candles;
+
+      ctx.clearRect(0, 0, w, h);
+      const pad = { top: 24, right: 58, bottom: 30, left: 16 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+      const slotW = plotW / 12;
+
+      // 計算可見根數（盤前 0 根；盤中到當前這根；暫停/收盤包含已完成根數）
+      let visibleCount = 0;
+      if (state.phase === "intraday") {
+        visibleCount = state.candleIdx + 1;
+      } else if (state.phase === "paused_news") {
+        visibleCount = state.candleIdx + 1;
+      } else if (state.phase === "settle" || state.phase === "aftermarket") {
+        visibleCount = 12;
+      }
+
+      // 動態計算 Y 軸上下界：嚴格只看「已完成 K 棒＋當根已走出區間」，絕不偷看未來高低
+      const openBase = candles[0].o;
+      let targetMin = openBase * 0.94;
+      let targetMax = openBase * 1.06;
+
+      for (let i = 0; i < visibleCount; i++) {
+        const c = candles[i];
+        const isCurrent = (i === state.candleIdx && state.phase === "intraday");
+        const hi = isCurrent ? state.liveHigh : c.h;
+        const lo = isCurrent ? state.liveLow : c.l;
+        if (hi > targetMax) targetMax = hi;
+        if (lo < targetMin) targetMin = lo;
+      }
+
+      const margin = Math.max(4, (targetMax - targetMin) * 0.14);
+      targetMin -= margin;
+      targetMax += margin;
+
+      if (state.yMinSmooth === null || state.yMaxSmooth === null) {
+        state.yMinSmooth = targetMin;
+        state.yMaxSmooth = targetMax;
+      } else {
+        state.yMinSmooth += (targetMin - state.yMinSmooth) * 0.22;
+        state.yMaxSmooth += (targetMax - state.yMaxSmooth) * 0.22;
+      }
+
+      const minP = state.yMinSmooth;
+      const maxP = state.yMaxSmooth;
+      const yOf = p => pad.top + ((maxP - p) / Math.max(0.01, maxP - minP)) * plotH;
+
+      // 水平格線與價格刻度
+      ctx.font = "bold 13px Inter, sans-serif";
+      ctx.textAlign = "left";
+      for (let i = 0; i <= 4; i++) {
+        const p = minP + ((maxP - minP) * i) / 4;
+        const y = yOf(p);
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(Math.round(p), w - pad.right + 6, y + 4);
+      }
+
+      // 本年開盤基準虛線
+      const openY = yOf(openBase);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      ctx.beginPath();
+      ctx.moveTo(pad.left, openY);
+      ctx.lineTo(w - pad.right, openY);
+      ctx.stroke();
+      ctx.restore();
+
+      // 月份刻度
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8";
+      for (let i = 0; i < 12; i++) {
+        const cx = pad.left + slotW * (i + 0.5);
+        ctx.fillText(`${i + 1}月`, cx, h - 8);
+      }
+
+      // 繪製已走過與進行中的 K 棒
+      const bodyW = Math.max(8, Math.min(28, slotW * 0.56));
+      for (let i = 0; i < visibleCount; i++) {
+        const c = candles[i];
+        const isCurrent = (i === state.candleIdx && state.phase === "intraday");
+        const curC = isCurrent ? state.livePrice : c.c;
+        const curH = isCurrent ? state.liveHigh : c.h;
+        const curL = isCurrent ? state.liveLow : c.l;
+        const isUp = curC >= c.o;
+        const color = isUp ? "#ef4444" : "#22c55e";
+        const cx = pad.left + slotW * (i + 0.5);
+
+        // 上下引線（僅到目前已走出之 liveHigh / liveLow）
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, yOf(curH));
+        ctx.lineTo(cx, yOf(curL));
+        ctx.stroke();
+
+        // 實體 K 棒
+        const topY = yOf(Math.max(c.o, curC));
+        const botY = yOf(Math.min(c.o, curC));
+        ctx.fillStyle = color;
+        ctx.fillRect(cx - bodyW / 2, topY, bodyW, Math.max(2, botY - topY));
+
+        // 盤中即時現價水平指示線與標籤
+        if (isCurrent) {
+          const curY = yOf(curC);
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + bodyW / 2, curY);
+          ctx.lineTo(w - pad.right, curY);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = color;
+          ctx.fillRect(w - pad.right + 2, curY - 10, 52, 20);
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "left";
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillText(Math.round(curC), w - pad.right + 7, curY + 4);
+          ctx.textAlign = "center";
+          ctx.font = "bold 13px Inter, sans-serif";
+        }
+
+        // 已觸發盤中事件之金色 ! 標記
+        if (state.triggeredMonths.has(c.m)) {
+          const mx = pad.left + slotW * (i + 1);
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(mx, pad.top + 9, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#0b0f17";
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillText("!", mx, pad.top + 13);
+          ctx.font = "bold 13px Inter, sans-serif";
+        }
+      }
+    }
+
+    function drawOverviewChart() {
+      const canvas = $("overview-canvas");
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const reveal = state.truthRevealed;
+      const all = [];
+      GAME_DATA.rounds.forEach(r => r.candles.forEach(c => all.push({ ...c, round: r.round, year: r.hiddenYear })));
+
+      ctx.clearRect(0, 0, w, h);
+      const pad = { top: 24, right: 64, bottom: 28, left: 12 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const vals = all.flatMap(c => reveal ? [c.rl, c.rh] : [c.l, c.h]);
+      let minP = Math.min(...vals), maxP = Math.max(...vals);
+      const span = maxP - minP;
+      minP -= span * 0.08;
+      maxP += span * 0.08;
+
+      const yOf = p => pad.top + ((maxP - p) / (maxP - minP)) * plotH;
+      const step = plotW / all.length;
+
+      ctx.font = "bold 12px Inter, sans-serif";
+      for (let i = 0; i <= 4; i++) {
+        const p = minP + ((maxP - minP) * i) / 4;
+        const y = yOf(p);
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.textAlign = "left";
+        ctx.fillText(Math.round(p).toLocaleString(), w - pad.right + 5, y + 4);
+      }
+
+      // 年度分隔線與年份標籤
+      for (let r = 0; r < 7; r++) {
+        const x = pad.left + r * 12 * step;
+        if (r > 0) {
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+          ctx.beginPath();
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, h - pad.bottom);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "center";
+        const label = reveal ? `${GAME_DATA.rounds[r].hiddenYear}` : `第${r + 1}年`;
+        ctx.fillText(label, x + 6 * step, h - 8);
+      }
+
+      // 繪製 84 根 K 棒
+      const bw = Math.max(2, step * 0.58);
+      all.forEach((c, idx) => {
+        const o = reveal ? c.ro : c.o;
+        const hi = reveal ? c.rh : c.h;
+        const lo = reveal ? c.rl : c.l;
+        const cl = reveal ? c.rc : c.c;
+        const color = cl >= o ? "#ef4444" : "#22c55e";
+        const cx = pad.left + (idx + 0.5) * step;
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, yOf(hi));
+        ctx.lineTo(cx, yOf(lo));
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        const ty = yOf(Math.max(o, cl));
+        const by = yOf(Math.min(o, cl));
+        ctx.fillRect(cx - bw / 2, ty, bw, Math.max(1.5, by - ty));
+      });
+
+      // 揭曉真實台股時，標註關鍵歷史里程碑
+      if (reveal) {
+        const marks = [
+          { idx: 2,  text: "疫情8523",  val: 8523,  dy: 16 },
+          { idx: 33, text: "升息12629", val: 12629, dy: 16 },
+          { idx: 63, text: "關稅17306", val: 17306, dy: 16 },
+          { idx: 81, text: "天價49968", val: 49968, dy: -8 }
+        ];
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        marks.forEach(m => {
+          const cx = pad.left + (m.idx + 0.5) * step;
+          const cy = yOf(m.val);
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillText(m.text, Math.min(w - pad.right - 34, Math.max(pad.left + 32, cx)), cy + m.dy);
+        });
+      }
+    }
+
+    function drawComparisonBarChart() {
+      const canvas = $("bar-canvas");
+      if (!canvas || state.yearHistory.length === 0) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const reveal = state.truthRevealed;
+
+      ctx.clearRect(0, 0, w, h);
+      const pad = { top: 28, right: 14, bottom: 30, left: 48 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const maxAbs = Math.max(0.4, ...state.yearHistory.flatMap(y => [Math.abs(y.myRoi), Math.abs(y.mamaRoi)])) * 1.15;
+      const zeroY = pad.top + plotH / 2;
+      const yOf = r => zeroY - (r / maxAbs) * (plotH / 2);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(pad.left, zeroY);
+      ctx.lineTo(w - pad.right, zeroY);
+      ctx.stroke();
+
+      ctx.font = "bold 12px Inter, sans-serif";
+      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.fillText(`+${Math.round(maxAbs * 100)}%`, pad.left - 6, pad.top + 8);
+      ctx.fillText("0%", pad.left - 6, zeroY + 4);
+      ctx.fillText(`-${Math.round(maxAbs * 100)}%`, pad.left - 6, h - pad.bottom);
+
+      const groupW = plotW / 7;
+      const barW = Math.min(20, groupW * 0.3);
+
+      state.yearHistory.forEach((y, i) => {
+        const cx = pad.left + groupW * (i + 0.5);
+        // 玩家柱（金色）
+        const myY = yOf(y.myRoi);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillRect(cx - barW - 2, Math.min(zeroY, myY), barW, Math.max(2, Math.abs(myY - zeroY)));
+
+        // mama 柱（天藍）
+        const maY = yOf(y.mamaRoi);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(cx + 2, Math.min(zeroY, maY), barW, Math.max(2, Math.abs(maY - zeroY)));
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "center";
+        ctx.fillText(reveal ? `${y.hiddenYear}` : `第${y.round}年`, cx, h - 8);
+      });
+
+      // 圖例
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(pad.left, 7, 12, 9);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("你的績效", pad.left + 16, 16);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(pad.left + 92, 7, 12, 9);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText(reveal ? "台股大盤" : "mama", pad.left + 108, 16);
+    }
+
+    /* =========================================================================
+       10.5 玩家手機極簡遙控器邏輯（Remote Player Mode）
+       ========================================================================= */
+    const remote = {
+      roomId: "",
+      playerId: "",
+      name: "",
+      posId: "cash",
+      leverage: 0,
+      entryEquity: GAME_DATA.config.initialCash,
+      entryPrice: 100,
+      equity: GAME_DATA.config.initialCash,
+      yearStartEquity: GAME_DATA.config.initialCash,
+      isLiquidated: false,
+      queuedPosId: null,
+      bailouts: 0,
+      cdRemainingMs: 0,
+
+      lastRoundStartSeq: 0,
+      lastCandleCloseSeq: 0,
+      lastResumeSeq: 0,
+      yearHistory: [],
+      myTimeline: [],
+      roomState: null,
+      cdTimer: null,
+      savedGhost: false
+    };
+
+    function getRemotePlayerSnapshot() {
+      return {
+        id: remote.playerId,
+        name: remote.name,
+        posId: remote.posId,
+        leverage: remote.leverage,
+        entryEquity: Math.round(remote.entryEquity),
+        entryPrice: Number(remote.entryPrice),
+        equity: Math.round(remote.equity),
+        yearStartEquity: Math.round(remote.yearStartEquity),
+        isLiquidated: remote.isLiquidated,
+        queuedPosId: remote.queuedPosId,
+        bailouts: remote.bailouts,
+        updatedAt: Date.now()
+      };
+    }
+
+    function pushRemoteSnapshot() {
+      if (!remote.roomId || !remote.playerId) return;
+      NetSync.writePlayer(remote.roomId, remote.playerId, getRemotePlayerSnapshot());
+    }
+
+    function joinRoomAsRemote(roomId, playerName) {
+      NetSync.stopAllListeners();
+      state.role = "remote";
+      state.roomId = roomId;
+
+      const sessKey = `mama_sess_${roomId}`;
+      let pid = "";
+      try { pid = sessionStorage.getItem(sessKey) || ""; } catch (e) {}
+      if (!pid) {
+        pid = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        try { sessionStorage.setItem(sessKey, pid); } catch (e) {}
+      }
+
+      Object.assign(remote, {
+        roomId,
+        playerId: pid,
+        name: playerName,
+        posId: "cash",
+        leverage: 0,
+        entryEquity: GAME_DATA.config.initialCash,
+        entryPrice: 100,
+        equity: GAME_DATA.config.initialCash,
+        yearStartEquity: GAME_DATA.config.initialCash,
+        isLiquidated: false,
+        queuedPosId: null,
+        bailouts: 0,
+        cdRemainingMs: 0,
+        lastRoundStartSeq: 0,
+        lastCandleCloseSeq: 0,
+        lastResumeSeq: 0,
+        yearHistory: [],
+        myTimeline: [],
+        roomState: null,
+        savedGhost: false
+      });
+
+      $("rem-room-tag").textContent = `房號 ${roomId}`;
+      $("rem-player-name").textContent = playerName;
+      $("remote-play-body").classList.remove("hidden");
+      $("remote-final-body").classList.add("hidden");
+
+      // 單一連線低流量架構：玩家手機僅訂閱 1 條 state.json（不再訂閱全場 players.json）
+      pushRemoteSnapshot();
+      NetSync.subscribeRoomState(roomId, rs => applyRemoteRoomState(rs));
+      NetSync.subscribePlayers(roomId, map => {
+        remote.playersMap = map || {};
+        updateRemoteRankBadge();
+      });
+
+      if (remote.cdTimer) clearInterval(remote.cdTimer);
+      remote.cdTimer = setInterval(() => {
+        if (remote.cdRemainingMs > 0) {
+          remote.cdRemainingMs = Math.max(0, remote.cdRemainingMs - 50);
+          updateRemoteCooldownUI();
+          if (remote.cdRemainingMs === 0) renderRemoteOrderButtons();
+        }
+      }, 50);
+
+      showScreen("remote");
+      renderRemoteUI();
+      showToast(`已加入房間 ${roomId}！`);
+    }
+
+    function applyRemoteRoomState(rs) {
+      if (!rs || !rs.phase) return;
+      remote.roomState = rs;
+      let dirty = false;
+
+      // 1. 新回合盤前啟動（自動發放斷頭紓困金／保留跨回合留倉）
+      if (rs.roundStartSeq && rs.roundStartSeq > remote.lastRoundStartSeq) {
+        remote.lastRoundStartSeq = rs.roundStartSeq;
+        remote.cdRemainingMs = 0;
+        if (rs.roundIdx > 0 && remote.isLiquidated) {
+          remote.isLiquidated = false;
+          remote.equity = GAME_DATA.config.bailoutCash;
+          remote.entryEquity = GAME_DATA.config.bailoutCash;
+          remote.entryPrice = rs.openPrice;
+          remote.posId = "cash";
+          remote.leverage = 0;
+          remote.bailouts++;
+          showToast("💰 已領取 20 萬紓困金復活！");
+        } else {
+          remote.equity = calcEquity(remote, rs.openPrice);
+        }
+        remote.yearStartEquity = Math.max(1, remote.equity);
+        remote.queuedPosId = null;
+        dirty = true;
+      }
+
+      // 2. 新聞暫停結束、預約單統一成交
+      if (rs.resumeSeq && rs.resumeSeq > remote.lastResumeSeq) {
+        remote.lastResumeSeq = rs.resumeSeq;
+        if (!remote.isLiquidated && remote.queuedPosId) {
+          const posObj = GAME_DATA.positions[remote.queuedPosId];
+          const curEq = calcEquity(remote, rs.resumeExecPrice);
+          if (curEq <= 0) {
+            remote.isLiquidated = true;
+            remote.equity = 0;
+            remote.posId = "cash";
+            remote.leverage = 0;
+          } else {
+            remote.posId = posObj.id;
+            remote.leverage = posObj.leverage;
+            remote.entryEquity = curEq;
+            remote.entryPrice = rs.resumeExecPrice;
+            remote.equity = curEq;
+            remote.cdRemainingMs = GAME_DATA.config.cooldownMs;
+          }
+          remote.queuedPosId = null;
+          dirty = true;
+        }
+      }
+
+      // 3. 單根月 K 棒收盤結算（檢查是否歸 0 斷頭）
+      if (rs.candleCloseSeq && rs.candleCloseSeq > remote.lastCandleCloseSeq) {
+        remote.lastCandleCloseSeq = rs.candleCloseSeq;
+        if (!remote.isLiquidated) {
+          const eq = calcEquity(remote, rs.lastClosePrice);
+          if (eq <= 0) {
+            remote.isLiquidated = true;
+            remote.equity = 0;
+            remote.entryEquity = 0;
+            remote.posId = "cash";
+            remote.leverage = 0;
+            remote.queuedPosId = null;
+            remote.cdRemainingMs = 0;
+            showToast("💥 資產歸零已斷頭！下回合盤前將發紓困金");
+          } else {
+            remote.equity = eq;
+          }
+        }
+        const gIdx = rs.roundIdx * 12 + rs.lastClosedCandle;
+        if (gIdx >= 0 && gIdx < 84) {
+          remote.myTimeline[gIdx] = {
+            eq: Math.round(remote.equity),
+            lev: remote.leverage,
+            dead: remote.isLiquidated ? 1 : 0
+          };
+        }
+        if (rs.lastClosedCandle === 11) {
+          const rObj = GAME_DATA.rounds[rs.roundIdx];
+          if (rObj && !remote.yearHistory.some(y => y.round === rObj.round)) {
+            const mamaRoi = (rObj.candles[11].c - rObj.candles[0].o) / rObj.candles[0].o;
+            const myRoi = remote.isLiquidated ? -1 : (remote.equity - remote.yearStartEquity) / Math.max(1, remote.yearStartEquity);
+            remote.yearHistory.push({
+              round: rObj.round,
+              hiddenYear: rObj.hiddenYear,
+              mamaRoi,
+              myRoi,
+              endEquity: remote.equity,
+              liquidated: remote.isLiquidated
+            });
+          }
+        }
+        dirty = true;
+      }
+
+      // 盤中即時更新浮動資產
+      if (rs.phase === "intraday" && !remote.isLiquidated) {
+        remote.equity = calcEquity(remote, rs.livePrice);
+      }
+      if (rs.phase === "paused_news") {
+        remote.cdRemainingMs = 0;
+      }
+
+      if (dirty) pushRemoteSnapshot();
+      renderRemoteUI();
+    }
+
+    function handleRemoteOrderClick(posId) {
+      const rs = remote.roomState;
+      if (!rs || remote.isLiquidated) return;
+
+      if (rs.phase === "paused_news") {
+        remote.queuedPosId = posId;
+        pushRemoteSnapshot();
+        renderRemoteUI();
+        return;
+      }
+
+      if (rs.phase === "premarket" || rs.phase === "intraday") {
+        if (remote.cdRemainingMs > 0 || remote.posId === posId) return;
+        const execP = rs.phase === "premarket" ? rs.openPrice : rs.livePrice;
+        const curEq = calcEquity(remote, execP);
+        if (curEq <= 0) {
+          remote.isLiquidated = true;
+          remote.equity = 0;
+          remote.posId = "cash";
+          remote.leverage = 0;
+        } else {
+          const posObj = GAME_DATA.positions[posId];
+          remote.posId = posObj.id;
+          remote.leverage = posObj.leverage;
+          remote.entryEquity = curEq;
+          remote.entryPrice = execP;
+          remote.equity = curEq;
+          remote.cdRemainingMs = GAME_DATA.config.cooldownMs;
+        }
+        pushRemoteSnapshot();
+        updateRemoteCooldownUI();
+        renderRemoteUI();
+      }
+    }
+
+    function updateRemoteCooldownUI() {
+      const wrap = $("rem-cd-wrap");
+      const label = $("rem-cd-label");
+      const timeText = $("rem-cd-time");
+      const fill = $("rem-cd-fill");
+      if (remote.cdRemainingMs > 0) {
+        wrap.classList.add("is-cooling");
+        label.textContent = "⏳ 換倉冷卻中";
+        timeText.textContent = `${(remote.cdRemainingMs / 1000).toFixed(1)}s`;
+        fill.style.width = `${(remote.cdRemainingMs / GAME_DATA.config.cooldownMs) * 100}%`;
+      } else {
+        wrap.classList.remove("is-cooling");
+        label.textContent = "✓ 就緒（換倉冷卻 1s）";
+        timeText.textContent = "就緒";
+        fill.style.width = "0%";
+      }
+    }
+
+    function updateRemoteRankBadge() {
+      const rs = remote.roomState;
+      if (!rs || !rs.ranks) return;
+      const rank = rs.ranks[remote.playerId];
+      const total = rs.totalPlayers || Object.keys(rs.ranks).length;
+      if (rank > 0 && total > 0) {
+        $("rem-rank-badge").textContent = `第 ${rank} / ${total} 名`;
+      }
+    }
+
+    function renderRemoteOrderButtons() {
+      const rs = remote.roomState;
+      const phase = rs ? rs.phase : "lobby";
+      const isTradeable = (phase === "premarket" || phase === "intraday");
+      const isReserve = (phase === "paused_news");
+      const locked = remote.isLiquidated || (!isTradeable && !isReserve) || (isTradeable && remote.cdRemainingMs > 0);
+
+      document.querySelectorAll("#remote-order-grid .order-btn").forEach(btn => {
+        const pid = btn.dataset.pos;
+        const isActive = (!remote.isLiquidated && remote.posId === pid);
+        const isQueued = (!remote.isLiquidated && isReserve && remote.queuedPosId === pid);
+        btn.disabled = locked;
+        btn.classList.toggle("is-active", isActive);
+        btn.classList.toggle("is-queued", isQueued);
+
+        let qTag = btn.querySelector(".queue-tag");
+        if (isQueued) {
+          if (!qTag) {
+            qTag = document.createElement("span");
+            qTag.className = "queue-tag";
+            qTag.textContent = "預約";
+            btn.appendChild(qTag);
+          }
+        } else if (qTag) {
+          qTag.remove();
+        }
+      });
+    }
+
+    function renderRemoteUI() {
+      const rs = remote.roomState;
+      const liveP = rs ? rs.livePrice : 100;
+
+      if (rs && rs.phase === "final") {
+        updateRemoteRankBadge();
+        $("remote-play-body").classList.add("hidden");
+        $("remote-final-body").classList.remove("hidden");
+        $("rem-round-badge").textContent = "最終結算";
+        $("rem-price").textContent = Math.round(liveP);
+
+        if (!remote.savedGhost && remote.myTimeline.filter(Boolean).length === 84) {
+          remote.savedGhost = true;
+          GhostStore.save({
+            id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: remote.name,
+            finalEquity: Math.round(remote.equity),
+            timeline: remote.myTimeline,
+            createdAt: Date.now()
+          });
+        }
+
+        const totRoi = (remote.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
+        $("rem-final-rank").textContent = `${$("rem-rank-badge").textContent}・${remote.name}`;
+        $("rem-final-equity").textContent = `${fmtMoney(remote.equity)} 元`;
+        $("rem-final-roi").textContent = `總報酬 ${fmtPct(totRoi)}`;
+        $("rem-final-roi").className = `pct-pill tabular ${totRoi > 0 ? "bg-up" : totRoi < 0 ? "bg-down" : "bg-flat"}`;
+        $("rem-final-bail").textContent = `紓困 ${remote.bailouts} 次`;
+        $("rem-truth-banner").classList.toggle("hidden", !rs.truthRevealed);
+        $("rem-th-mkt").textContent = rs.truthRevealed ? "台股" : "mama";
+
+        $("rem-perf-tbody").innerHTML = remote.yearHistory.map(y => `
+          <tr>
+            <td style="font-weight:700;">${rs.truthRevealed ? `${y.hiddenYear}` : `第${y.round}年`}</td>
+            <td class="tabular ${y.mamaRoi > 0 ? "c-up" : "c-down"}">${fmtPct(y.mamaRoi)}</td>
+            <td class="tabular ${y.myRoi > 0 ? "c-up" : "c-down"}" style="font-weight:800;">${fmtPct(y.myRoi)}</td>
+            <td class="tabular">${fmtMoney(y.endEquity)}</td>
+          </tr>
+        `).join("");
+        return;
+      }
+
+      $("remote-play-body").classList.remove("hidden");
+      $("remote-final-body").classList.add("hidden");
+
+      const phase = rs ? rs.phase : "lobby";
+      $("rem-round-badge").textContent = rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤";
+      $("rem-price").textContent = Number(liveP).toFixed(1).replace(/\.0$/, "");
+
+      const posRoi = calcPositionRoi(remote, liveP);
+      const yrRoi = remote.isLiquidated ? -1 : (remote.equity - remote.yearStartEquity) / Math.max(1, remote.yearStartEquity);
+      $("rem-equity").textContent = fmtMoney(remote.equity);
+
+      const posPill = $("rem-pos-roi");
+      posPill.textContent = `部位 ${fmtPct(posRoi)}`;
+      posPill.className = `pct-pill tabular ${posRoi > 0 ? "bg-up" : posRoi < 0 ? "bg-down" : "bg-flat"}`;
+
+      const yrPill = $("rem-year-roi");
+      yrPill.textContent = `本年 ${fmtPct(yrRoi)}`;
+      yrPill.className = `pct-pill tabular ${yrRoi > 0 ? "bg-up" : yrRoi < 0 ? "bg-down" : "bg-flat"}`;
+
+      const posInfo = GAME_DATA.positions[remote.posId];
+      $("rem-pos-label").textContent = remote.isLiquidated
+        ? "💥 已斷頭（下回合盤前領 20 萬紓困）"
+        : `${posInfo.label}｜部位 ${fmtMoney(Math.abs(remote.leverage) * remote.equity)}`;
+
+      const bTitle = $("rem-banner-title");
+      const bDesc = $("rem-banner-desc");
+      if (phase === "lobby") {
+        bTitle.textContent = "⏳ 等待主持人開始遊戲";
+        bDesc.textContent = "報到成功！請看大螢幕，開盤前 5 秒開放下單。";
+      } else if (phase === "premarket") {
+        bTitle.textContent = `🚦 第 ${rs.roundNum} 年 盤前倒數（${Math.ceil(rs.phaseTimeLeft)}s）`;
+        bDesc.textContent = "現在可以點擊下方按鈕調整開盤部位！";
+      } else if (phase === "intraday") {
+        bTitle.textContent = `📈 盤中交易中（剩 ${rs.phaseTimeLeft.toFixed(0)}s）`;
+        bDesc.textContent = remote.isLiquidated ? "本年已斷頭，請靜待下回合發放紓困金。" : "緊盯大螢幕 K 線，隨時點擊切換部位！";
+      } else if (phase === "paused_news") {
+        bTitle.textContent = `⏸ 盤中快報：${rs.pendingNews ? rs.pendingNews.category : "突發新聞"}`;
+        bDesc.textContent = remote.queuedPosId
+          ? `✅ 已預約「${GAME_DATA.positions[remote.queuedPosId].label}」，繼續後立刻成交！`
+          : (rs.pendingNews ? `${rs.pendingNews.title}（可先按下方預約下單！）` : "請聽主持人解說並預約下單！");
+      } else if (phase === "settle" || phase === "aftermarket") {
+        bTitle.textContent = "🔒 收盤鎖定中";
+        bDesc.textContent = rs.afterMarketHeadline
+          ? `大螢幕解盤：${rs.afterMarketHeadline}`
+          : "請抬頭看大螢幕年度結算與投顧解盤！";
+      }
+
+      updateRemoteCooldownUI();
+      updateRemoteRankBadge();
+      renderRemoteOrderButtons();
+    }
+
+    /* =========================================================================
+       11. 事件綁定與初始化
+       ========================================================================= */
+    function bindEvents() {
+      const nickInput = $("nick-input");
+      const updateCounter = () => {
+        const chars = Array.from(nickInput.value);
+        if (chars.length > GAME_DATA.config.maxNameLength) {
+          nickInput.value = chars.slice(0, GAME_DATA.config.maxNameLength).join("");
+        }
+        $("char-counter").textContent = `${Array.from(nickInput.value).length} / ${GAME_DATA.config.maxNameLength}`;
+      };
+      nickInput.addEventListener("input", updateCounter);
+      updateCounter();
+
+      // 節奏選擇
+      document.querySelectorAll(".pace-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.pace = btn.dataset.pace;
+          document.querySelectorAll(".pace-btn").forEach(b => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      const getCleanNick = () => {
+        const clean = nickInput.value.trim() || "無名股神";
+        return Array.from(clean).slice(0, GAME_DATA.config.maxNameLength).join("");
+      };
+
+      // 大廳 -> 單人挑戰玩法說明
+      $("to-tutorial-btn").addEventListener("click", () => {
+        state.pendingJoinRoom = "";
+        state.playerName = getCleanNick();
+        $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，快速看完規則即可開局`;
+        const t = getTiming();
+        $("tut-pace-badge").textContent = `${state.pace === "fast" ? "快速試玩" : "標準節奏"}：${t.preSec}s / ${t.intraSec}s`;
+        $("start-game-btn").textContent = "開始第 1 年 🚀";
+        showScreen("tutorial");
+      });
+
+      // 大廳 -> 主持人開啟講座大螢幕
+      $("open-host-btn").addEventListener("click", () => openHostLobby());
+
+      // 大廳 -> 玩家輸入房號加入（先看 4 格玩法說明再進入手機遙控器）
+      $("join-room-btn").addEventListener("click", () => {
+        const code = $("join-room-input").value.trim().toUpperCase();
+        if (!code) {
+          showToast("請先輸入大螢幕上的 4 碼房號");
+          $("join-room-input").focus();
+          return;
+        }
+        state.pendingJoinRoom = code;
+        state.playerName = getCleanNick();
+        $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將進入房間 ${code}`;
+        $("tut-pace-badge").textContent = `房間 ${code}・手機遙控模式`;
+        $("start-game-btn").textContent = `進入房間 ${code} 📱`;
+        showScreen("tutorial");
+      });
+
+      // 主持人等待大廳事件
+      $("copy-join-url-btn").addEventListener("click", () => copyTextToClipboard(buildJoinUrl(state.roomId)));
+      $("host-copy-ingame-btn").addEventListener("click", () => copyTextToClipboard(buildJoinUrl(state.roomId)));
+      $("open-demo-phone-btn").addEventListener("click", () => {
+        window.open(buildJoinUrl(state.roomId), "_blank");
+      });
+      $("host-back-lobby-btn").addEventListener("click", () => {
+        NetSync.stopAllListeners();
+        showScreen("lobby");
+      });
+      $("host-start-game-btn").addEventListener("click", () => startHostGame());
+
+      // 主控台緊急重設（免 confirm 兩段點擊確認）
+      $("host-reset-btn").addEventListener("click", () => {
+        const btn = $("host-reset-btn");
+        if (!state.hostResetArmed) {
+          state.hostResetArmed = true;
+          btn.textContent = "⚠️ 再點一次確認重設";
+          setTimeout(() => {
+            state.hostResetArmed = false;
+            btn.textContent = "🔄 重設本局";
+          }, 3000);
+        } else {
+          state.hostResetArmed = false;
+          btn.textContent = "🔄 重設本局";
+          if (state.rafId) cancelAnimationFrame(state.rafId);
+          openHostLobby();
+          showToast("已重設並開啟新房間");
+        }
+      });
+
+      // 雲端 Firebase 設定彈窗
+      const openCloudModal = () => {
+        $("firebase-url-input").value = NetSync.dbUrl;
+        $("cloud-modal").classList.remove("hidden");
+      };
+      $("open-cloud-modal-btn").addEventListener("click", openCloudModal);
+      $("host-cloud-btn").addEventListener("click", openCloudModal);
+      $("close-cloud-btn").addEventListener("click", () => $("cloud-modal").classList.add("hidden"));
+      $("save-cloud-btn").addEventListener("click", () => {
+        const val = normalizeDbUrl($("firebase-url-input").value);
+        if (!val) {
+          showToast("請輸入正確的 https://...firebasedatabase.app 網址");
+          return;
+        }
+        NetSync.setDbUrl(val);
+        $("cloud-modal").classList.add("hidden");
+        showToast("☁️ 已啟用 Firebase 雲端連線！");
+        if (state.screen === "host-lobby") openHostLobby();
+      });
+      $("clear-cloud-btn").addEventListener("click", () => {
+        NetSync.setDbUrl("");
+        $("cloud-modal").classList.add("hidden");
+        showToast("已切回本機模式");
+        if (state.screen === "host-lobby") openHostLobby();
+      });
+
+      $("back-lobby-btn").addEventListener("click", () => showScreen("lobby"));
+      $("start-game-btn").addEventListener("click", () => {
+        if (state.pendingJoinRoom) {
+          joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
+        } else {
+          initNewGame();
+        }
+      });
+
+      // 7 顆下單按鈕（單人）＋ 手機遙控器 7 顆按鈕
+      document.querySelectorAll("#order-grid .order-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleOrderClick(btn.dataset.pos));
+      });
+      document.querySelectorAll("#remote-order-grid .order-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleRemoteOrderClick(btn.dataset.pos));
+      });
+
+      $("rem-help-btn").addEventListener("click", () => $("help-modal").classList.remove("hidden"));
+      $("rem-leave-btn").addEventListener("click", () => {
+        NetSync.stopAllListeners();
+        if (remote.cdTimer) clearInterval(remote.cdTimer);
+        showScreen("lobby");
+      });
+      $("rem-back-home-btn").addEventListener("click", () => {
+        NetSync.stopAllListeners();
+        if (remote.cdTimer) clearInterval(remote.cdTimer);
+        showScreen("lobby");
+      });
+
+      // 鍵盤快捷鍵（僅單人模式生效）
+      window.addEventListener("keydown", e => {
+        if (state.screen !== "game" || state.role !== "solo" || state.helpPaused) return;
+        const key = e.key.toLowerCase();
+        const map = {
+          q: "long_5x", w: "long_2x", e: "long_1x",
+          a: "short_5x", s: "short_2x", d: "short_1x",
+          " ": "cash", "0": "cash"
+        };
+        if (map[key]) {
+          e.preventDefault();
+          handleOrderClick(map[key]);
+        }
+      });
+
+      // 盤中新聞繼續、年度結算下一步、盤後新聞切換
+      $("resume-game-btn").addEventListener("click", resumeFromNews);
+      $("to-aftermarket-btn").addEventListener("click", openAfterMarketNews);
+      $("am-next-btn").addEventListener("click", () => {
+        const round = getCurrentRound();
+        if (state.amNewsIdx < round.afterMarketNews.length - 1) {
+          state.amNewsIdx++;
+          renderAfterMarketCard();
+        } else if (state.roundIdx < 6) {
+          startRound(state.roundIdx + 1);
+        } else {
+          enterFinalScreen();
+        }
+      });
+
+      // 盤中 ? 玩法彈窗（單人時自動暫停 / 繼續）
+      $("help-btn").addEventListener("click", () => {
+        if (state.role === "solo") state.helpPaused = true;
+        $("help-modal").classList.remove("hidden");
+      });
+      $("close-help-btn").addEventListener("click", () => {
+        $("help-modal").classList.add("hidden");
+        state.helpPaused = false;
+        state.lastFrameTs = performance.now();
+      });
+
+      // 終局揭曉真實台股 & 切換 & 重玩
+      $("reveal-truth-btn").addEventListener("click", () => {
+        state.truthRevealed = true;
+        $("reveal-truth-btn").classList.add("hidden");
+        $("toggle-truth-btn").classList.remove("hidden");
+        pushHostStateNow();
+        renderFinalTablesAndCharts();
+      });
+      $("toggle-truth-btn").addEventListener("click", () => {
+        state.truthRevealed = !state.truthRevealed;
+        pushHostStateNow();
+        renderFinalTablesAndCharts();
+      });
+      $("final-replay-btn").addEventListener("click", () => {
+        NetSync.stopAllListeners();
+        showScreen("lobby");
+      });
+
+      // 視窗縮放重繪 Canvas
+      window.addEventListener("resize", () => {
+        if (state.screen === "game") drawKlineChart();
+        if (state.screen === "final") renderFinalTablesAndCharts();
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      NetSync.init();
+      GhostStore.load();
+      bindEvents();
+
+      // 若玩家是透過掃描 QR Code 網址 (?room=XXXX) 載入，自動填好房號並引導登入
+      const params = new URLSearchParams(window.location.search);
+      const roomFromUrl = (params.get("room") || "").trim().toUpperCase();
+      if (roomFromUrl) {
+        $("join-room-input").value = roomFromUrl;
+        $("nick-input").value = "";
+        $("nick-input").placeholder = "請輸入您的暱稱（最多 8 字）";
+        $("char-counter").textContent = `0 / ${GAME_DATA.config.maxNameLength}`;
+        showToast(`已帶入房號 ${roomFromUrl}，輸入暱稱後點「加入房間」！`, 4000);
+        $("nick-input").focus();
+      }
+    });
+  </script>
+</body>
+</html>
