@@ -584,15 +584,6 @@
       border: 1px solid rgba(239, 68, 68, 0.45);
     }
 
-    .news-sub-tag {
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-    }
-
     .news-title {
       font-size: 1.38rem;
       font-weight: 900;
@@ -605,26 +596,6 @@
       color: #e2e8f0;
       line-height: 1.6;
       margin-bottom: 16px;
-    }
-
-    .host-note-details {
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px dashed var(--border-light);
-      border-radius: 8px;
-      padding: 9px 12px;
-    }
-    .host-note-details summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--gold-soft);
-      user-select: none;
-    }
-    .host-note-details p {
-      margin-top: 6px;
-      line-height: 1.5;
     }
 
     .reserve-hint {
@@ -1485,9 +1456,8 @@
        ===================================================================== -->
   <section id="lobby-screen">
     <div class="lobby-card">
-      <span class="lobby-badge">7 年多空對決</span>
       <h1 class="lobby-title">我要成為mama首富</h1>
-      <p class="lobby-sub">起始 100 萬，歷經 7 年行情與新聞，衝出最高資產！</p>
+      <p class="lobby-sub">起始 100 萬，挑戰 7 年股市多空對決！</p>
 
       <div class="form-group">
         <div class="form-label-row">
@@ -1497,32 +1467,14 @@
         <input id="nick-input" class="nick-input" type="text" maxlength="8" placeholder="輸入暱稱（最多 8 字）" value="股神小明" autocomplete="off" />
       </div>
 
-      <div class="form-group">
-        <div class="form-label-row">
-          <span>遊戲節奏</span>
-        </div>
-        <div class="pace-grid">
-          <button type="button" class="pace-btn active" data-pace="standard">
-            <span class="pace-name">標準講座節奏</span>
-            <span class="pace-meta">盤前 5s / 盤中 30s</span>
-          </button>
-          <button type="button" class="pace-btn" data-pace="fast">
-            <span class="pace-name">快速試玩模式</span>
-            <span class="pace-meta">盤前 3s / 盤中 15s</span>
-          </button>
-        </div>
-      </div>
-
-      <button id="to-tutorial-btn" class="btn btn-primary lobby-start-btn">單人挑戰：查看玩法 →</button>
-
-      <div class="lobby-divider">講座多人現場連線</div>
+      <div class="lobby-divider" style="margin-top:14px;">多人連線</div>
 
       <div class="multi-box">
-        <button id="open-host-btn" class="btn btn-subtle" style="width:100%;padding:12px;">🖥️ 我是主持人：開啟講座大螢幕 (QR Code)</button>
         <div class="join-row">
           <input id="join-room-input" class="room-code-input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off" />
           <button id="join-room-btn" class="btn btn-primary" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
         </div>
+        <button id="open-host-btn" class="btn btn-subtle" style="width:100%;padding:12px;">🖥️ 開啟講座大螢幕 (QR Code)</button>
       </div>
 
       <div class="cloud-bar">
@@ -1532,6 +1484,23 @@
         </div>
         <button id="open-cloud-modal-btn" class="btn btn-subtle" style="padding:5px 10px;font-size:0.84rem;">⚙️ 雲端設定</button>
       </div>
+
+      <div class="lobby-divider">單人挑戰</div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <div class="pace-grid">
+          <button type="button" class="pace-btn active" data-pace="standard">
+            <span class="pace-name">標準節奏</span>
+            <span class="pace-meta">盤前 5s / 盤中 30s</span>
+          </button>
+          <button type="button" class="pace-btn" data-pace="fast">
+            <span class="pace-name">快速試玩</span>
+            <span class="pace-meta">盤前 3s / 盤中 15s</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="to-tutorial-btn" class="btn btn-subtle lobby-start-btn">單人挑戰</button>
 
       <div class="ghost-lobby-box">
         <div class="ghost-lobby-head">
@@ -1552,7 +1521,6 @@
   <section id="host-lobby-screen" class="hidden">
     <div class="host-lobby-wrap">
       <div class="qr-panel">
-        <span class="round-badge">掃碼加入戰局</span>
         <div id="host-qr-frame" class="qr-frame"></div>
         <div>
           <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">房間代碼</div>
@@ -1693,18 +1661,10 @@
           <div id="overlay-intraday-news" class="chart-overlay hidden">
             <div class="overlay-card">
               <div class="news-meta-row">
-                <div style="display:flex;gap:8px;align-items:center;">
-                  <span class="news-cat-tag" id="in-news-cat">黑天鵝</span>
-                  <span class="news-sub-tag hidden" id="in-news-sub"></span>
-                </div>
-                <span style="font-size:0.9rem;color:var(--gold-soft);font-weight:800;">⏸ 盤中快報</span>
+                <span class="news-cat-tag" id="in-news-cat">黑天鵝</span>
               </div>
               <h3 class="news-title" id="in-news-title"></h3>
               <p class="news-body" id="in-news-body"></p>
-              <details class="host-note-details">
-                <summary>🎤 主持人提詞</summary>
-                <p id="in-news-host"></p>
-              </details>
               <div class="reserve-hint" id="in-reserve-hint">
                 💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！
               </div>
@@ -1734,22 +1694,15 @@
             </div>
           </div>
 
-          <!-- 局部遮罩 4：盤後新聞與投顧解盤 -->
+          <!-- 局部遮罩 4：盤後新聞與投顧解盤（亦共用為第 1 回合前導新聞） -->
           <div id="overlay-aftermarket" class="chart-overlay hidden">
             <div class="overlay-card" id="am-card">
               <div class="news-meta-row">
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                  <span class="news-cat-tag" id="am-news-cat">盤後新聞</span>
-                  <span class="news-sub-tag hidden" id="am-news-sub"></span>
-                </div>
+                <span class="news-cat-tag" id="am-news-cat">盤後新聞</span>
                 <span style="font-size:0.9rem;color:var(--text-sub);font-weight:700;" id="am-news-step">1 / 3</span>
               </div>
               <h3 class="news-title" id="am-news-title"></h3>
               <p class="news-body" id="am-news-body"></p>
-              <details class="host-note-details">
-                <summary>🎤 主持人提詞</summary>
-                <p id="am-news-host"></p>
-              </details>
               <button id="am-next-btn" class="btn btn-primary" style="width:100%;">下一則 →</button>
             </div>
           </div>
@@ -1859,7 +1812,6 @@
       <div class="final-card">
         <div class="final-card-title">
           <span id="overview-chart-title">mama 7 年完整月 K 線</span>
-          <span class="round-badge" id="overview-mode-badge">模擬視角</span>
         </div>
         <div class="overview-canvas-box">
           <canvas id="overview-canvas"></canvas>
@@ -2055,7 +2007,7 @@
        0. 部署專用快速設定（若已申請 Firebase RTDB，可直接貼在此處免每次手動填）
           範例："https://mama-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app"
        ========================================================================= */
-    const DEFAULT_FIREBASE_DB_URL = "[https://devin0323.github.io/stockgame/-default-rtdb.asia-southeast1.firebasedatabase.app](https://devin0323.github.io/stockgame/-default-rtdb.asia-southeast1.firebasedatabase.app)";
+    const DEFAULT_FIREBASE_DB_URL = "";
 
     /* =========================================================================
        1. 核心遊戲資料（7 回合 84 根月 K 棒＋精簡新聞＋投顧設定）
@@ -2085,6 +2037,24 @@
         weijia:   { name: "偉嘉", badge: "空軍總司令", color: "#16a34a" },
         laowang:  { name: "老王", badge: "技術派", color: "#2563eb" }
       },
+      // 第 1 回合開盤前導新聞（說明 mama 企業與產業現況）
+      openingNews: [
+        {
+          category: "公司現況",
+          title: "認識 mama：跨國科技晶片通路商，開盤價 100 元",
+          content: "mama 負責代理各大原廠晶片並銷往全球電子組裝廠。獲利高度受「晶片需求、倉庫庫存、利率成本與跨國物流」影響。"
+        },
+        {
+          category: "公司財報公布",
+          title: "mama 營運穩健，目前以手機與筆電晶片為營收主力",
+          content: "掛牌前現金流平穩、倉庫庫存水位健康，市場正密切關注未來是否有機會切入更高毛利的新興運算領域。"
+        },
+        {
+          category: "全國經濟發展報告",
+          title: "全球維持溫和低利環境，科技供應鏈迎向新年度",
+          content: "聯準會利率平穩、跨國貨運順暢，市場氣氛偏向樂觀。第 1 年即將開盤，準備好運用 100 萬本金佈局了嗎？"
+        }
+      ],
       rounds: [
         {
           round: 1, hiddenYear: 2020,
@@ -2858,6 +2828,7 @@
       // 盤中事件與盤後新聞
       triggeredMonths: new Set(),
       pendingNews: null,
+      openingNewsIdx: 0,
       amNewsIdx: 0,
 
       // 換倉冷卻（1 秒）
@@ -3114,25 +3085,21 @@
       const openP = round ? round.candles[0].o : 100;
       const amList = round ? (round.afterMarketNews || []) : [];
       const amItem = (state.phase === "aftermarket" && amList[state.amNewsIdx]) ? amList[state.amNewsIdx] : null;
+      const openItem = (state.phase === "opening_news" && GAME_DATA.openingNews[state.openingNewsIdx])
+        ? GAME_DATA.openingNews[state.openingNewsIdx]
+        : null;
 
       // 由主持人統一結算名次並壓縮成極簡 { playerId: rank }，大幅降低全場手機流量與連線數
-      const sorted = [...state.participants]
-        .map(p => ({
-          id: p.id,
-          eq: p.isLiquidated ? 0 : (state.phase === "intraday" ? calcEquity(p, state.livePrice) : p.equity)
-        }))
-        .sort((a, b) => b.eq - a.eq);
+      const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
       const ranks = {};
-      sorted.forEach((item, idx) => {
-        ranks[item.id] = idx + 1;
+      sorted.forEach((p, idx) => {
+        ranks[p.id] = idx + 1;
       });
 
       return {
-        roomId: state.roomId,
         phase: state.phase,
         roundIdx: state.roundIdx,
         roundNum: round ? round.round : 1,
-        candleIdx: state.candleIdx,
         openPrice: openP,
         livePrice: Number(state.livePrice.toFixed(2)),
         phaseTimeLeft: Number(Math.max(0, state.phaseTimeLeft).toFixed(1)),
@@ -3147,7 +3114,7 @@
           title: state.pendingNews.title,
           content: state.pendingNews.content
         } : null,
-        afterMarketHeadline: amItem ? amItem.title : "",
+        afterMarketHeadline: openItem ? openItem.title : (amItem ? amItem.title : ""),
         truthRevealed: state.truthRevealed,
         totalPlayers: sorted.length,
         ranks,
@@ -3309,7 +3276,7 @@
       $("rank-sub-label").textContent = "即時戰況";
 
       showScreen("game");
-      startRound(0);
+      openOpeningNews();
 
       if (state.rafId) cancelAnimationFrame(state.rafId);
       state.lastFrameTs = performance.now();
@@ -3423,11 +3390,61 @@
       updateCooldownUI();
 
       showScreen("game");
-      startRound(0);
+      openOpeningNews();
 
       if (state.rafId) cancelAnimationFrame(state.rafId);
       state.lastFrameTs = performance.now();
       state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    // 第 1 回合開始前：連續播放 3 則 mama 現況前導新聞
+    function openOpeningNews() {
+      state.phase = "opening_news";
+      state.roundIdx = 0;
+      state.openingNewsIdx = 0;
+      state.livePrice = GAME_DATA.rounds[0].candles[0].o;
+      state.liveHigh = state.livePrice;
+      state.liveLow = state.livePrice;
+      state.yMinSmooth = null;
+      state.yMaxSmooth = null;
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+
+      $("top-round-badge").textContent = "開盤前導";
+      $("top-timer").textContent = "前導";
+      $("chart-month-label").textContent = "mama 現況簡介";
+
+      hideAllOverlays();
+      $("overlay-aftermarket").classList.remove("hidden");
+      renderOpeningNewsCard();
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function renderOpeningNewsCard() {
+      const list = GAME_DATA.openingNews;
+      const item = list[state.openingNewsIdx];
+      const card = $("am-card");
+      const catEl = $("am-news-cat");
+
+      card.style.borderColor = "var(--gold)";
+      card.style.boxShadow = "0 18px 40px rgba(0, 0, 0, 0.6)";
+      catEl.textContent = item.category;
+      catEl.style.background = "rgba(245, 158, 11, 0.18)";
+      catEl.style.color = "var(--gold-soft)";
+      catEl.style.borderColor = "rgba(245, 158, 11, 0.45)";
+
+      $("am-news-step").textContent = `現況 ${state.openingNewsIdx + 1} / ${list.length}`;
+      $("am-news-title").textContent = item.title;
+      $("am-news-body").textContent = item.content;
+
+      const nextBtn = $("am-next-btn");
+      nextBtn.textContent = state.openingNewsIdx < list.length - 1
+        ? "下一則 →"
+        : "進入第 1 年盤前 →";
+      pushHostStateNow();
     }
 
     function startRound(rIdx) {
@@ -3563,16 +3580,8 @@
       hideAllOverlays();
       $("overlay-intraday-news").classList.remove("hidden");
       $("in-news-cat").textContent = ev.category;
-      const subEl = $("in-news-sub");
-      if (ev.subTag) {
-        subEl.textContent = ev.subTag;
-        subEl.classList.remove("hidden");
-      } else {
-        subEl.classList.add("hidden");
-      }
       $("in-news-title").textContent = ev.title;
       $("in-news-body").textContent = ev.content;
-      $("in-news-host").textContent = ev.hostNote || "主控請依現場節奏解說。";
 
       const me = getMe();
       const hint = $("in-reserve-hint");
@@ -3802,7 +3811,6 @@
       const item = list[state.amNewsIdx];
       const card = $("am-card");
       const catEl = $("am-news-cat");
-      const subEl = $("am-news-sub");
 
       card.style.borderColor = "var(--border-light)";
       card.style.boxShadow = "0 18px 40px rgba(0, 0, 0, 0.6)";
@@ -3818,22 +3826,13 @@
         catEl.style.background = `${an.color}33`;
         catEl.style.color = "#ffffff";
         catEl.style.borderColor = an.color;
-        subEl.textContent = an.badge;
-        subEl.classList.remove("hidden");
       } else {
         catEl.textContent = item.category;
-        if (item.subTag) {
-          subEl.textContent = item.subTag;
-          subEl.classList.remove("hidden");
-        } else {
-          subEl.classList.add("hidden");
-        }
       }
 
       $("am-news-step").textContent = `${state.amNewsIdx + 1} / ${list.length}`;
       $("am-news-title").textContent = item.title;
       $("am-news-body").textContent = item.content;
-      $("am-news-host").textContent = item.hostNote || "主控可自由補充講評。";
 
       const nextBtn = $("am-next-btn");
       if (state.amNewsIdx < list.length - 1) {
@@ -3924,7 +3923,6 @@
       $("overview-chart-title").textContent = reveal
         ? "🇹🇼 台灣加權指數 2020–2026（12,026 → 49,968 → 40,963）"
         : "mama 7 年完整月 K 線";
-      $("overview-mode-badge").textContent = reveal ? "真實台股" : "模擬視角";
       $("th-market-col").textContent = reveal ? "台股" : "mama";
 
       $("perf-tbody").innerHTML = state.yearHistory.map(y => {
@@ -4116,6 +4114,8 @@
       const foot = $("status-foot");
       if (me.isLiquidated) {
         foot.textContent = "💥 已斷頭！下回合盤前發 20 萬紓困金";
+      } else if (state.phase === "opening_news") {
+        foot.textContent = "📰 開盤前導：請先閱讀 mama 現況";
       } else if (state.phase === "paused_news") {
         foot.textContent = me.queuedPosId
           ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，繼續後生效`
@@ -4602,10 +4602,6 @@
       // 單一連線低流量架構：玩家手機僅訂閱 1 條 state.json（不再訂閱全場 players.json）
       pushRemoteSnapshot();
       NetSync.subscribeRoomState(roomId, rs => applyRemoteRoomState(rs));
-      NetSync.subscribePlayers(roomId, map => {
-        remote.playersMap = map || {};
-        updateRemoteRankBadge();
-      });
 
       if (remote.cdTimer) clearInterval(remote.cdTimer);
       remote.cdTimer = setInterval(() => {
@@ -4865,7 +4861,9 @@
       $("remote-final-body").classList.add("hidden");
 
       const phase = rs ? rs.phase : "lobby";
-      $("rem-round-badge").textContent = rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤";
+      $("rem-round-badge").textContent = phase === "opening_news"
+        ? "開盤前導"
+        : (rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤");
       $("rem-price").textContent = Number(liveP).toFixed(1).replace(/\.0$/, "");
 
       const posRoi = calcPositionRoi(remote, liveP);
@@ -4890,6 +4888,11 @@
       if (phase === "lobby") {
         bTitle.textContent = "⏳ 等待主持人開始遊戲";
         bDesc.textContent = "報到成功！請看大螢幕，開盤前 5 秒開放下單。";
+      } else if (phase === "opening_news") {
+        bTitle.textContent = "📰 開盤前導：認識 mama";
+        bDesc.textContent = rs.afterMarketHeadline
+          ? rs.afterMarketHeadline
+          : "請看大螢幕了解 mama 現況，即將進入第 1 年！";
       } else if (phase === "premarket") {
         bTitle.textContent = `🚦 第 ${rs.roundNum} 年 盤前倒數（${Math.ceil(rs.phaseTimeLeft)}s）`;
         bDesc.textContent = "現在可以點擊下方按鈕調整開盤部位！";
@@ -5072,10 +5075,19 @@
         }
       });
 
-      // 盤中新聞繼續、年度結算下一步、盤後新聞切換
+      // 盤中新聞繼續、年度結算下一步、盤後新聞與開盤前導切換
       $("resume-game-btn").addEventListener("click", resumeFromNews);
       $("to-aftermarket-btn").addEventListener("click", openAfterMarketNews);
       $("am-next-btn").addEventListener("click", () => {
+        if (state.phase === "opening_news") {
+          if (state.openingNewsIdx < GAME_DATA.openingNews.length - 1) {
+            state.openingNewsIdx++;
+            renderOpeningNewsCard();
+          } else {
+            startRound(0);
+          }
+          return;
+        }
         const round = getCurrentRound();
         if (state.amNewsIdx < round.afterMarketNews.length - 1) {
           state.amNewsIdx++;
