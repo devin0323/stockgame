@@ -2142,10 +2142,14 @@
       tracks: {
         // 請將壓縮後（建議 96~128 kbps）的 MP3 放進與 index.html 同層的 audio/ 資料夾
         lobby:   { src: "./audio/bgm_lobby.mp3",   loop: true,  volume: 0.42 }, // 2:23 AM（しゃろう）待機／開盤前導／新聞解盤
-        trading: { src: "./audio/bgm_trading.mp3", loop: true,  volume: 0.50 }, // 緊張（マニーラ）盤中交易
+        trading: { src: "./audio/bgm_trading.mp3", loop: true,  volume: 0.50 }, // 緊張（マニーラ）新手教學／盤前倒數／盤中交易
         fanfare: { src: "./audio/bgm_fanfare.mp3", loop: false, volume: 0.58 }  // ファンファーレ（beckman）終局揭曉
       },
-      fadeMs: 450,
+      fadeInMs: 1500,          // 預設漸入時間（1.5 秒，消除切換頓挫感）
+      fadeOutMs: 1100,         // 預設漸出時間（1.1 秒，平滑退場不突兀）
+      premarketFadeInMs: 2000, // 進入盤前預掛單倒數時的漸入時間（2.0 秒，隨倒數自然升溫）
+      fanfareFadeInMs: 650,    // 終局號角漸入時間（保留進場氣勢又不刺耳）
+      crossfadeDelayMs: 160,   // 切歌時輕微錯開淡出與淡入，避免兩首重疊吵雜
       normalRate: 1.0,
       intenseRate: 1.15,
       intenseThresholdSec: 10
@@ -2154,6 +2158,7 @@
     const BGM = {
       audios: {},
       fadeTimers: {},
+      fadeDelayTimers: {},
       failedKeys: new Set(),
       currentKey: null,
       desiredKey: "lobby",
@@ -2162,6 +2167,8 @@
       remoteSilent: false,
       ducked: false,
       tradingRate: BGM_CONFIG.normalRate,
+      gestureListenerBound: false,
+      playToken: 0,
 
       init() {
         try {
@@ -2183,13 +2190,19 @@
           audio.addEventListener("error", () => {
             this.failedKeys.add(key);
           });
+          audio.addEventListener("canplay", () => {
+            this.failedKeys.delete(key);
+          });
+          audio.addEventListener("playing", () => {
+            this.failedKeys.delete(key);
+          });
 
-          // 終局頒獎號角播完後，自動平滑接回 2:23 AM，方便檢視戰績不冷場
+          // 終局頒獎號角播完後，自動平滑漸入接回 2:23 AM，方便檢視戰績不冷場
           if (key === "fanfare") {
             audio.addEventListener("ended", () => {
               if (this.currentKey === "fanfare" && state.screen === "final") {
                 this.currentKey = null;
-                this.play("lobby");
+                this.play("lobby", { fadeInMs: 1800, delayMs: 0 });
               }
             });
           }
@@ -2200,7 +2213,70 @@
         document.querySelectorAll(".bgm-toggle-btn").forEach(btn => {
           btn.addEventListener("click", () => this.toggleMute());
         });
+        this.bindFirstGestureUnlock();
         this.updateButtons();
+      },
+
+      // 監聽頁面首次互動（點擊任意處、選難度、輸入暱稱等），自動解鎖並播放待機 BGM
+      bindFirstGestureUnlock() {
+        if (this.gestureListenerBound) return;
+        this.gestureListenerBound = true;
+
+        const onFirstGesture = (ev) => {
+          if (this.unlocked || this.muted || this.remoteSilent) return;
+          // 避開音樂開關（由 toggleMute 處理）、手機加入房間欄位，以及會自行切歌的開始按鈕
+          if (ev && ev.target && ev.target.closest && ev.target.closest(".bgm-toggle-btn, #join-room-btn, #join-room-input, #start-rookie-btn, #start-veteran-btn, #open-host-btn, #host-start-game-btn")) {
+            return;
+          }
+          this.unlock();
+        };
+
+        document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+        document.addEventListener("keydown", onFirstGesture, { passive: true });
+      },
+
+      // 進頁時先嘗試直接自動播放待機音樂；若被瀏覽器自動播放政策擋住，則等待首次互動或點擊音樂鍵啟動
+      tryAutoStart() {
+        if (this.remoteSilent || this.muted) {
+          this.updateButtons();
+          return;
+        }
+        const key = this.desiredKey || "lobby";
+        const audio = this.audios[key];
+        if (!audio) return;
+
+        const token = ++this.playToken;
+        this.clearFade(key);
+        audio.volume = 0;
+        try {
+          audio.playbackRate = (key === "trading") ? this.tradingRate : 1.0;
+        } catch (e) {}
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (token !== this.playToken) return;
+              this.unlocked = true;
+              this.currentKey = key;
+              if (!this.muted && !this.remoteSilent) {
+                this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeInMs, false);
+              }
+              this.updateButtons();
+            })
+            .catch(() => {
+              if (token !== this.playToken) return;
+              // 瀏覽器阻擋未互動自動播放：保持待解鎖狀態，等待首次點擊或按音樂鍵啟動
+              this.unlocked = false;
+              this.currentKey = null;
+              this.updateButtons();
+            });
+        } else {
+          this.unlocked = true;
+          this.currentKey = key;
+          this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeInMs, false);
+          this.updateButtons();
+        }
       },
 
       getTargetVolume(key) {
@@ -2210,42 +2286,61 @@
       },
 
       clearFade(key) {
+        if (this.fadeDelayTimers[key]) {
+          clearTimeout(this.fadeDelayTimers[key]);
+          delete this.fadeDelayTimers[key];
+        }
         if (this.fadeTimers[key]) {
           clearInterval(this.fadeTimers[key]);
           delete this.fadeTimers[key];
         }
       },
 
-      fadeTo(key, targetVol, durationMs, pauseOnZero = false) {
+      // 使用聽覺緩動曲線漸入／漸出（漸入採二次曲線由輕漸強、漸出採平滑 S 曲線），徹底消除切換頓挫感
+      fadeTo(key, targetVol, durationMs, pauseOnZero = false, delayMs = 0) {
         const audio = this.audios[key];
         if (!audio) return;
         this.clearFade(key);
         const clampedTarget = Math.max(0, Math.min(1, targetVol));
 
-        if (!durationMs || durationMs <= 0) {
-          audio.volume = clampedTarget;
-          if (pauseOnZero && clampedTarget <= 0.001) audio.pause();
-          return;
-        }
-
-        const startVol = audio.volume;
-        const stepMs = 30;
-        const steps = Math.max(1, Math.round(durationMs / stepMs));
-        let step = 0;
-
-        this.fadeTimers[key] = setInterval(() => {
-          step++;
-          const ratio = Math.min(1, step / steps);
-          const nextVol = startVol + (clampedTarget - startVol) * ratio;
-          audio.volume = Math.max(0, Math.min(1, nextVol));
-          if (ratio >= 1) {
-            this.clearFade(key);
+        const runFade = () => {
+          if (!durationMs || durationMs <= 0) {
+            audio.volume = clampedTarget;
             if (pauseOnZero && clampedTarget <= 0.001) audio.pause();
+            return;
           }
-        }, stepMs);
+
+          const startVol = audio.volume;
+          const isFadingIn = clampedTarget > startVol;
+          const startTs = performance.now();
+
+          this.fadeTimers[key] = setInterval(() => {
+            const elapsed = performance.now() - startTs;
+            const ratio = Math.min(1, Math.max(0, elapsed / durationMs));
+            const eased = isFadingIn
+              ? (ratio * ratio)                             // 二次緩入：開頭極柔順不突兀
+              : (ratio * ratio * (3 - 2 * ratio));          // Smoothstep 緩出：收尾滑順不斷音
+            const nextVol = startVol + (clampedTarget - startVol) * eased;
+            audio.volume = Math.max(0, Math.min(1, nextVol));
+            if (ratio >= 1) {
+              this.clearFade(key);
+              if (pauseOnZero && clampedTarget <= 0.001) audio.pause();
+            }
+          }, 20);
+        };
+
+        if (delayMs > 0) {
+          this.fadeDelayTimers[key] = setTimeout(() => {
+            delete this.fadeDelayTimers[key];
+            runFade();
+          }, delayMs);
+        } else {
+          runFade();
+        }
       },
 
       stopAll(immediate = false) {
+        this.playToken++;
         Object.keys(this.audios).forEach(k => {
           const audio = this.audios[k];
           if (!audio) return;
@@ -2254,18 +2349,21 @@
             audio.volume = 0;
             audio.pause();
           } else if (!audio.paused) {
-            this.fadeTo(k, 0, Math.min(240, BGM_CONFIG.fadeMs), true);
+            this.fadeTo(k, 0, 420, true);
+          } else {
+            this.clearFade(k);
           }
         });
         this.currentKey = null;
       },
 
-      // 由玩家按下開始／開大螢幕等點擊事件呼叫，解鎖瀏覽器自動播放限制
-      unlock() {
+      // 由頁面首次互動或按下開始／開大螢幕等點擊事件呼叫，解鎖瀏覽器自動播放限制
+      unlock({ playCurrent = true } = {}) {
         this.unlocked = true;
-        if (!this.remoteSilent && !this.muted && this.desiredKey) {
-          this.play(this.desiredKey);
+        if (playCurrent && !this.remoteSilent && !this.muted && this.desiredKey) {
+          this.play(this.desiredKey, { fadeInMs: BGM_CONFIG.fadeInMs, delayMs: 0 });
         }
+        this.updateButtons();
       },
 
       setRemoteSilent(flag) {
@@ -2273,12 +2371,13 @@
         if (this.remoteSilent) {
           this.stopAll(true);
         }
+        this.updateButtons();
       },
 
       setDucked(flag) {
         this.ducked = Boolean(flag);
         if (this.currentKey && !this.muted && !this.remoteSilent) {
-          this.fadeTo(this.currentKey, this.getTargetVolume(this.currentKey), 220, false);
+          this.fadeTo(this.currentKey, this.getTargetVolume(this.currentKey), 380, false);
         }
       },
 
@@ -2294,42 +2393,70 @@
         }
       },
 
-      play(key, { restart = false } = {}) {
+      play(key, {
+        restart = false,
+        fadeInMs = BGM_CONFIG.fadeInMs,
+        fadeOutMs = BGM_CONFIG.fadeOutMs,
+        delayMs = null
+      } = {}) {
         if (!BGM_CONFIG.tracks[key]) return;
         this.desiredKey = key;
 
         if (this.remoteSilent || this.muted || !this.unlocked) {
+          this.updateButtons();
           return;
         }
 
         const targetAudio = this.audios[key];
         if (!targetAudio) return;
 
-        // 若已在播放同一首且不需重頭播，僅確保未暫停與音量正確
+        // 若之前曾因暫時斷線失敗，重新嘗試載入
+        if (this.failedKeys.has(key) || targetAudio.error) {
+          this.failedKeys.delete(key);
+          try { targetAudio.load(); } catch (e) {}
+        }
+
+        // 若已在播放同一首且不需重頭播，平滑維持或補回目標音量，絕不中斷重來
         if (this.currentKey === key && !restart) {
           try {
             targetAudio.playbackRate = (key === "trading") ? this.tradingRate : 1.0;
           } catch (e) {}
           if (targetAudio.paused) {
+            const token = ++this.playToken;
+            this.clearFade(key);
             targetAudio.volume = 0;
             const p = targetAudio.play();
             if (p && typeof p.then === "function") {
-              p.then(() => this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false)).catch(() => {});
+              p.then(() => {
+                if (token !== this.playToken || this.muted || this.remoteSilent) return;
+                this.fadeTo(key, this.getTargetVolume(key), fadeInMs, false);
+                this.updateButtons();
+              }).catch(() => {});
+            } else {
+              this.fadeTo(key, this.getTargetVolume(key), fadeInMs, false);
             }
           } else {
-            this.fadeTo(key, this.getTargetVolume(key), 220, false);
+            this.fadeTo(key, this.getTargetVolume(key), 420, false);
           }
           return;
         }
 
+        const token = ++this.playToken;
+        let hasOutgoing = false;
+
         // 淡出其他正在播放的音軌
         Object.keys(this.audios).forEach(k => {
-          if (k !== key && this.audios[k] && !this.audios[k].paused) {
-            this.fadeTo(k, 0, BGM_CONFIG.fadeMs, true);
+          const other = this.audios[k];
+          if (k !== key && other && !other.paused) {
+            hasOutgoing = true;
+            this.fadeTo(k, 0, fadeOutMs, true);
+          } else if (k !== key) {
+            this.clearFade(k);
           }
         });
 
         this.currentKey = key;
+        const wasAlreadyPlaying = !targetAudio.paused;
         if (restart) {
           try { targetAudio.currentTime = 0; } catch (e) {}
         }
@@ -2338,24 +2465,56 @@
         } catch (e) {}
 
         this.clearFade(key);
+        const startFadeDelay = delayMs !== null ? delayMs : (hasOutgoing ? BGM_CONFIG.crossfadeDelayMs : 0);
+
+        if (wasAlreadyPlaying && !restart) {
+          // 若目標音軌原本正在淡出中途又被切回，直接從當下音量順暢拉回，零斷音
+          this.fadeTo(key, this.getTargetVolume(key), fadeInMs, false, 0);
+          this.updateButtons();
+          return;
+        }
+
         targetAudio.volume = 0;
         const playPromise = targetAudio.play();
         if (playPromise && typeof playPromise.then === "function") {
           playPromise
             .then(() => {
+              if (token !== this.playToken) return;
               if (this.currentKey === key && !this.muted && !this.remoteSilent) {
-                this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false);
+                this.fadeTo(key, this.getTargetVolume(key), fadeInMs, false, startFadeDelay);
+                this.updateButtons();
               }
             })
-            .catch(() => {
-              // 若尚未放入音檔或瀏覽器阻擋，靜默略過以免影響遊戲進行
+            .catch((err) => {
+              if (token !== this.playToken) return;
+              // 若仍被瀏覽器阻擋自動播放，重置解鎖旗標以利下次點擊重試
+              if (err && err.name === "NotAllowedError") {
+                this.unlocked = false;
+                this.currentKey = null;
+                this.updateButtons();
+              }
             });
         } else {
-          this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false);
+          this.fadeTo(key, this.getTargetVolume(key), fadeInMs, false, startFadeDelay);
+          this.updateButtons();
         }
       },
 
       toggleMute() {
+        if (this.remoteSilent) {
+          showToast("📱 手機遙控模式預設靜音（由大螢幕統一播放）");
+          return;
+        }
+
+        // 若處於「未靜音但尚未被瀏覽器解鎖播放」的狀態，點一下就直接漸入開始播，不用先靜音再開
+        if (!this.muted && !this.unlocked) {
+          this.unlocked = true;
+          this.play(this.desiredKey || "lobby", { fadeInMs: 900, delayMs: 0 });
+          showToast("🔊 已開啟背景音樂");
+          this.updateButtons();
+          return;
+        }
+
         this.muted = !this.muted;
         this.unlocked = true;
         try {
@@ -2366,23 +2525,27 @@
           this.stopAll(false);
           showToast("🔇 已靜音背景音樂");
         } else {
-          if (this.remoteSilent) {
-            showToast("📱 手機遙控模式預設靜音（由大螢幕統一播放）");
-          } else if (this.failedKeys.has(this.desiredKey)) {
-            showToast("⚠️ 尚未讀取到音檔，請確認 audio/ 資料夾已放入 MP3", 3200);
-          } else {
-            this.play(this.desiredKey);
-            showToast("🔊 已開啟背景音樂");
-          }
+          this.play(this.desiredKey || "lobby", { fadeInMs: 900, delayMs: 0 });
+          showToast("🔊 已開啟背景音樂");
         }
         this.updateButtons();
       },
 
       updateButtons() {
         document.querySelectorAll(".bgm-toggle-btn").forEach(btn => {
-          btn.textContent = this.muted ? "🔇 靜音" : "🔊 音樂";
-          btn.classList.toggle("is-muted", this.muted);
-          btn.setAttribute("aria-pressed", String(!this.muted));
+          if (this.muted) {
+            btn.textContent = "🔇 靜音";
+            btn.classList.add("is-muted");
+            btn.setAttribute("aria-pressed", "false");
+          } else if (!this.unlocked && !this.remoteSilent) {
+            btn.textContent = "▶️ 播音樂";
+            btn.classList.remove("is-muted");
+            btn.setAttribute("aria-pressed", "false");
+          } else {
+            btn.textContent = "🔊 音樂";
+            btn.classList.remove("is-muted");
+            btn.setAttribute("aria-pressed", "true");
+          }
         });
       }
     };
@@ -3852,7 +4015,7 @@
       $("chart-month-label").textContent = "0 / 6 根";
 
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      BGM.play("trading", { restart: true, fadeInMs: 1600, fadeOutMs: 1100 });
       setPracticeStep(1);
     }
 
@@ -3922,7 +4085,7 @@
       state.phaseTimeLeft = PRACTICE_ROUND.candles.length * 2.0;
       $("chart-month-label").textContent = "練習 1 / 6";
       BGM.setTradingIntense(false);
-      BGM.play("trading", { restart: true });
+      BGM.play("trading", { restart: false });
       setPracticeStep(5);
     }
 
@@ -3961,7 +4124,7 @@
       $("to-aftermarket-btn").textContent = "🚀 重置資產，正式進入第 1 年 →";
       $("top-timer").textContent = "完成";
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      BGM.play("trading", { restart: false });
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
@@ -4017,7 +4180,7 @@
       hideAllOverlays();
       $("overlay-aftermarket").classList.remove("hidden");
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      BGM.play("lobby", { fadeInMs: 1600, fadeOutMs: 1200 });
       renderOpeningNewsCard();
       updateHUD();
       updateOrderUI();
@@ -4121,7 +4284,11 @@
       state.phase = "premarket";
       state.phaseTimeLeft = getTiming().preSec;
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      BGM.play("trading", {
+        restart: true,
+        fadeInMs: BGM_CONFIG.premarketFadeInMs,
+        fadeOutMs: 1200
+      });
 
       hideAllOverlays();
       $("overlay-premarket").classList.remove("hidden");
@@ -4159,7 +4326,7 @@
       hideAllOverlays();
       $("chart-month-label").textContent = "1 / 12 月";
       BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
-      BGM.play("trading", { restart: true });
+      BGM.play("trading", { restart: false, fadeInMs: 1200 });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -4212,7 +4379,11 @@
       }
 
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      if (state.isPractice) {
+        BGM.play("trading", { restart: false });
+      } else {
+        BGM.play("lobby", { fadeInMs: 1500, fadeOutMs: 1100 });
+      }
       pushHostStateNow();
       updateOrderUI();
       drawKlineChart();
@@ -4249,7 +4420,7 @@
         $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
       }
       BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
-      BGM.play("trading", { restart: false });
+      BGM.play("trading", { restart: false, fadeInMs: 1600, fadeOutMs: 1000 });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -4422,7 +4593,7 @@
 
       $("top-timer").textContent = "收盤";
       BGM.setTradingIntense(false);
-      BGM.play("lobby");
+      BGM.play("lobby", { fadeInMs: 1800, fadeOutMs: 1300 });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -4569,7 +4740,7 @@
 
       renderFinalRankList();
       BGM.setTradingIntense(false);
-      BGM.play("fanfare", { restart: true });
+      BGM.play("fanfare", { restart: true, fadeInMs: BGM_CONFIG.fanfareFadeInMs, fadeOutMs: 1000, delayMs: 100 });
       showScreen("final");
     }
 
@@ -5674,7 +5845,7 @@
       // 大廳 -> 單人挑戰（須完成互動新手教學練習回合）
       $("start-rookie-btn").addEventListener("click", () => {
         BGM.setRemoteSilent(false);
-        BGM.unlock();
+        BGM.unlock({ playCurrent: false });
         state.pendingJoinRoom = "";
         state.playerName = getCleanNick();
         initNewGame(true);
@@ -5683,7 +5854,7 @@
       // 大廳 -> 老手（跳過新手教學，維持原本直接開局流程）
       $("start-veteran-btn").addEventListener("click", () => {
         BGM.setRemoteSilent(false);
-        BGM.unlock();
+        BGM.unlock({ playCurrent: false });
         state.pendingJoinRoom = "";
         state.playerName = getCleanNick();
         initNewGame(false);
@@ -5699,7 +5870,7 @@
       // 大廳 -> 主持人開啟講座大螢幕
       $("open-host-btn").addEventListener("click", () => {
         BGM.setRemoteSilent(false);
-        BGM.unlock();
+        BGM.unlock({ playCurrent: false });
         openHostLobby();
       });
 
@@ -5732,7 +5903,7 @@
         showScreen("lobby");
       });
       $("host-start-game-btn").addEventListener("click", () => {
-        BGM.unlock();
+        BGM.unlock({ playCurrent: false });
         startHostGame();
       });
 
@@ -5880,7 +6051,7 @@
         state.truthRevealed = true;
         $("reveal-truth-btn").classList.add("hidden");
         $("toggle-truth-btn").classList.remove("hidden");
-        BGM.play("fanfare", { restart: true });
+        BGM.play("fanfare", { restart: true, fadeInMs: BGM_CONFIG.fanfareFadeInMs, fadeOutMs: 900, delayMs: 80 });
         pushHostStateNow();
         renderFinalTablesAndCharts();
       });
@@ -5892,7 +6063,7 @@
       $("final-replay-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
         BGM.setTradingIntense(false);
-        BGM.play("lobby");
+        BGM.play("lobby", { fadeInMs: 1500, fadeOutMs: 1000 });
         showScreen("lobby");
       });
 
@@ -5920,6 +6091,9 @@
         $("char-counter").textContent = `0 / ${GAME_DATA.config.maxNameLength}`;
         showToast(`已帶入房號 ${roomFromUrl}，輸入暱稱後點「加入房間」！`, 4000);
         $("nick-input").focus();
+      } else {
+        // 非手機掃碼進場時，進到大廳即嘗試自動播放待機 BGM
+        BGM.tryAutoStart();
       }
     });
   </script>
