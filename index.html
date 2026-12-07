@@ -1782,31 +1782,88 @@
       }
 
       .arena-main {
+        flex: none;
         grid-template-columns: 1fr;
         overflow: visible;
       }
       .chart-section {
+        flex: none;
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
       .chart-header {
-        padding: 6px 12px;
-        font-size: 0.84rem;
+        padding: 5px 12px;
+        font-size: 0.82rem;
       }
+      /* 鎖死盤中 K 線區動態視窗高度，並讓畫布一律脫離文件流，絕不反撐高度擠掉下單列 */
       .chart-canvas-wrap {
-        height: 270px;
+        flex: none;
+        height: clamp(190px, calc(100vh - 285px), 310px);
+        height: clamp(190px, calc(100dvh - 285px), 310px);
+        overflow: hidden;
+      }
+      #kline-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #game-screen.mob-has-coach:not(.mob-auto-overlay) .chart-canvas-wrap {
+        height: clamp(170px, calc(100vh - 355px), 255px);
+        height: clamp(170px, calc(100dvh - 355px), 255px);
+      }
+      #overlay-premarket {
+        padding: 10px;
+      }
+      #overlay-premarket .overlay-card {
+        padding: 14px 16px;
+      }
+      #overlay-premarket .pre-count-num {
+        font-size: 3.1rem;
+        margin: 6px 0;
+      }
+      #overlay-premarket .bailout-banner {
+        margin-top: 8px;
+        padding: 7px 10px;
+        font-size: 0.88rem;
+      }
+
+      /* 盤中／盤前操盤區緊湊微調，確保與 K 線同屏操作免捲動 */
+      #solo-control-box {
+        padding: 8px 10px;
+      }
+      #solo-control-box .asset-header {
+        margin-bottom: 4px;
+      }
+      #solo-control-box .pos-status-row {
+        margin-bottom: 6px;
+        font-size: 0.86rem;
+      }
+      #solo-control-box .order-grid {
+        gap: 6px;
+      }
+      #solo-control-box .cd-bar-wrap {
+        margin-top: 6px;
+        height: 32px;
+        padding: 4px 8px;
+      }
+      #solo-control-box .cd-bar-top {
+        font-size: 0.8rem;
+      }
+      #solo-control-box .status-foot {
+        margin-top: 5px;
+        font-size: 0.82rem;
+        min-height: 0;
+      }
+      #solo-control-box .status-foot.is-desktop-hint {
+        display: none;
       }
 
       /* 2. 新聞／結算遮罩自動撐開自然高度，徹底消除新聞欄內部捲動 */
       #game-screen.mob-auto-overlay .chart-canvas-wrap {
         height: auto !important;
         min-height: 0;
-      }
-      #game-screen.mob-auto-overlay #kline-canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+        overflow: visible;
       }
       #game-screen.mob-auto-overlay .chart-overlay:not(.hidden) {
         position: relative;
@@ -1918,8 +1975,7 @@
 
     @media (max-width: 520px) {
       .lobby-title { font-size: 1.75rem; }
-      .chart-canvas-wrap { height: 245px; }
-      .pre-count-num { font-size: 3.4rem; margin: 6px 0; }
+      .pre-count-num { font-size: 3.1rem; margin: 6px 0; }
       .live-price { font-size: 1.25rem; }
       .my-equity { font-size: 1.28rem; }
       .order-btn { font-size: 0.9rem; padding: 8px 2px; }
@@ -5410,10 +5466,14 @@
       const isFoldRank = (p === "paused_news");
       const isAutoOverlay = (isFoldAll || isFoldRank);
 
+      const coachBar = $("practice-coach-bar");
+      const hasCoach = Boolean(coachBar && !coachBar.classList.contains("hidden"));
+
       gs.dataset.phase = p;
       gs.classList.toggle("mob-fold-all", isFoldAll);
       gs.classList.toggle("mob-fold-rank", isFoldRank);
       gs.classList.toggle("mob-auto-overlay", isAutoOverlay);
+      gs.classList.toggle("mob-has-coach", hasCoach);
       gs.classList.toggle("mob-force-open", Boolean(state.mobilePanelOpen));
 
       updateMobileToggleBar();
@@ -5422,6 +5482,7 @@
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: "auto" });
         }
+        drawKlineChart();
         requestAnimationFrame(() => drawKlineChart());
       }
     }
@@ -7556,6 +7617,7 @@
       });
 
       const foot = $("status-foot");
+      let isDesktopHint = false;
       if (me.isLiquidated) {
         foot.textContent = "💥 已斷頭！下回合盤前發 20 萬紓困金";
       } else if (state.phase === "practice_tour") {
@@ -7578,7 +7640,9 @@
         foot.textContent = "⏳ 冷卻中...";
       } else {
         foot.textContent = "⌨️ Q/W/E 多・A/S/D 空・Space 空手";
+        isDesktopHint = true;
       }
+      foot.classList.toggle("is-desktop-hint", isDesktopHint);
     }
 
     function handleOrderClick(posId) {
