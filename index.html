@@ -747,6 +747,45 @@
       color: var(--text-sub);
       line-height: 1.45;
     }
+    /* 盤前第 2、3 步：高影響焦點情報特寫卡 */
+    .spotlight-feature-card {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 4px 0 6px;
+    }
+    .spotlight-feature-card .role-pill {
+      font-size: 0.92rem;
+      padding: 4px 11px;
+    }
+    .spotlight-feature-card .ind-pill {
+      font-size: 0.82rem;
+      padding: 3px 9px;
+    }
+    .spotlight-feature-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .spotlight-feature-body {
+      font-size: 1.04rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+    .spotlight-tip-foot {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
 
     /* 終局劇本情報解密卡 */
     .truth-year-list {
@@ -1230,12 +1269,29 @@
       line-height: 1.4;
     }
     .tour-spotlight {
-      box-shadow: inset 0 0 0 3px #fbbf24, 0 0 24px rgba(251, 191, 36, 0.35) !important;
+      position: relative !important;
+      z-index: 42;
+    }
+    .tour-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 3px solid #fbbf24;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: inset 0 0 16px rgba(251, 191, 36, 0.28), 0 0 18px rgba(251, 191, 36, 0.45);
       animation: tourGlow 1.3s ease-in-out infinite;
     }
     @keyframes tourGlow {
-      0%, 100% { box-shadow: inset 0 0 0 3px #fbbf24, 0 0 18px rgba(251, 191, 36, 0.28); }
-      50% { box-shadow: inset 0 0 0 4px #fde047, 0 0 30px rgba(251, 191, 36, 0.55); }
+      0%, 100% {
+        border-color: #fbbf24;
+        box-shadow: inset 0 0 14px rgba(251, 191, 36, 0.24), 0 0 14px rgba(251, 191, 36, 0.35);
+      }
+      50% {
+        border-color: #fde047;
+        box-shadow: inset 0 0 24px rgba(253, 224, 71, 0.40), 0 0 26px rgba(251, 191, 36, 0.72);
+      }
     }
     .guide-pulse-btn {
       border-color: #fde047 !important;
@@ -2172,7 +2228,7 @@
                   <span class="script-name">🎲 挑戰劇本</span>
                   <span class="script-hot-tag">🔥 主推</span>
                 </div>
-                <span class="script-meta">隨機 7 年・新聞佔比控盤</span>
+                <span class="script-meta">7 年隨機走勢・每局不重複</span>
               </button>
               <button type="button" class="script-btn is-classic" data-script="classic">
                 <div class="script-btn-top">
@@ -2294,7 +2350,7 @@
               <span class="script-name">🎲 挑戰劇本（全隨機動態走勢）</span>
               <span class="script-hot-tag">🔥 主推</span>
             </div>
-            <span class="script-meta">每年盤前 3~5 則 ＋ 盤中 1~2 則新聞多空佔比即時控盤</span>
+            <span class="script-meta">每局隨機生成 7 年行情與突發事件</span>
           </button>
           <button type="button" class="script-btn is-classic" data-script="classic">
             <div class="script-btn-top">
@@ -2342,7 +2398,7 @@
         </div>
         <div class="tut-card">
           <h3>📰 盤中突發新聞</h3>
-          <p>每年盤前有 <strong>3~5 則早報</strong>、盤中跳 <strong>1~2 則突發快報</strong>（暫停時可預約下單）。注意<strong>角色特質</strong>與<strong>不同產業雜訊</strong>！</p>
+          <p>每年盤前有 <strong>5 則早報看板 ＋ 2 則焦點情報</strong>、盤中跳 <strong>1~2 則突發快報</strong>（暫停時可預約下單）。注意<strong>角色特質</strong>與<strong>不同產業雜訊</strong>！</p>
         </div>
         <div class="tut-card">
           <h3>🎮 7 鍵極速下單</h3>
@@ -3965,44 +4021,109 @@
       };
     }
 
-    // 抽出每年盤前 3~5 則新聞（單頁看板：保證至少 1 公司 + 1 法人 + 1 投顧/網紅，並混入跨產業雜訊）
+    // 抽出每年盤前 3 步驟情報：
+    //   第 1 步：統整 5 則新聞看板（1 公司 + 4 則角色／跨產業掃描）
+    //   第 2、3 步：隨機跳出 2 則影響佔比較高的「法人／投顧／網紅」焦點特寫新聞
     function generatePremarketBriefing(pos, trend, options = {}) {
-      const countRoll = Math.random();
-      const targetCount = options.count || (countRoll < 0.30 ? 3 : countRoll < 0.75 ? 4 : 5);
-      const list = [];
-      const usedRoleIds = new Set();
+      const key = `${pos}-${trend}`;
+      const isBullStage = ["多頭-趨勢開始前", "多頭-趨勢中", "中繼-趨勢開始前", "中繼-趨勢中", "空頭-趨勢反轉"].includes(key);
 
-      // 1. 必抽 1 則：公司公告（同產業）
-      list.push(createSameIndustryNews("company", pos, trend, options.companyCustom));
-      usedRoleIds.add("company");
+      // 依當前位階挑選「影響佔比較高」的焦點角色候選（皆為同產業高權重角色）
+      const highImpactPool = isBullStage
+        ? ["institution", "yuanshen", "weijia", "ba00", "kaisi", "laosan"]
+        : ["institution", "chaichai", "ba00", "laosan", "yuanshen", "kaisi"];
 
-      // 2. 必抽 1 則：外資／法人（85% 同產業含趨勢前慣性陷阱，15% 不同產業雜訊）
-      const instIsNoise = !options.forceSameInst && (Math.random() < 0.15);
-      list.push(instIsNoise ? makeCrossIndustryNews("institution", false) : createSameIndustryNews("institution", pos, trend));
-      usedRoleIds.add("institution");
+      const spotlights = [];
+      const spotUsed = new Set();
 
-      // 3. 必抽 1 則：投顧／網紅（85% 同產業，15% 不同產業雜訊）
-      const guruKolPool = ["laosan", "chaichai", "weijia", "yuanshen", "ba00", "kaisi"];
-      const pickChar = () => {
-        const avail = guruKolPool.filter(id => !usedRoleIds.has(id));
-        return pickOne(avail.length ? avail : guruKolPool);
+      // 焦點 1：若經典劇本有指定主打角色則優先採用，否則從高影響池隨機抽 1 位（含法人／投顧／網紅）
+      const spotRole1 = (options.preferredChar && highImpactPool.includes(options.preferredChar))
+        ? options.preferredChar
+        : pickOne(highImpactPool);
+      spotUsed.add(spotRole1);
+
+      // 焦點 2：從剩餘高影響角色隨機抽第 2 位（確保角色不重複，涵蓋法人／投顧／網紅）
+      const spotPool2 = highImpactPool.filter(id => !spotUsed.has(id));
+      let spotRole2;
+      if (spotRole1 !== "institution" && Math.random() < 0.55) {
+        spotRole2 = "institution";
+      } else {
+        spotRole2 = pickOne(spotPool2);
+      }
+      spotUsed.add(spotRole2);
+
+      // 隨機決定 2 則焦點跳出的先後順序
+      const chosenSpotRoles = Math.random() < 0.5 ? [spotRole1, spotRole2] : [spotRole2, spotRole1];
+      chosenSpotRoles.forEach(rid => {
+        const item = createSameIndustryNews(rid, pos, trend);
+        // 給予高影響佔比加權（1.35 倍），讓這 2 則焦點新聞成為影響當年走勢的核心推手
+        const boosted = Number((item.weight * 1.35).toFixed(1));
+        spotlights.push({
+          ...item,
+          weight: boosted,
+          isSpotlight: true,
+          topicLabel: `焦點・${item.topicLabel || "重點解析"}`,
+          truthTag: `⭐高權重焦點｜${item.truthTag}`
+        });
+      });
+
+      // ---- 接著組裝第 1 步的「統整 5 則新聞看板」----
+      const board = [];
+      const boardUsed = new Set(["company"]);
+
+      // 看板第 1 則：必有 1 則公司公告（同產業基本面）
+      const compItem = createSameIndustryNews("company", pos, trend, options.companyCustom);
+      board.push({
+        ...compItem,
+        weight: Number((compItem.weight * 0.80).toFixed(1)),
+        isSpotlight: false
+      });
+
+      // 看板第 2~5 則：優先使用未在焦點出現的角色，組滿 5 則（含同產業背景與跨產業煙霧彈）
+      const allRoles = ["institution", "laosan", "chaichai", "weijia", "yuanshen", "ba00", "kaisi"];
+      const freshRoles = allRoles.filter(id => !spotUsed.has(id));
+      const fallbackRoles = allRoles.filter(id => spotUsed.has(id));
+      const pickBoardRole = () => {
+        const avail1 = freshRoles.filter(id => !boardUsed.has(id));
+        if (avail1.length > 0) return pickOne(avail1);
+        const avail2 = fallbackRoles.filter(id => !boardUsed.has(id));
+        return pickOne(avail2.length > 0 ? avail2 : allRoles);
       };
-      const firstChar = options.preferredChar || pickChar();
-      usedRoleIds.add(firstChar);
-      const firstNoise = !options.forceSameChar && (Math.random() < 0.15);
-      list.push(firstNoise ? makeCrossIndustryNews(firstChar, false) : createSameIndustryNews(firstChar, pos, trend));
 
-      // 4~5. 加碼第 4、5 則（混入 ~45% 跨產業干擾雜訊，增加篩選難度）
-      while (list.length < targetCount) {
-        const nextId = pickChar();
-        usedRoleIds.add(nextId);
-        const isNoise = Math.random() < 0.45;
-        list.push(isNoise ? makeCrossIndustryNews(nextId, false) : createSameIndustryNews(nextId, pos, trend));
+      // 第 2 則：保證至少 1 則同產業參考情報（權重 0.70x，凸顯後面 2 則焦點的高佔比）
+      const bRole2 = pickBoardRole();
+      boardUsed.add(bRole2);
+      const bItem2 = createSameIndustryNews(bRole2, pos, trend);
+      board.push({
+        ...bItem2,
+        weight: Number((bItem2.weight * 0.70).toFixed(1)),
+        isSpotlight: false
+      });
+
+      // 第 3~5 則：混入跨產業干擾雜訊（約 55% 機率為跨產業無效情報，考驗玩家過濾能力）
+      while (board.length < 5) {
+        const rId = pickBoardRole();
+        boardUsed.add(rId);
+        const isNoise = Math.random() < 0.55;
+        if (isNoise) {
+          board.push({ ...makeCrossIndustryNews(rId, false), isSpotlight: false });
+        } else {
+          const it = createSameIndustryNews(rId, pos, trend);
+          board.push({
+            ...it,
+            weight: Number((it.weight * 0.70).toFixed(1)),
+            isSpotlight: false
+          });
+        }
       }
 
-      // 維持公司公告在第 1 則，其餘 2~4 則隨機打散順序避免玩家死背位置
-      const rest = list.slice(1).sort(() => Math.random() - 0.5);
-      return [list[0], ...rest];
+      // 維持公司公告在第 1 則，其餘 4 則隨機排序
+      const boardFinal = [board[0], ...board.slice(1).sort(() => Math.random() - 0.5)];
+      return {
+        board: boardFinal,
+        spotlights,
+        all: [...boardFinal, ...spotlights]
+      };
     }
 
     // 生成單則「無效／假警報」盤中快報（跨產業干擾或中性傳聞，不影響 mama 走勢）
@@ -4076,12 +4197,13 @@
       let bearStreak = 0;
 
       for (let rIdx = 0; rIdx < 7; rIdx++) {
-        // 1. 生成盤前 3~5 則新聞
-        const preNews = generatePremarketBriefing(curPos, curTrend);
+        // 1. 生成盤前 3 步驟情報（5 則早報看板 ＋ 2 則高影響焦點特寫）
+        const prePack = generatePremarketBriefing(curPos, curTrend);
+        const preNews = prePack.all;
         const preWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? n.weight : 0), 0);
 
         // 2. 依盤前新聞淨權重與各角色專屬時效建立 12 個月基礎報酬率向量
-        const baseAnnual = clampNum(preWeight * 0.082 + (Math.random() - 0.5) * 0.05, -0.34, 0.42);
+        const baseAnnual = clampNum(preWeight * 0.068 + (Math.random() - 0.5) * 0.05, -0.34, 0.42);
         const drifts = Array.from({ length: 12 }, () => baseAnnual / 12 + (Math.random() - 0.5) * 0.032);
 
         preNews.forEach(n => {
@@ -4190,6 +4312,8 @@
           phaseTrend: curTrend,
           preWeight: Number(preWeight.toFixed(1)),
           intraWeight: Number(intraWeight.toFixed(1)),
+          preMarketBoard: prePack.board,
+          preMarketSpotlights: prePack.spotlights,
           preMarketNews: preNews,
           intradayEvents,
           afterMarketNews: [],
@@ -4408,11 +4532,11 @@
 
       return GAME_DATA.rounds.map((baseRound, idx) => {
         const prof = classicProfiles[idx];
-        const preNews = generatePremarketBriefing(prof.pos, prof.trend, {
+        const prePack = generatePremarketBriefing(prof.pos, prof.trend, {
           companyCustom: prof.companyCustom,
-          preferredChar: prof.preferredChar,
-          forceSameChar: true
+          preferredChar: prof.preferredChar
         });
+        const preNews = prePack.all;
 
         const anchorRole = NEWS_ROLES[prof.anchorIntra.roleId] || NEWS_ROLES.company;
         const intradayEvents = [{
@@ -4462,6 +4586,8 @@
           phaseTrend: prof.trend,
           preWeight: Number(preWeight.toFixed(1)),
           intraWeight: Number(intraWeight.toFixed(1)),
+          preMarketBoard: prePack.board,
+          preMarketSpotlights: prePack.spotlights,
           preMarketNews: preNews,
           intradayEvents,
           afterMarketNews: [],
@@ -4970,6 +5096,7 @@
       // 盤中事件與盤後新聞
       triggeredMonths: new Set(),
       pendingNews: null,
+      briefingStep: 0,          // 0=5則早報看板, 1=焦點情報1, 2=焦點情報2
       openingNewsIdx: 0,
       amNewsIdx: 0,
 
@@ -5267,8 +5394,18 @@
     function buildHostRoomStatePayload() {
       const round = getCurrentRound();
       const openP = round ? round.candles[0].o : 100;
-      const preList = round ? (round.preMarketNews || []) : [];
-      const briefRoles = preList.map(n => n.roleName).join("、");
+      const preSpots = round ? (round.preMarketSpotlights || []) : [];
+      let briefHeadline = "";
+      if (state.phase === "premarket_news") {
+        if (state.briefingStep === 0) {
+          briefHeadline = `第 ${round ? round.round : 1} 年盤前早報總覽（5 則情報）`;
+        } else {
+          const sp = preSpots[state.briefingStep - 1];
+          briefHeadline = sp
+            ? `【焦點 ${state.briefingStep}/2｜${sp.roleName}】${sp.title}`
+            : `第 ${round ? round.round : 1} 年盤前焦點情報`;
+        }
+      }
 
       // 由主持人統一結算名次並壓縮成極簡 { playerId: rank }，大幅降低全場手機流量與連線數
       const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
@@ -5299,9 +5436,7 @@
           title: state.pendingNews.title,
           content: state.pendingNews.content
         } : null,
-        afterMarketHeadline: state.phase === "premarket_news"
-          ? `第 ${round ? round.round : 1} 年盤前早報共 ${preList.length} 則（${briefRoles}）`
-          : "",
+        afterMarketHeadline: briefHeadline,
         truthRevealed: state.truthRevealed,
         totalPlayers: sorted.length,
         ranks,
@@ -5606,7 +5741,7 @@
       if (el) {
         el.classList.add("tour-spotlight");
         if (window.innerWidth <= 960) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
     }
@@ -5776,13 +5911,17 @@
       openPremarketBriefing(0);
     }
 
-    // 每年開盤前：單頁財經早報看板（顯示 3~5 則情報：1 公司 + 1 法人 + 1 投顧/網紅 + 隨機加碼）
+    // 每年開盤前 3 步驟情報流程：
+    //   Step 0 (1/3)：統整 5 則財經早報看板
+    //   Step 1 (2/3)：高影響焦點特寫 #1（法人／投顧／網紅）
+    //   Step 2 (3/3)：高影響焦點特寫 #2（法人／投顧／網紅）→ 進入盤前倒數
     function openPremarketBriefing(rIdx) {
       state.roundIdx = rIdx;
       const round = getCurrentRound();
       const firstCandle = round.candles[0];
 
       state.phase = "premarket_news";
+      state.briefingStep = 0;
       state.candleIdx = 0;
       state.triggeredMonths = new Set();
       state.pendingNews = null;
@@ -5798,44 +5937,95 @@
       $("top-timer").textContent = "早報";
       $("chart-month-label").textContent = `第 ${round.round} 年 盤前情報`;
 
-      const list = round.preMarketNews || [];
-      const scriptLabel = state.scriptMode === "challenge" ? "🎲 挑戰劇本" : "📘 經典劇本";
-      $("am-news-title").textContent = `第 ${round.round} 年・盤前財經早報`;
-      $("am-news-cat").textContent = scriptLabel;
-      $("am-news-step").textContent = `共 ${list.length} 則情報`;
-      $("briefing-intro-bar").classList.toggle("hidden", rIdx !== 0);
-
-      $("briefing-list").innerHTML = list.map(item => {
-        const rStyle = NEWS_ROLES[item.roleId] || NEWS_ROLES.company;
-        return `
-          <div class="briefing-item" style="border-left-color:${rStyle.color};">
-            <div class="briefing-item-top">
-              <div class="briefing-badges">
-                <span class="role-pill" style="background:${rStyle.bg};color:${rStyle.text};border:1px solid ${rStyle.color}66;">${esc(item.category)}</span>
-                <span class="ind-pill">產業：${esc(item.industryTag || "晶片通路")}</span>
-              </div>
-              <span class="topic-pill">${esc(item.topicLabel || "市場情報")}</span>
-            </div>
-            <div class="briefing-item-title">${esc(item.title)}</div>
-            <div class="briefing-item-body">${esc(item.content)}</div>
-          </div>
-        `;
-      }).join("");
-
-      $("am-next-btn").textContent = `進入第 ${round.round} 年盤前倒數 →`;
-
       hideAllOverlays();
       $("overlay-aftermarket").classList.remove("hidden");
-      const amCard = $("am-card");
-      if (amCard) amCard.scrollTop = 0;
-
       BGM.setTradingIntense(false);
       BGM.play("lobby", { fadeInMs: 1600, fadeOutMs: 1200 });
-      pushHostStateNow();
+
+      renderPremarketBriefingStep();
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
       drawKlineChart();
+    }
+
+    function renderPremarketBriefingStep() {
+      const round = getCurrentRound();
+      const board = round.preMarketBoard || round.preMarketNews || [];
+      const spots = round.preMarketSpotlights || [];
+      const totalSteps = 1 + spots.length; // 3 步（1 看板 + 2 焦點）
+      const step = state.briefingStep;
+      const scriptLabel = state.scriptMode === "challenge" ? "🎲 挑戰劇本" : "📘 經典劇本";
+      const amCard = $("am-card");
+
+      if (step === 0) {
+        // 第 1 步：5 則統整新聞看板
+        if (amCard) {
+          amCard.style.borderColor = "var(--border-light)";
+          amCard.style.boxShadow = "0 18px 40px rgba(0, 0, 0, 0.6)";
+        }
+        $("am-news-title").textContent = `第 ${round.round} 年・盤前財經早報`;
+        $("am-news-cat").textContent = scriptLabel;
+        $("am-news-step").textContent = `步驟 1 / ${totalSteps}・${board.length} 則早報`;
+        $("briefing-intro-bar").classList.toggle("hidden", state.roundIdx !== 0);
+
+        $("briefing-list").innerHTML = board.map(item => {
+          const rStyle = NEWS_ROLES[item.roleId] || NEWS_ROLES.company;
+          return `
+            <div class="briefing-item" style="border-left-color:${rStyle.color};">
+              <div class="briefing-item-top">
+                <div class="briefing-badges">
+                  <span class="role-pill" style="background:${rStyle.bg};color:${rStyle.text};border:1px solid ${rStyle.color}66;">${esc(item.category)}</span>
+                  <span class="ind-pill">產業：${esc(item.industryTag || "晶片通路")}</span>
+                </div>
+                <span class="topic-pill">${esc(item.topicLabel || "市場情報")}</span>
+              </div>
+              <div class="briefing-item-title">${esc(item.title)}</div>
+              <div class="briefing-item-body">${esc(item.content)}</div>
+            </div>
+          `;
+        }).join("");
+
+        $("am-next-btn").textContent = spots.length > 0
+          ? `下一步：焦點情報 1 / ${spots.length} →`
+          : `進入第 ${round.round} 年盤前倒數 →`;
+      } else {
+        // 第 2、3 步：高影響焦點情報特寫卡
+        const spotIdx = step - 1;
+        const item = spots[spotIdx];
+        const rStyle = (item && NEWS_ROLES[item.roleId]) ? NEWS_ROLES[item.roleId] : NEWS_ROLES.institution;
+
+        if (amCard) {
+          amCard.style.borderColor = rStyle.color;
+          amCard.style.boxShadow = `0 0 28px ${rStyle.color}44`;
+        }
+        $("am-news-title").textContent = `第 ${round.round} 年・盤前焦點情報 ${spotIdx + 1} / ${spots.length}`;
+        $("am-news-cat").textContent = "⭐ 重點動向";
+        $("am-news-step").textContent = `步驟 ${step + 1} / ${totalSteps}`;
+        $("briefing-intro-bar").classList.add("hidden");
+
+        $("briefing-list").innerHTML = item ? `
+          <div class="spotlight-feature-card" style="border-color:${rStyle.color};box-shadow:0 0 22px ${rStyle.color}28;">
+            <div class="briefing-item-top">
+              <div class="briefing-badges">
+                <span class="role-pill" style="background:${rStyle.bg};color:${rStyle.text};border:1px solid ${rStyle.color};">${esc(item.category)}</span>
+                <span class="ind-pill">產業：${esc(item.industryTag || "晶片通路")}</span>
+              </div>
+              <span class="topic-pill">${esc(item.topicLabel || "焦點解析")}</span>
+            </div>
+            <div class="spotlight-feature-title">${esc(item.title)}</div>
+            <div class="spotlight-feature-body">${esc(item.content)}</div>
+            <div class="spotlight-tip-foot">💡 此則為本年度高關注度市場動向，請結合角色特質與稍早 5 則早報綜合判斷！</div>
+          </div>
+        ` : "";
+
+        $("am-next-btn").textContent = (spotIdx < spots.length - 1)
+          ? `下一步：焦點情報 ${spotIdx + 2} / ${spots.length} →`
+          : `進入第 ${round.round} 年盤前倒數 →`;
+      }
+
+      if (amCard) amCard.scrollTop = 0;
+      pushHostStateNow();
     }
 
     function startRound(rIdx) {
@@ -6822,7 +7012,9 @@
           const wStr = (n.noEffect || !n.isSameIndustry)
             ? "無效 (0)"
             : `${n.effect} (${n.weight > 0 ? "+" : ""}${n.weight})`;
-          const prefix = kind === "intra" ? `⚡ 第 ${n.afterMonth} 月盤中` : "📰 盤前";
+          const prefix = kind === "intra"
+            ? `⚡ 第 ${n.afterMonth} 月盤中`
+            : (n.isSpotlight ? "⭐ 盤前焦點" : "📰 早報");
           return `
             <div class="truth-news-row">
               <span><strong>${prefix}｜${esc(n.roleName || n.category)}</strong>（${esc(n.industryTag || "晶片通路")}）：${esc(n.title)}</span>
@@ -8265,7 +8457,14 @@
       });
       $("am-next-btn").addEventListener("click", () => {
         if (state.phase === "premarket_news") {
-          startRound(state.roundIdx);
+          const round = getCurrentRound();
+          const spots = (round && round.preMarketSpotlights) ? round.preMarketSpotlights : [];
+          if (state.briefingStep < spots.length) {
+            state.briefingStep++;
+            renderPremarketBriefingStep();
+          } else {
+            startRound(state.roundIdx);
+          }
         }
       });
 
