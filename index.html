@@ -1685,6 +1685,34 @@
       padding: 22px;
     }
 
+    /* 手機版收合狀態條（桌面版隱藏） */
+    .mobile-panel-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #111a2c;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mobile-panel-toggle:active {
+      background: #17233a;
+    }
+    .mob-toggle-action {
+      color: var(--gold-soft);
+      font-size: 0.84rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* =====================================================================
        響應式適配（平板與手機）
        ===================================================================== */
@@ -1694,11 +1722,65 @@
         min-height: 100vh;
         overflow: visible;
       }
-      .top-bar {
-        height: auto;
-        padding: 10px 12px;
-        flex-wrap: wrap;
+
+      /* 1. 上方資訊欄強制單排、音樂與玩法改為精巧純圖示按鈕 */
+      #game-screen .top-bar {
+        height: 46px;
+        padding: 0 8px;
+        flex-wrap: nowrap;
+        gap: 6px;
       }
+      #game-screen .top-left,
+      #game-screen .top-right {
+        gap: 5px;
+        min-width: 0;
+        flex-shrink: 0;
+      }
+      #game-screen .top-left {
+        flex: 1 1 auto;
+        overflow: hidden;
+      }
+      #game-screen .stock-brand {
+        font-size: 1.04rem;
+        flex-shrink: 0;
+      }
+      #game-screen .top-bar .round-badge {
+        font-size: 0.74rem;
+        padding: 2px 7px;
+      }
+      #game-screen .price-group {
+        gap: 4px;
+        align-items: center;
+        min-width: 0;
+      }
+      #game-screen .top-bar .live-price {
+        font-size: 1.1rem;
+      }
+      #game-screen .top-bar .pct-pill {
+        font-size: 0.74rem;
+        padding: 2px 6px;
+      }
+      #game-screen .top-bar .top-pct-prefix,
+      #game-screen .top-bar .btn-txt {
+        display: none;
+      }
+      #game-screen .top-bar .timer-pill {
+        min-width: 0;
+        padding: 4px 8px;
+        font-size: 0.84rem;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      #game-screen .top-bar .top-icon-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        font-size: 0.94rem;
+        border-radius: 7px;
+        flex-shrink: 0;
+        gap: 0;
+      }
+
       .arena-main {
         grid-template-columns: 1fr;
         overflow: visible;
@@ -1707,14 +1789,118 @@
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
-      .chart-canvas-wrap {
-        height: 360px;
+      .chart-header {
+        padding: 6px 12px;
+        font-size: 0.84rem;
       }
+      .chart-canvas-wrap {
+        height: 270px;
+      }
+
+      /* 2. 新聞／結算遮罩自動撐開自然高度，徹底消除新聞欄內部捲動 */
+      #game-screen.mob-auto-overlay .chart-canvas-wrap {
+        height: auto !important;
+        min-height: 0;
+      }
+      #game-screen.mob-auto-overlay #kline-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #game-screen.mob-auto-overlay .chart-overlay:not(.hidden) {
+        position: relative;
+        inset: auto;
+        padding: 10px 10px 12px;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+      #game-screen.mob-auto-overlay .overlay-card {
+        max-height: none;
+        overflow: visible;
+        padding: 14px;
+        border-radius: 12px;
+      }
+      #game-screen.mob-auto-overlay .briefing-card {
+        padding: 13px 12px;
+      }
+      #game-screen[data-phase="premarket_news"] .chart-header,
+      #game-screen[data-phase="paused_news"] .chart-header {
+        display: none;
+      }
+
+      /* 3. 盤中突發新聞（paused_news）：緊湊卡片＋下單列同屏可見，零滑動直按繼續或預約 */
+      #game-screen[data-phase="paused_news"] .chart-overlay:not(.hidden) {
+        padding: 8px 10px;
+      }
+      #game-screen[data-phase="paused_news"] #in-news-card {
+        padding: 12px 13px;
+      }
+      #game-screen[data-phase="paused_news"] .news-meta-row {
+        margin-bottom: 6px;
+        gap: 5px;
+      }
+      #game-screen[data-phase="paused_news"] .news-cat-tag {
+        font-size: 0.78rem;
+        padding: 2px 8px;
+      }
+      #game-screen[data-phase="paused_news"] .news-title {
+        font-size: 1.06rem;
+        line-height: 1.32;
+        margin-bottom: 6px;
+      }
+      #game-screen[data-phase="paused_news"] .news-body {
+        font-size: 0.92rem;
+        line-height: 1.45;
+        margin-bottom: 8px;
+      }
+      #game-screen[data-phase="paused_news"] .reserve-hint {
+        font-size: 0.82rem;
+        padding: 6px 10px;
+        margin-bottom: 9px;
+      }
+      #game-screen[data-phase="paused_news"] #resume-game-btn {
+        padding: 10px 14px;
+        font-size: 0.98rem;
+      }
+      /* 盤中暫停無換倉冷卻，隱藏冷卻條與鍵盤提示讓 7 顆預約鍵緊貼新聞下方 */
+      #game-screen[data-phase="paused_news"] #solo-control-box {
+        padding: 8px 10px;
+      }
+      #game-screen[data-phase="paused_news"] #solo-control-box .asset-header {
+        margin-bottom: 4px;
+      }
+      #game-screen[data-phase="paused_news"] #solo-control-box .pos-status-row {
+        margin-bottom: 6px;
+        font-size: 0.86rem;
+      }
+      #game-screen[data-phase="paused_news"] #solo-control-box #cd-bar-wrap,
+      #game-screen[data-phase="paused_news"] #solo-control-box .status-foot {
+        display: none;
+      }
+
+      /* 4. 折疊下單列與排行榜控制（早報／結算全折疊；盤中快報僅折疊排行榜） */
       .right-panel {
         overflow: visible;
       }
+      #game-screen.mob-fold-all .mobile-panel-toggle {
+        display: flex;
+        order: -1;
+      }
+      #game-screen.mob-fold-all:not(.mob-force-open) #solo-control-box,
+      #game-screen.mob-fold-all:not(.mob-force-open) #host-control-box,
+      #game-screen.mob-fold-all:not(.mob-force-open) .rank-box {
+        display: none;
+      }
+      #game-screen.mob-fold-rank .mobile-panel-toggle {
+        display: flex;
+      }
+      #game-screen.mob-fold-rank:not(.mob-force-open) .rank-box {
+        display: none;
+      }
+
       .rank-box {
-        max-height: 360px;
+        max-height: 340px;
       }
       .tut-grid,
       .final-two-col,
@@ -1732,12 +1918,35 @@
 
     @media (max-width: 520px) {
       .lobby-title { font-size: 1.75rem; }
+      .chart-canvas-wrap { height: 245px; }
+      .pre-count-num { font-size: 3.4rem; margin: 6px 0; }
       .live-price { font-size: 1.25rem; }
-      .my-equity { font-size: 1.35rem; }
-      .order-btn { font-size: 0.92rem; padding: 8px 2px; }
+      .my-equity { font-size: 1.28rem; }
+      .order-btn { font-size: 0.9rem; padding: 8px 2px; }
       .order-btn .kbd { display: none; }
-      .news-title { font-size: 1.18rem; }
-      .news-body { font-size: 1rem; }
+      .news-title { font-size: 1.12rem; }
+      .news-body { font-size: 0.96rem; }
+      .briefing-title { font-size: 1.08rem; }
+      .briefing-item { padding: 8px 10px; }
+      .briefing-item-title { font-size: 0.94rem; }
+      .briefing-item-body { font-size: 0.84rem; }
+      .spotlight-feature-card { padding: 14px; gap: 8px; }
+      .spotlight-feature-title { font-size: 1.12rem; }
+      .spotlight-feature-body { font-size: 0.95rem; }
+      #practice-coach-bar { padding: 8px 10px; gap: 8px; }
+      .coach-text { font-size: 0.88rem; }
+    }
+
+    @media (max-width: 390px) {
+      #game-screen .top-bar { padding: 0 6px; gap: 4px; }
+      #game-screen .top-left,
+      #game-screen .top-right { gap: 4px; }
+      #game-screen .stock-brand { font-size: 0.96rem; }
+      #game-screen .top-bar .live-price { font-size: 1.02rem; }
+      #game-screen .top-bar .round-badge { font-size: 0.7rem; padding: 2px 5px; }
+      #game-screen .top-bar .pct-pill { font-size: 0.7rem; padding: 2px 5px; }
+      #game-screen .top-bar .timer-pill { font-size: 0.78rem; padding: 3px 6px; }
+      #game-screen .top-bar .top-icon-btn { width: 30px; height: 30px; font-size: 0.88rem; }
     }
 
     /* =====================================================================
@@ -2436,8 +2645,8 @@
       </div>
       <div class="top-right">
         <div class="timer-pill tabular" id="top-timer">05.0s</div>
-        <button type="button" class="btn btn-subtle bgm-toggle-btn" title="切換背景音樂">🔊 音樂</button>
-        <button id="help-btn" class="btn btn-subtle" title="玩法說明">? 玩法</button>
+        <button type="button" class="btn btn-subtle bgm-toggle-btn top-icon-btn" title="切換背景音樂"><span class="btn-icon">🔊</span><span class="btn-txt"> 音樂</span></button>
+        <button id="help-btn" class="btn btn-subtle top-icon-btn" title="玩法說明"><span class="btn-icon">?</span><span class="btn-txt"> 玩法</span></button>
       </div>
     </header>
 
@@ -2597,6 +2806,11 @@
             <button id="host-reset-btn" class="btn btn-subtle" style="padding:8px;font-size:0.88rem;color:#fca5a5;">🔄 重設本局</button>
           </div>
         </div>
+
+        <button type="button" id="mobile-panel-toggle" class="mobile-panel-toggle" aria-expanded="false">
+          <span id="mob-toggle-summary" class="tabular">💼 1,000,000｜空手</span>
+          <span id="mob-toggle-action" class="mob-toggle-action">▾ 展開操盤／排行</span>
+        </button>
 
         <div class="rank-box">
           <div class="rank-head">
@@ -3254,19 +3468,22 @@
 
       updateButtons() {
         document.querySelectorAll(".bgm-toggle-btn").forEach(btn => {
+          let icon = "🔊", label = " 音樂", isMuted = false, pressed = "true";
           if (this.muted) {
-            btn.textContent = "🔇 靜音";
-            btn.classList.add("is-muted");
-            btn.setAttribute("aria-pressed", "false");
+            icon = "🔇"; label = " 靜音"; isMuted = true; pressed = "false";
           } else if (!this.unlocked && !this.remoteSilent) {
-            btn.textContent = "▶️ 播音樂";
-            btn.classList.remove("is-muted");
-            btn.setAttribute("aria-pressed", "false");
-          } else {
-            btn.textContent = "🔊 音樂";
-            btn.classList.remove("is-muted");
-            btn.setAttribute("aria-pressed", "true");
+            icon = "▶️"; label = " 播音樂"; isMuted = false; pressed = "false";
           }
+          const iconEl = btn.querySelector(".btn-icon");
+          const txtEl = btn.querySelector(".btn-txt");
+          if (iconEl && txtEl) {
+            iconEl.textContent = icon;
+            txtEl.textContent = label;
+          } else {
+            btn.textContent = `${icon}${label}`;
+          }
+          btn.classList.toggle("is-muted", isMuted);
+          btn.setAttribute("aria-pressed", pressed);
         });
       }
     };
@@ -5092,8 +5309,9 @@
       // 換倉冷卻（1 秒）
       cdRemainingMs: 0,
 
-      // 玩法彈窗暫停
+      // 玩法彈窗暫停與手機版面板折疊展開狀態
       helpPaused: false,
+      mobilePanelOpen: false,
 
       // 參賽者陣列（index 0 固定為真人玩家）
       participants: [],
@@ -5152,6 +5370,60 @@
       ["overlay-premarket", "overlay-intraday-news", "overlay-settle", "overlay-aftermarket"].forEach(id => {
         $(id).classList.add("hidden");
       });
+    }
+
+    function updateMobileToggleBar() {
+      const toggleBtn = $("mobile-panel-toggle");
+      const sumEl = $("mob-toggle-summary");
+      const actEl = $("mob-toggle-action");
+      if (!toggleBtn || !sumEl || !actEl) return;
+
+      const isFoldRank = (state.phase === "paused_news");
+      toggleBtn.setAttribute("aria-expanded", String(state.mobilePanelOpen));
+
+      if (isFoldRank) {
+        sumEl.textContent = "🏆 排行榜（盤中快報時已折疊）";
+        actEl.textContent = state.mobilePanelOpen ? "▴ 收合排行" : "▾ 展開排行";
+        return;
+      }
+
+      if (state.role === "host") {
+        sumEl.textContent = `👥 線上 ${state.participants.length} 人｜即時戰況`;
+      } else {
+        const me = getMe();
+        if (me) {
+          const posLabel = me.isLiquidated ? "已斷頭" : GAME_DATA.positions[me.posId].label;
+          sumEl.textContent = `💼 ${fmtMoney(me.equity)}｜${posLabel}`;
+        }
+      }
+      actEl.textContent = state.mobilePanelOpen ? "▴ 收合操盤／排行" : "▾ 展開操盤／排行";
+    }
+
+    // 依階段自動同步手機版折疊狀態與新聞滿版展開（不影響電腦版雙欄排版）
+    function syncMobilePhaseLayout({ resetFold = true, scrollTop = false } = {}) {
+      const gs = $("game-screen");
+      if (!gs) return;
+      if (resetFold) state.mobilePanelOpen = false;
+
+      const p = state.phase;
+      const isFoldAll = (p === "premarket_news" || p === "settle" || p === "practice_done");
+      const isFoldRank = (p === "paused_news");
+      const isAutoOverlay = (isFoldAll || isFoldRank);
+
+      gs.dataset.phase = p;
+      gs.classList.toggle("mob-fold-all", isFoldAll);
+      gs.classList.toggle("mob-fold-rank", isFoldRank);
+      gs.classList.toggle("mob-auto-overlay", isAutoOverlay);
+      gs.classList.toggle("mob-force-open", Boolean(state.mobilePanelOpen));
+
+      updateMobileToggleBar();
+
+      if (window.innerWidth <= 960) {
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+        requestAnimationFrame(() => drawKlineChart());
+      }
     }
 
     /* =========================================================================
@@ -5730,7 +6002,11 @@
       if (el) {
         el.classList.add("tour-spotlight");
         if (window.innerWidth <= 960) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (state.phase === "paused_news") {
+            window.scrollTo({ top: 0, behavior: "auto" });
+          } else {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
       }
     }
@@ -5809,6 +6085,7 @@
         clearTourSpotlights();
       }
 
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: false });
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
@@ -5862,6 +6139,7 @@
       $("top-timer").textContent = "完成";
       BGM.setTradingIntense(false);
       BGM.play("trading", { restart: false });
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
@@ -5932,6 +6210,7 @@
       BGM.play("lobby", { fadeInMs: 1600, fadeOutMs: 1200 });
 
       renderPremarketBriefingStep();
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
@@ -6011,6 +6290,7 @@
       }
 
       if (amCard) amCard.scrollTop = 0;
+      if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: "auto" });
       pushHostStateNow();
     }
 
@@ -6110,6 +6390,7 @@
 
       $("top-round-badge").textContent = `第 ${round.round} 年`;
       $("chart-month-label").textContent = "盤前準備";
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -6129,6 +6410,7 @@
       $("chart-month-label").textContent = "1 / 12 月";
       BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
       BGM.play("trading", { restart: false, fadeInMs: 1200 });
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: false });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -6202,7 +6484,9 @@
       } else {
         BGM.play("lobby", { fadeInMs: 1500, fadeOutMs: 1100 });
       }
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       pushHostStateNow();
+      updateHUD();
       updateOrderUI();
       drawKlineChart();
     }
@@ -6239,6 +6523,7 @@
       }
       BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
       BGM.play("trading", { restart: false, fadeInMs: 1600, fadeOutMs: 1000 });
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -6412,6 +6697,7 @@
       $("top-timer").textContent = "收盤";
       BGM.setTradingIntense(false);
       BGM.play("lobby", { fadeInMs: 1800, fadeOutMs: 1300 });
+      syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -7196,11 +7482,12 @@
 
       $("top-price").textContent = state.livePrice.toFixed(1).replace(/\.0$/, "");
       const topPctEl = $("top-year-pct");
-      topPctEl.textContent = `本年 ${fmtPct(yearPct)}`;
+      topPctEl.innerHTML = `<span class="top-pct-prefix">本年 </span>${fmtPct(yearPct)}`;
       topPctEl.className = `pct-pill tabular ${yearPct > 0 ? "bg-up" : yearPct < 0 ? "bg-down" : "bg-flat"}`;
 
       if (state.role === "host") {
         updateHostControlPanel();
+        updateMobileToggleBar();
         return;
       }
 
@@ -7226,6 +7513,7 @@
         ? "已斷頭（下回合盤前復活）"
         : `${posInfo.label}｜部位 ${fmtMoney(notional)}`;
       $("my-name-tag").textContent = me.name;
+      updateMobileToggleBar();
     }
 
     function updateOrderUI() {
@@ -8430,6 +8718,12 @@
           e.preventDefault();
           handleOrderClick(map[key]);
         }
+      });
+
+      // 手機版折疊操盤／排行榜手動展開切換
+      $("mobile-panel-toggle").addEventListener("click", () => {
+        state.mobilePanelOpen = !state.mobilePanelOpen;
+        syncMobilePhaseLayout({ resetFold: false, scrollTop: false });
       });
 
       // 盤中新聞繼續、年度結算下一步、單頁盤前早報進入盤前倒數
