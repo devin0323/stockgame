@@ -1685,7 +1685,7 @@
         </div>
         <div class="tut-card">
           <h3>📰 盤中突發新聞</h3>
-          <p>盤中遇到突發快報會自動暫停，此時可先點右側<strong>預約下單</strong>，恢復開盤瞬間立即成交。</p>
+          <p>盤中遇到突發快報會自動暫停，此時可先在操盤區<strong>預約下單</strong>，恢復開盤瞬間立即成交。</p>
         </div>
         <div class="tut-card">
           <h3>🎮 7 鍵極速下單</h3>
@@ -1751,7 +1751,7 @@
             <div class="overlay-card" style="text-align:center;">
               <span class="round-badge" id="pre-round-label">第 1 年 盤前</span>
               <div class="pre-count-num tabular" id="pre-count-num">5</div>
-              <p style="font-size:1.05rem;color:var(--text-sub);">請點右側按鈕調整開盤倉位</p>
+              <p style="font-size:1.05rem;color:var(--text-sub);">請點操盤區按鈕調整開盤倉位</p>
               <div id="pre-bailout-banner" class="bailout-banner hidden"></div>
             </div>
           </div>
@@ -1765,7 +1765,7 @@
               <h3 class="news-title" id="in-news-title"></h3>
               <p class="news-body" id="in-news-body"></p>
               <div class="reserve-hint" id="in-reserve-hint">
-                💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！
+                💡 可在操盤區<strong>預約下單</strong>，按下繼續立即成交！
               </div>
               <button id="resume-game-btn" class="btn btn-primary" style="width:100%;">▶ 繼續遊戲</button>
             </div>
@@ -2465,7 +2465,7 @@
           afterMonth: 3,
           category: "教學演練｜突發利空",
           title: "【練習快報】主力工廠突傳停電！市場恐慌股價恐急殺",
-          content: "遇到突發新聞時盤面會自動暫停讓你思考！現在請先點擊右側綠色「做空」（下跌反賺）或灰色「空手」預約下單，再按下繼續看結果！"
+          content: "遇到突發新聞時盤面會自動暫停讓你思考！現在請先點擊操盤區的綠色「做空」（下跌反賺）或灰色「空手」預約下單，再按下繼續看結果！"
         }
       ],
       afterMarketNews: [],
@@ -3586,32 +3586,32 @@
       } else if (step === 2) {
         state.phase = "practice_tour";
         pill.textContent = "UI 導覽 2/5";
-        txt.textContent = "左側是「月 K 線圖」：每年共有 12 根 K 棒，採台股「紅漲綠跌」，盤中會隨即時走勢推出最高與最低引線。";
+        txt.textContent = "金色高亮區是「月 K 線圖」：每年共有 12 根 K 棒，採台股「紅漲綠跌」，盤中會隨即時走勢推出最高與最低引線。";
         nextBtn.textContent = "下一步：看資產與排行 →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight(".chart-section");
       } else if (step === 3) {
         state.phase = "practice_tour";
         pill.textContent = "UI 導覽 3/5";
-        txt.textContent = "右側上方顯示你的「總資產（起始 100 萬）」、目前部位與本年損益；下方則是即時排行榜，名次隨時變動！";
+        txt.textContent = "金色高亮區是「操盤與排行面板」：上方顯示你的總資產（起始 100 萬）、目前部位與本年損益；下方則是即時排行榜，名次隨時變動！";
         nextBtn.textContent = "開始實作：試試下單 →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight(".right-panel");
       } else if (step === 4) {
         state.phase = "practice_wait_long";
         pill.textContent = "實作練習 4/5";
-        txt.textContent = "看漲時請按紅色「做多」（1X/2X/5X 倍數越高盈虧越大）。👉 請點擊右側任一紅色「做多」按鈕開倉！";
+        txt.textContent = "看漲時請按紅色「做多」（1X/2X/5X 倍數越高盈虧越大）。👉 請點擊金色高亮區任一紅色「做多」按鈕開倉！";
         nextBtn.classList.add("hidden");
         applyTourSpotlight("#order-grid");
         document.querySelectorAll('#order-grid .order-btn[data-pos^="long_"]').forEach(b => b.classList.add("guide-pulse-btn"));
       } else if (step === 5) {
         pill.textContent = "行情觀察中";
-        txt.textContent = "📈 下單成功！股價正在上漲，注意右上角資產增加，以及按鈕下方 1 秒換倉冷卻條。";
+        txt.textContent = "📈 下單成功！股價正在上漲，注意操盤區的總資產增加，以及按鈕下方 1 秒換倉冷卻條。";
         nextBtn.classList.add("hidden");
         clearTourSpotlights();
       } else if (step === 6) {
         pill.textContent = "實作練習 5/5";
-        txt.textContent = "⚠️ 遇到突發利空畫面自動暫停！👉 請先點右側綠色「做空」或灰色「空手」預約下單，再按繼續！";
+        txt.textContent = "⚠️ 遇到突發利空畫面自動暫停！👉 請先點金色高亮區的綠色「做空」或灰色「空手」預約下單，再按快報卡的繼續！";
         nextBtn.classList.add("hidden");
         applyTourSpotlight("#order-grid");
         document.querySelectorAll('#order-grid .order-btn[data-pos^="short_"], #order-grid .order-btn[data-pos="cash"]')
@@ -3899,9 +3899,9 @@
       const hint = $("in-reserve-hint");
       const resumeBtn = $("resume-game-btn");
       if (state.isPractice) {
-        hint.innerHTML = "👉 請先點右側綠色<strong>做空</strong>或灰色<strong>空手</strong>預約下單，才能繼續！";
+        hint.innerHTML = "👉 請先點操盤區的綠色<strong>做空</strong>或灰色<strong>空手</strong>預約下單，才能繼續！";
         resumeBtn.disabled = true;
-        resumeBtn.textContent = "請先點右側「做空」或「空手」預約下單";
+        resumeBtn.textContent = "請先點操盤區「做空」或「空手」預約下單";
         setPracticeStep(6);
       } else {
         resumeBtn.disabled = false;
@@ -3911,7 +3911,7 @@
         } else if (me && me.isLiquidated) {
           hint.innerHTML = "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。";
         } else {
-          hint.innerHTML = "💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！";
+          hint.innerHTML = "💡 可在操盤區<strong>預約下單</strong>，按下繼續立即成交！";
         }
       }
 
@@ -4514,7 +4514,7 @@
         foot.textContent = "👉 教學實作：請點擊上方任一紅色「做多」鍵！";
       } else if (isPracticeReserveStep) {
         foot.textContent = me.queuedPosId
-          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，請點左側按鈕繼續！`
+          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，請點快報卡按鈕繼續！`
           : "👉 教學實作：請點綠色「做空」或灰色「空手」預約！";
       } else if (state.phase === "opening_news") {
         foot.textContent = "📰 開盤前導：請先閱讀 mama 現況";
@@ -4523,7 +4523,7 @@
           ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，繼續後生效`
           : "⏸ 可點上方按鈕預約下一根倉位";
       } else if (state.phase === "settle" || state.phase === "aftermarket" || state.phase === "practice_done") {
-        foot.textContent = "🔒 收盤鎖定，請看左側結算與新聞";
+        foot.textContent = "🔒 收盤鎖定，請看結算卡與新聞";
       } else if (state.cdRemainingMs > 0) {
         foot.textContent = "⏳ 冷卻中...";
       } else {
@@ -4551,7 +4551,7 @@
           const resumeBtn = $("resume-game-btn");
           resumeBtn.disabled = false;
           resumeBtn.textContent = `✅ 已預約「${posLabel}」！點我繼續看結果 ▶`;
-          $("coach-text").textContent = `✅ 預約成功！現在請點左側「繼續」按鈕，預約單會立刻成交！`;
+          $("coach-text").textContent = `✅ 預約成功！現在請點快報卡的「繼續」按鈕，預約單會立刻成交！`;
           clearTourSpotlights();
         }
         updateOrderUI();
