@@ -2521,7 +2521,6 @@
                 </div>
                 <div class="briefing-badges">
                   <span class="round-badge" id="am-news-cat">🎲 挑戰劇本</span>
-                  <span class="ind-pill" id="am-news-step">共 4 則情報</span>
                 </div>
               </div>
               <div class="briefing-intro-bar hidden" id="briefing-intro-bar">
@@ -3694,10 +3693,10 @@
 
       if (roleId === "chaichai") {
         title = `拆拆：「${ind.name}賺翻了，${ind.stock}現在不買更待何時！」`;
-        body = `「看看${ind.name}這波營收，買${ind.stock}就對了！」（註：本則報導標的為${ind.name}族群）`;
+        body = `「看看${ind.name}這波營收動能，買進${ind.stock}抱緊就對了！」`;
       } else if (roleId === "weijia") {
         title = `偉嘉：「${ind.name}泡沫快破了，${ind.stock}準備崩盤！」`;
-        body = `「${ind.name}高檔滿手籌碼，等著看${ind.stock}往下摔！」（註：本則評論標的為${ind.name}）`;
+        body = `「${ind.name}高檔滿手籌碼，等著看${ind.stock}一路往下摔！」`;
       } else if (roleId === "laosan") {
         title = `老三：「${ind.stock}（${ind.name}）均線${isBull ? "帶量突破" : "跌破支撐"}，短線留意！」`;
         body = `技術派點名${ind.name}線型轉折，操作以三個月短打為主。`;
@@ -3711,7 +3710,7 @@
         title = `開斯分享：「${ind.stock}（${ind.name}）空單進場，先賺一波回檔！」`;
         body = `網紅貼出${ind.name}放空單，認為該族群短線漲多有修正空間。`;
       } else if (isIntraday) {
-        title = `【跨產業快報】${title}`;
+        title = `【市場快報】${title}`;
       }
 
       return {
@@ -4135,9 +4134,9 @@
         return ev;
       }
       const rumors = [
-        { title: "【市場傳聞】網傳 mama 總部將更換 logo，市場短線議論", body: "社群瘋傳品牌改版消息引發幾分鐘熱議，但公司營運、訂單與毛利均無任何變化。" },
-        { title: "【盤中雜訊】大盤成交量短暫放大，市場揣測神秘買盤進出", body: "盤中出現例行性指數權重調整，對晶片通路商 mama 本身基本面無實質多空影響。" },
-        { title: "【外電快訊】某券商分析師離職跳槽，引發市場短線關注", body: "純屬人事異動消息，未涉及任何產業景氣或公司財測調整。" }
+        { title: "【市場傳聞】社群熱議 mama 總部籌備全新企業識別改版", body: "市場流出 mama 將於下季推出全新品牌視覺與形象宣傳，引發投資論壇熱烈討論。" },
+        { title: "【盤中快訊】大盤成交量短暫放大，市場揣測指數調整買盤進出", body: "盤中多檔權值股同步爆出短線換手量，市場高度關注尾盤被動資金調節動向。" },
+        { title: "【業界快訊】明星半導體研究員傳出轉戰新券商，市場高度關注", body: "外資圈資深科技產業分析師傳出異動消息，業界紛紛討論後續研究團隊佈局走向。" }
       ];
       const rm = pickOne(rumors);
       return {
@@ -4375,8 +4374,7 @@
               content: "人氣網紅在急殺後高調曬出空單，認為經濟短期難以恢復。",
               effect: "多", weight: 1.5, effectType: "instant_reverse", noEffect: false,
               truthTag: "巴00 底部追空反指標（4 月起立刻深 V 連漲至 123）"
-            },
-            { afterMonth: 8, isNoEffect: true }
+            }
           ]
         },
         // Year 2 (2021): 123 -> 5月dip 126/142 -> 151 (+22.8%)
@@ -4392,7 +4390,6 @@
             truthTag: "急殺底部誘空陷阱＋偉嘉反指標（6 月起立刻創高至 148~151）"
           },
           optionalIntra: [
-            { afterMonth: 8, isNoEffect: true },
             {
               afterMonth: 2, roleId: "laosan", topicLabel: "技術分析",
               title: "老三 盤中快評：「mama 均線多頭排列，短線三個月偏多操作！」",
@@ -4421,8 +4418,7 @@
               content: "人氣網紅認為跌深必反彈，高調進場接刀做多。",
               effect: "空", weight: -1.5, effectType: "instant_reverse", noEffect: false,
               truthTag: "巴00 抄底反指標（9~10 月立刻再破底殺至 105/108）"
-            },
-            { afterMonth: 7, isNoEffect: true }
+            }
           ]
         },
         // Year 4 (2023): 118 -> 5月AI起漲 -> 8~10月小回 -> 149 (+26.3%)
@@ -4451,8 +4447,7 @@
               content: "空頭網紅見回檔進場放空，認為多頭行情已結束。",
               effect: "多", weight: 1.2, effectType: "reversal", noEffect: false,
               truthTag: "開斯底部追空反指標（11~12 月立刻大漲拉上 149 元）"
-            },
-            { afterMonth: 2, isNoEffect: true }
+            }
           ]
         },
         // Year 5 (2024): 149 -> 7月飆196 -> 8月日圓套利殺164/176 -> 收192 (+28.9%)
@@ -4474,8 +4469,7 @@
               content: "網紅見 8 月長黑急殺後恐慌追空，引來大批留言附和。",
               effect: "多", weight: 1.4, effectType: "instant_reverse", noEffect: false,
               truthTag: "巴00 急殺追空反指標（9~12 月迅速反彈收復 192 元）"
-            },
-            { afterMonth: 3, isNoEffect: true }
+            }
           ]
         },
         // Year 6 (2025): 192 -> 4月關稅跳水144/155 -> 5~12月狂飆241 (+25.5%)
@@ -4504,8 +4498,7 @@
               content: "空軍總司令在跳水低點高調喊空，斷言晶片通路將陷入長期寒冬。",
               effect: "多", weight: 1.5, effectType: "reversal", noEffect: false,
               truthTag: "偉嘉低點喊空反指標（引爆 5~12 月暴力軋空至 241 元）"
-            },
-            { afterMonth: 8, isNoEffect: true }
+            }
           ]
         },
         // Year 7 (2026): 241 -> 10月飆416 -> 11月崩300/323 -> 收341 (+41.5%)
@@ -4560,19 +4553,15 @@
           });
         } else if (prof.optionalIntra && prof.optionalIntra.length > 0 && Math.random() < 0.60) {
           const opt = pickOne(prof.optionalIntra);
-          if (opt.isNoEffect) {
-            intradayEvents.push(makeNoEffectIntradayEvent(opt.afterMonth));
-          } else {
-            const r2 = NEWS_ROLES[opt.roleId] || NEWS_ROLES.ba00;
-            intradayEvents.push({
-              ...opt,
-              roleCat: r2.cat,
-              roleName: r2.name,
-              category: r2.badge,
-              industryTag: "晶片通路",
-              isSameIndustry: true
-            });
-          }
+          const r2 = NEWS_ROLES[opt.roleId] || NEWS_ROLES.ba00;
+          intradayEvents.push({
+            ...opt,
+            roleCat: r2.cat,
+            roleName: r2.name,
+            category: r2.badge,
+            industryTag: "晶片通路",
+            isSameIndustry: true
+          });
         }
 
         intradayEvents.sort((a, b) => a.afterMonth - b.afterMonth);
@@ -5953,7 +5942,6 @@
       const round = getCurrentRound();
       const board = round.preMarketBoard || round.preMarketNews || [];
       const spots = round.preMarketSpotlights || [];
-      const totalSteps = 1 + spots.length; // 3 步（1 看板 + 2 焦點）
       const step = state.briefingStep;
       const scriptLabel = state.scriptMode === "challenge" ? "🎲 挑戰劇本" : "📘 經典劇本";
       const amCard = $("am-card");
@@ -5966,7 +5954,6 @@
         }
         $("am-news-title").textContent = `第 ${round.round} 年・盤前財經早報`;
         $("am-news-cat").textContent = scriptLabel;
-        $("am-news-step").textContent = `步驟 1 / ${totalSteps}・${board.length} 則早報`;
         $("briefing-intro-bar").classList.toggle("hidden", state.roundIdx !== 0);
 
         $("briefing-list").innerHTML = board.map(item => {
@@ -5987,7 +5974,7 @@
         }).join("");
 
         $("am-next-btn").textContent = spots.length > 0
-          ? `下一步：焦點情報 1 / ${spots.length} →`
+          ? `早報看完了，前往焦點新聞（共 ${spots.length} 則）→`
           : `進入第 ${round.round} 年盤前倒數 →`;
       } else {
         // 第 2、3 步：高影響焦點情報特寫卡
@@ -5999,9 +5986,8 @@
           amCard.style.borderColor = rStyle.color;
           amCard.style.boxShadow = `0 0 28px ${rStyle.color}44`;
         }
-        $("am-news-title").textContent = `第 ${round.round} 年・盤前焦點情報 ${spotIdx + 1} / ${spots.length}`;
+        $("am-news-title").textContent = `第 ${round.round} 年・盤前焦點新聞（第 ${spotIdx + 1} / ${spots.length} 則）`;
         $("am-news-cat").textContent = "⭐ 重點動向";
-        $("am-news-step").textContent = `步驟 ${step + 1} / ${totalSteps}`;
         $("briefing-intro-bar").classList.add("hidden");
 
         $("briefing-list").innerHTML = item ? `
@@ -6020,7 +6006,7 @@
         ` : "";
 
         $("am-next-btn").textContent = (spotIdx < spots.length - 1)
-          ? `下一步：焦點情報 ${spotIdx + 2} / ${spots.length} →`
+          ? "繼續看下一則焦點新聞 →"
           : `進入第 ${round.round} 年盤前倒數 →`;
       }
 
