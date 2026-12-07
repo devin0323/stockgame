@@ -208,37 +208,58 @@
 
     .pace-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .pace-btn {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      padding: 12px 14px;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 6px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: #0d1524;
       color: var(--text-sub);
       font-family: inherit;
       cursor: pointer;
-      text-align: left;
+      text-align: center;
       transition: all 0.15s;
     }
     .pace-btn.active {
       border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.1);
+      background: rgba(245, 158, 11, 0.14);
       color: var(--text);
     }
     .pace-name {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
     .pace-meta {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: var(--text-sub);
+    }
+
+    .solo-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .solo-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 12px 10px;
+      font-size: 1.02rem;
+    }
+    .solo-mode-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
     }
 
     .lobby-start-btn {
@@ -927,6 +948,71 @@
       color: #94a3b8;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
+    .tag-diff-normal {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+    .tag-diff-master {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .tag-diff-expert {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    /* =====================================================================
+       新手互動教學導覽條與 UI 聚光燈高亮
+       ===================================================================== */
+    #practice-coach-bar {
+      flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(56, 189, 248, 0.14));
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 40;
+    }
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .coach-step-pill {
+      flex-shrink: 0;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0b0f17;
+    }
+    .coach-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .tour-spotlight {
+      box-shadow: inset 0 0 0 3px #fbbf24, 0 0 24px rgba(251, 191, 36, 0.35) !important;
+      animation: tourGlow 1.3s ease-in-out infinite;
+    }
+    @keyframes tourGlow {
+      0%, 100% { box-shadow: inset 0 0 0 3px #fbbf24, 0 0 18px rgba(251, 191, 36, 0.28); }
+      50% { box-shadow: inset 0 0 0 4px #fde047, 0 0 30px rgba(251, 191, 36, 0.55); }
+    }
+    .guide-pulse-btn {
+      border-color: #fde047 !important;
+      animation: pulseQueue 1s infinite;
+    }
 
     .dead-pill {
       font-size: 0.72rem;
@@ -1488,19 +1574,35 @@
       <div class="lobby-divider">單人挑戰</div>
 
       <div class="form-group" style="margin-bottom:10px;">
+        <div class="form-label-row" style="margin-bottom:6px;">
+          <span>選擇難度（每回合盤中時間）</span>
+        </div>
         <div class="pace-grid">
-          <button type="button" class="pace-btn active" data-pace="standard">
-            <span class="pace-name">標準節奏</span>
-            <span class="pace-meta">盤前 5s / 盤中 30s</span>
+          <button type="button" class="pace-btn active" data-pace="normal">
+            <span class="pace-name">一般模式</span>
+            <span class="pace-meta">45 秒</span>
           </button>
-          <button type="button" class="pace-btn" data-pace="fast">
-            <span class="pace-name">快速試玩</span>
-            <span class="pace-meta">盤前 3s / 盤中 15s</span>
+          <button type="button" class="pace-btn" data-pace="master">
+            <span class="pace-name">高手模式</span>
+            <span class="pace-meta">30 秒</span>
+          </button>
+          <button type="button" class="pace-btn" data-pace="expert">
+            <span class="pace-name">專家模式</span>
+            <span class="pace-meta">18 秒</span>
           </button>
         </div>
       </div>
 
-      <button id="to-tutorial-btn" class="btn btn-subtle lobby-start-btn">單人挑戰</button>
+      <div class="solo-btn-grid">
+        <button id="start-rookie-btn" class="btn btn-primary solo-mode-btn">
+          <span>🎓 單人挑戰</span>
+          <span class="solo-mode-sub">須完成新手教學</span>
+        </button>
+        <button id="start-veteran-btn" class="btn btn-subtle solo-mode-btn">
+          <span>⚡ 老手</span>
+          <span class="solo-mode-sub">跳過教學直接開局</span>
+        </button>
+      </div>
 
       <div class="ghost-lobby-box">
         <div class="ghost-lobby-head">
@@ -1540,80 +1642,68 @@
             <h2 style="font-size:1.6rem;font-weight:900;">我要成為mama首富・講座大螢幕</h2>
             <p style="font-size:0.96rem;color:var(--text-sub);margin-top:4px;">請現場來賓掃描左側 QR Code 輸入暱稱報到</p>
           </div>
-          <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="round-badge" id="host-pace-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">一般模式 45s</span>
+            <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
+          </div>
         </div>
 
-        <div class="roster-grid" id="host-roster-grid">
-          <span style="color:var(--text-muted);font-size:0.96rem;">等待玩家掃碼加入中...（可點左側「模擬手機」先在瀏覽器實測）</span>
-        </div>
+        <div id="host-roster-grid" class="roster-grid"></div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button id="host-back-lobby-btn" class="btn btn-subtle">← 返回首頁</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;">
+            <button id="host-back-lobby-btn" class="btn btn-subtle">← 返回大廳</button>
             <button id="host-cloud-btn" class="btn btn-subtle">⚙️ 雲端連線</button>
           </div>
-          <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;font-size:1.1rem;">🚀 開始全員比賽（第 1 年）</button>
+          <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;">🚀 開始講座對戰</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       畫面二：新手 4 格視覺玩法說明頁
+       畫面二：新手 4 格視覺玩法說明頁（多人掃碼加入前速覽）
        ===================================================================== -->
   <section id="tutorial-screen" class="hidden">
     <div class="tut-wrap">
       <div class="tut-top">
         <div>
-          <h2 class="tut-title">玩法說明</h2>
-          <p class="tut-welcome" id="tut-welcome-text">沒玩過股票也能馬上上手</p>
+          <h2 class="tut-title">15 秒看懂遊戲玩法</h2>
+          <p class="tut-welcome" id="tut-welcome-text">歡迎加入！沒玩過股票也能馬上上手</p>
         </div>
-        <span class="round-badge" id="tut-pace-badge">標準節奏：5s / 30s</span>
+        <span class="round-badge" id="tut-pace-badge">一般模式 45 秒</span>
       </div>
 
       <div class="tut-grid">
         <div class="tut-card">
-          <h3>📈 1. 多空與漲跌</h3>
-          <ul>
-            <li><strong>紅漲綠跌</strong>：看漲按做多、看跌按做空、觀望按空手。</li>
-            <li>跨回合<strong>自動留倉</strong>，保留原本建倉價。</li>
-          </ul>
+          <h3>📈 多空與留倉</h3>
+          <p>採台股<strong>紅漲綠跌</strong>。看漲按紅色<strong>做多</strong>、看跌按綠色<strong>做空</strong>、觀望按灰色<strong>空手</strong>；年底會<strong>自動留倉</strong>到明年。</p>
         </div>
-
         <div class="tut-card">
-          <h3>⚡ 2. 槓桿、斷頭與冷卻</h3>
-          <ul>
-            <li><strong>1X / 2X / 5X</strong> 槓桿同步放大盈虧。</li>
-            <li>歸 0 立即<strong>斷頭</strong>，下回合盤前發 <strong>20 萬紓困金</strong>。</li>
-            <li>每次換倉需冷卻 <strong>1 秒</strong>。</li>
-          </ul>
+          <h3>⚡ 槓桿與紓困</h3>
+          <p><strong>1X / 2X / 5X</strong> 放大盈虧。資產歸 0 即斷頭，下回合盤前發放 <strong>20 萬紓困金</strong>復活。每次換倉冷卻 <strong>1 秒</strong>。</p>
         </div>
-
         <div class="tut-card">
-          <h3>📰 3. 新聞與小提示</h3>
-          <ul>
-            <li>盤中新聞暫停時可<strong>預約下單</strong>，繼續後立刻成交。</li>
-            <li>👀 留意<strong>財報(過去) vs 法說(未來)</strong>與投顧性格！</li>
-          </ul>
+          <h3>📰 盤中突發新聞</h3>
+          <p>盤中遇到突發快報會自動暫停，此時可先點右側<strong>預約下單</strong>，恢復開盤瞬間立即成交。</p>
         </div>
-
         <div class="tut-card">
-          <h3>🎮 4. 下單鍵與快捷鍵</h3>
+          <h3>🎮 7 鍵極速下單</h3>
           <div class="mini-grid-demo">
-            <div class="mini-key" style="background:#991b1b;">5X多 Q</div>
-            <div class="mini-key" style="background:#dc2626;">2X多 W</div>
-            <div class="mini-key" style="background:#ef4444;">做多 E</div>
-            <div class="mini-key cash">空手<br>Space</div>
-            <div class="mini-key" style="background:#166534;">5X空 A</div>
-            <div class="mini-key" style="background:#16a34a;">2X空 S</div>
-            <div class="mini-key" style="background:#22c55e;">做空 D</div>
+            <div class="mini-key" style="background:#991b1b;">5X 多</div>
+            <div class="mini-key" style="background:#dc2626;">2X 多</div>
+            <div class="mini-key" style="background:#ef4444;">做多</div>
+            <div class="mini-key cash">空手</div>
+            <div class="mini-key" style="background:#166534;">5X 空</div>
+            <div class="mini-key" style="background:#16a34a;">2X 空</div>
+            <div class="mini-key" style="background:#22c55e;">做空</div>
           </div>
         </div>
       </div>
 
       <div class="tut-footer">
         <button id="back-lobby-btn" class="btn btn-subtle">← 返回</button>
-        <button id="start-game-btn" class="btn btn-primary">開始第 1 年 🚀</button>
+        <button id="start-game-btn" class="btn btn-primary">進入遊戲 🚀</button>
       </div>
     </div>
   </section>
@@ -1636,6 +1726,15 @@
         <button id="help-btn" class="btn btn-subtle" title="玩法說明">? 玩法</button>
       </div>
     </header>
+
+    <!-- 新手互動教學導覽條（僅於練習回合顯示，不遮擋 K 線與下單鍵） -->
+    <div id="practice-coach-bar" class="hidden">
+      <div class="coach-left">
+        <span class="coach-step-pill" id="coach-step-pill">教學 1/5</span>
+        <span class="coach-text" id="coach-text"></span>
+      </div>
+      <button id="coach-next-btn" class="btn btn-primary" style="padding:8px 16px;font-size:0.94rem;">下一步 →</button>
+    </div>
 
     <main class="arena-main">
       <!-- 左側：K 線圖與局部遮罩 -->
@@ -2007,7 +2106,7 @@
        0. 部署專用快速設定（若已申請 Firebase RTDB，可直接貼在此處免每次手動填）
           範例："https://mama-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app"
        ========================================================================= */
-    const DEFAULT_FIREBASE_DB_URL = "https://stockgame-649b2-default-rtdb.asia-southeast1.firebasedatabase.app/";
+    const DEFAULT_FIREBASE_DB_URL = "https://stockgame-649b2-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     /* =========================================================================
        1. 核心遊戲資料（7 回合 84 根月 K 棒＋精簡新聞＋投顧設定）
@@ -2019,8 +2118,9 @@
         maxNameLength: 8,
         cooldownMs: 1000,
         paces: {
-          standard: { preSec: 5, intraSec: 30 },
-          fast:     { preSec: 3, intraSec: 15 }
+          normal: { id: "normal", name: "一般模式", short: "一般", preSec: 5, intraSec: 45 },
+          master: { id: "master", name: "高手模式", short: "高手", preSec: 5, intraSec: 30 },
+          expert: { id: "expert", name: "專家模式", short: "專家", preSec: 3, intraSec: 18 }
         }
       },
       positions: {
@@ -2355,6 +2455,30 @@
       ]
     };
 
+    /* 新手互動練習回合腳本（6 根模擬 K 棒：先漲後遇利空新聞再跌，讓玩家完整試操一輪） */
+    const PRACTICE_ROUND = {
+      round: 0,
+      hiddenYear: 0,
+      isPractice: true,
+      intradayEvents: [
+        {
+          afterMonth: 3,
+          category: "教學演練｜突發利空",
+          title: "【練習快報】主力工廠突傳停電！市場恐慌股價恐急殺",
+          content: "遇到突發新聞時盤面會自動暫停讓你思考！現在請先點擊右側綠色「做空」（下跌反賺）或灰色「空手」預約下單，再按下繼續看結果！"
+        }
+      ],
+      afterMarketNews: [],
+      candles: [
+        { m: 1, o: 100, h: 106, l: 99,  c: 105 },
+        { m: 2, o: 105, h: 112, l: 104, c: 111 },
+        { m: 3, o: 111, h: 118, l: 110, c: 116 },
+        { m: 4, o: 116, h: 117, l: 102, c: 104 },
+        { m: 5, o: 104, h: 106, l: 94,  c: 96  },
+        { m: 6, o: 96,  h: 103, l: 95,  c: 101 }
+      ]
+    };
+
     /* 9 位預設 AI 同事（當真人幽靈不足 9 位時自動補齊） */
     const AI_ROSTER = [
       { name: "歐印阿宏", style: "yolo_bull" },
@@ -2377,6 +2501,18 @@
     const esc = s => String(s).replace(/[&<>"']/g, m => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
+
+    // 取得難度資訊（相容舊版紀錄：舊 standard 30s 對應高手，fast 15s 對應專家）
+    function getPaceInfo(paceId) {
+      if (paceId && GAME_DATA.config.paces[paceId]) return GAME_DATA.config.paces[paceId];
+      if (paceId === "fast") return GAME_DATA.config.paces.expert;
+      return GAME_DATA.config.paces.master;
+    }
+
+    function renderDiffBadge(paceId) {
+      const info = getPaceInfo(paceId);
+      return `<span class="npc-tag tag-diff-${info.id}">${info.short}</span>`;
+    }
 
     let toastTimer = null;
     function showToast(msg, durationMs = 2400) {
@@ -2700,17 +2836,19 @@
           }
         } catch (err) {}
 
-        // 若已啟用雲端 Firebase，同步讀取跨裝置歷屆玩家幽靈紀錄
+        // 若已啟用雲端 Firebase，同步讀取跨裝置歷屆玩家幽靈紀錄（只讀不覆寫既有資料）
         if (NetSync.isCloud()) {
           try {
             const res = await fetch(`${NetSync.dbUrl}/ghosts.json`);
             if (res.ok) {
               const cloudObj = await res.json();
               if (cloudObj && typeof cloudObj === "object") {
-                const cloudList = Object.values(cloudObj).filter(r => r && r.name && Array.isArray(r.timeline) && r.timeline.length === 84);
+                const cloudList = Object.entries(cloudObj)
+                  .map(([key, r]) => (r && typeof r === "object" ? { ...r, id: r.id || key } : null))
+                  .filter(r => r && r.name && Array.isArray(r.timeline) && r.timeline.length === 84);
                 const merged = new Map();
                 [...cloudList, ...localList].forEach(r => merged.set(r.id, r));
-                this.records = Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 40);
+                this.records = Array.from(merged.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 100);
                 updateLobbyGhostUI();
                 return;
               }
@@ -2781,7 +2919,7 @@
       const topList = [...GhostStore.records].sort((a, b) => b.finalEquity - a.finalEquity).slice(0, 12);
       listEl.innerHTML = topList.map(r => `
         <div class="ghost-preview-item">
-          <span>${esc(r.name)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${esc(r.name)}${renderDiffBadge(r.pace)}</span>
           <span class="tabular" style="color:var(--gold-soft);font-weight:700;">${fmtMoney(r.finalEquity)} 元</span>
         </div>
       `).join("");
@@ -2794,10 +2932,13 @@
       screen: "lobby",          // lobby | host-lobby | tutorial | game | final | remote
       role: "solo",             // solo | host | remote
       roomId: "",
-      pace: "standard",         // standard | fast
+      pace: "normal",           // normal (45s) | master (30s) | expert (18s)
       playerName: "股神小明",
 
-      phase: "idle",            // lobby | premarket | intraday | paused_news | settle | aftermarket | final
+      isPractice: false,        // 是否處於新手互動練習回合
+      practiceStep: 0,          // 1..8 練習教學步驟
+
+      phase: "idle",            // lobby | practice_tour | practice_wait_long | practice_done | opening_news | premarket | intraday | paused_news | settle | aftermarket | final
       roundIdx: 0,              // 0..6
       candleIdx: 0,             // 0..11
       candleProgress: 0,        // 0..1 當前 K 棒進度
@@ -2853,11 +2994,11 @@
     };
 
     function getTiming() {
-      return GAME_DATA.config.paces[state.pace];
+      return getPaceInfo(state.pace);
     }
 
     function getCurrentRound() {
-      return GAME_DATA.rounds[state.roundIdx];
+      return state.isPractice ? PRACTICE_ROUND : GAME_DATA.rounds[state.roundIdx];
     }
 
     function getMe() {
@@ -3098,6 +3239,7 @@
 
       return {
         phase: state.phase,
+        pace: state.pace,
         roundIdx: state.roundIdx,
         roundNum: round ? round.round : 1,
         openPrice: openP,
@@ -3225,8 +3367,10 @@
       state.hostPlayersMap = {};
 
       const joinUrl = buildJoinUrl(state.roomId);
+      const paceInfo = getTiming();
       $("host-room-code").textContent = state.roomId;
       $("host-join-url").textContent = joinUrl;
+      $("host-pace-badge").textContent = `${paceInfo.name} ${paceInfo.intraSec}s`;
       renderQrCode(joinUrl);
       NetSync.updateStatusUI();
 
@@ -3264,6 +3408,10 @@
 
     function startHostGame() {
       state.role = "host";
+      state.isPractice = false;
+      state.practiceStep = 0;
+      clearTourSpotlights();
+      $("practice-coach-bar").classList.add("hidden");
       state.yearHistory = [];
       state.roundIdx = 0;
       state.truthRevealed = false;
@@ -3282,35 +3430,14 @@
       state.lastFrameTs = performance.now();
       state.rafId = requestAnimationFrame(gameLoop);
     }
-
-    function updateHostControlPanel() {
-      if (state.role !== "host") return;
-      const total = state.participants.length;
-      let nLong = 0, nShort = 0, nCash = 0, nDead = 0;
-      state.participants.forEach(p => {
-        if (p.isLiquidated) { nDead++; nCash++; }
-        else if (p.leverage > 0) nLong++;
-        else if (p.leverage < 0) nShort++;
-        else nCash++;
-      });
-      const denom = Math.max(1, total);
-      const pLong = Math.round((nLong / denom) * 100);
-      const pShort = Math.round((nShort / denom) * 100);
-      const pCash = Math.max(0, 100 - pLong - pShort);
-
-      $("host-alive-stat").textContent = `線上 ${total} 人・斷頭 ${nDead} 人`;
-      $("sent-long-txt").textContent = `做多 ${pLong}%`;
-      $("sent-cash-txt").textContent = `空手 ${pCash}%`;
-      $("sent-short-txt").textContent = `做空 ${pShort}%`;
-      $("sent-long-bar").style.width = `${pLong}%`;
-      $("sent-cash-bar").style.width = `${pCash}%`;
-      $("sent-short-bar").style.width = `${pShort}%`;
-    }
-
-    function initNewGame() {
+    function initNewGame(withPractice = false) {
       NetSync.stopAllListeners();
       state.role = "solo";
       state.roomId = "";
+      state.isPractice = Boolean(withPractice);
+      state.practiceStep = 0;
+      clearTourSpotlights();
+      $("practice-coach-bar").classList.add("hidden");
       $("solo-control-box").classList.remove("hidden");
       $("host-control-box").classList.add("hidden");
       $("rank-sub-label").textContent = "依總資產";
@@ -3322,6 +3449,7 @@
       participants.push({
         id: "me",
         name: state.playerName,
+        pace: state.pace,
         isMe: true,
         isGhost: false,
         isAI: false,
@@ -3341,6 +3469,7 @@
         participants.push({
           id: `ghost_${idx}`,
           name: g.name,
+          pace: g.pace || "master",
           isMe: false,
           isGhost: true,
           isAI: false,
@@ -3365,6 +3494,7 @@
           id: `ai_${i}`,
           name: tmpl.name,
           style: tmpl.style,
+          pace: null,
           isMe: false,
           isGhost: false,
           isAI: true,
@@ -3390,11 +3520,191 @@
       updateCooldownUI();
 
       showScreen("game");
-      openOpeningNews();
+      if (state.isPractice) {
+        startPracticeRound();
+      } else {
+        openOpeningNews();
+      }
 
       if (state.rafId) cancelAnimationFrame(state.rafId);
       state.lastFrameTs = performance.now();
       state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    /* =========================================================================
+       7.2 新手互動教學＆練習回合控制（UI 導覽 → 試做多 → 新聞預約做空/空手 → 重置正式開局）
+       ========================================================================= */
+    function clearTourSpotlights() {
+      document.querySelectorAll(".tour-spotlight").forEach(el => el.classList.remove("tour-spotlight"));
+      document.querySelectorAll(".guide-pulse-btn").forEach(el => el.classList.remove("guide-pulse-btn"));
+    }
+
+    function applyTourSpotlight(selector) {
+      clearTourSpotlights();
+      if (!selector) return;
+      const el = document.querySelector(selector);
+      if (el) {
+        el.classList.add("tour-spotlight");
+        if (window.innerWidth <= 960) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function startPracticeRound() {
+      state.isPractice = true;
+      state.candleIdx = 0;
+      state.triggeredMonths = new Set();
+      state.pendingNews = null;
+      state.yMinSmooth = null;
+      state.yMaxSmooth = null;
+      resetLiveCandle(PRACTICE_ROUND.candles[0]);
+
+      hideAllOverlays();
+      $("practice-coach-bar").classList.remove("hidden");
+      $("top-round-badge").textContent = "🎓 新手練習";
+      $("top-timer").textContent = "教學";
+      $("chart-title-label").textContent = "練習走勢圖（實際操作演練）";
+      $("chart-month-label").textContent = "0 / 6 根";
+
+      setPracticeStep(1);
+    }
+
+    function setPracticeStep(step) {
+      state.practiceStep = step;
+      const pill = $("coach-step-pill");
+      const txt = $("coach-text");
+      const nextBtn = $("coach-next-btn");
+
+      if (step === 1) {
+        state.phase = "practice_tour";
+        pill.textContent = "UI 導覽 1/5";
+        txt.textContent = "最上方是「即時報價列」：顯示 mama 股價、本年漲跌幅、剩餘倒數秒數，以及隨時可暫停查閱的「? 玩法」。";
+        nextBtn.textContent = "下一步：看 K 線圖 →";
+        nextBtn.classList.remove("hidden");
+        applyTourSpotlight(".top-bar");
+      } else if (step === 2) {
+        state.phase = "practice_tour";
+        pill.textContent = "UI 導覽 2/5";
+        txt.textContent = "左側是「月 K 線圖」：每年共有 12 根 K 棒，採台股「紅漲綠跌」，盤中會隨即時走勢推出最高與最低引線。";
+        nextBtn.textContent = "下一步：看資產與排行 →";
+        nextBtn.classList.remove("hidden");
+        applyTourSpotlight(".chart-section");
+      } else if (step === 3) {
+        state.phase = "practice_tour";
+        pill.textContent = "UI 導覽 3/5";
+        txt.textContent = "右側上方顯示你的「總資產（起始 100 萬）」、目前部位與本年損益；下方則是即時排行榜，名次隨時變動！";
+        nextBtn.textContent = "開始實作：試試下單 →";
+        nextBtn.classList.remove("hidden");
+        applyTourSpotlight(".right-panel");
+      } else if (step === 4) {
+        state.phase = "practice_wait_long";
+        pill.textContent = "實作練習 4/5";
+        txt.textContent = "看漲時請按紅色「做多」（1X/2X/5X 倍數越高盈虧越大）。👉 請點擊右側任一紅色「做多」按鈕開倉！";
+        nextBtn.classList.add("hidden");
+        applyTourSpotlight("#order-grid");
+        document.querySelectorAll('#order-grid .order-btn[data-pos^="long_"]').forEach(b => b.classList.add("guide-pulse-btn"));
+      } else if (step === 5) {
+        pill.textContent = "行情觀察中";
+        txt.textContent = "📈 下單成功！股價正在上漲，注意右上角資產增加，以及按鈕下方 1 秒換倉冷卻條。";
+        nextBtn.classList.add("hidden");
+        clearTourSpotlights();
+      } else if (step === 6) {
+        pill.textContent = "實作練習 5/5";
+        txt.textContent = "⚠️ 遇到突發利空畫面自動暫停！👉 請先點右側綠色「做空」或灰色「空手」預約下單，再按繼續！";
+        nextBtn.classList.add("hidden");
+        applyTourSpotlight("#order-grid");
+        document.querySelectorAll('#order-grid .order-btn[data-pos^="short_"], #order-grid .order-btn[data-pos="cash"]')
+          .forEach(b => b.classList.add("guide-pulse-btn"));
+      } else if (step === 7) {
+        pill.textContent = "結果觀察中";
+        txt.textContent = "📉 預約單已瞬間成交！做空能在下跌時反賺、空手則穩健避險。走完這 3 根即完成新手教學！";
+        nextBtn.classList.add("hidden");
+        clearTourSpotlights();
+      }
+
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function startPracticePlay() {
+      state.candleIdx = 0;
+      resetLiveCandle(PRACTICE_ROUND.candles[0]);
+      state.phase = "intraday";
+      state.phaseTimeLeft = PRACTICE_ROUND.candles.length * 2.0;
+      $("chart-month-label").textContent = "練習 1 / 6";
+      setPracticeStep(5);
+    }
+
+    function finishPracticeRound() {
+      const me = getMe();
+      const openP = PRACTICE_ROUND.candles[0].o;
+      const closeP = PRACTICE_ROUND.candles[PRACTICE_ROUND.candles.length - 1].c;
+      const mamaRoi = (closeP - openP) / openP;
+      const myRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / me.yearStartEquity;
+
+      state.phase = "practice_done";
+      state.practiceStep = 8;
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+      clearTourSpotlights();
+      $("practice-coach-bar").classList.add("hidden");
+
+      hideAllOverlays();
+      $("overlay-settle").classList.remove("hidden");
+      $("settle-round-title").textContent = "🎓 新手練習回合完成！";
+      $("settle-my-roi").textContent = fmtPct(myRoi);
+      $("settle-my-roi").className = `settle-val tabular ${myRoi > 0 ? "c-up" : myRoi < 0 ? "c-down" : "c-flat"}`;
+      $("settle-mama-roi").textContent = fmtPct(mamaRoi);
+      $("settle-mama-roi").className = `settle-val tabular ${mamaRoi > 0 ? "c-up" : mamaRoi < 0 ? "c-down" : "c-flat"}`;
+
+      const badge = $("settle-verdict-badge");
+      if (me.isLiquidated) {
+        badge.textContent = "體驗過斷頭機制 💥";
+        badge.className = "pct-pill bg-down";
+      } else {
+        badge.textContent = "掌握多空與預約下單 🏆";
+        badge.className = "pct-pill bg-up";
+      }
+
+      $("settle-summary-text").textContent = `練習結算資產 ${fmtMoney(me.equity)} 元！接下來資產將重置回 1,000,000 元，正式展開 7 年挑戰。`;
+      $("to-aftermarket-btn").textContent = "🚀 重置資產，正式進入第 1 年 →";
+      $("top-timer").textContent = "完成";
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    function completePracticeAndBeginRealGame() {
+      state.isPractice = false;
+      state.practiceStep = 0;
+      clearTourSpotlights();
+      $("practice-coach-bar").classList.add("hidden");
+      $("chart-title-label").textContent = "mama 月 K 線（晶片通路商）";
+
+      // 將所有參賽者完整重置回 100 萬空手狀態，開始正式第 1 回合前導新聞
+      state.participants.forEach(p => {
+        p.posId = "cash";
+        p.leverage = 0;
+        p.entryEquity = GAME_DATA.config.initialCash;
+        p.entryPrice = 100;
+        p.equity = GAME_DATA.config.initialCash;
+        p.yearStartEquity = GAME_DATA.config.initialCash;
+        p.isLiquidated = false;
+        p.queuedPosId = null;
+        p.bailouts = 0;
+      });
+      state.myTimeline = [];
+      state.yearHistory = [];
+      state.triggeredMonths = new Set();
+      state.pendingNews = null;
+      state.cdRemainingMs = 0;
+      updateCooldownUI();
+
+      openOpeningNews();
     }
 
     // 第 1 回合開始前：連續播放 3 則 mama 現況前導新聞
@@ -3569,13 +3879,15 @@
       state.cdRemainingMs = 0;
       updateCooldownUI();
 
-      // AI 預約新聞後的部位
-      const round = getCurrentRound();
-      state.participants.forEach(p => {
-        if (p.isAI && !p.isLiquidated) {
-          p.queuedPosId = decideAIPosition(p, round, state.candleIdx, ev);
-        }
-      });
+      // AI 預約新聞後的部位（練習回合略過）
+      if (!state.isPractice) {
+        const round = getCurrentRound();
+        state.participants.forEach(p => {
+          if (p.isAI && !p.isLiquidated) {
+            p.queuedPosId = decideAIPosition(p, round, state.candleIdx, ev);
+          }
+        });
+      }
 
       hideAllOverlays();
       $("overlay-intraday-news").classList.remove("hidden");
@@ -3585,12 +3897,22 @@
 
       const me = getMe();
       const hint = $("in-reserve-hint");
-      if (state.role === "host") {
-        hint.innerHTML = "📱 現場玩家正透過手機<strong>預約下單</strong>，解說完畢請按下繼續！";
-      } else if (me && me.isLiquidated) {
-        hint.innerHTML = "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。";
+      const resumeBtn = $("resume-game-btn");
+      if (state.isPractice) {
+        hint.innerHTML = "👉 請先點右側綠色<strong>做空</strong>或灰色<strong>空手</strong>預約下單，才能繼續！";
+        resumeBtn.disabled = true;
+        resumeBtn.textContent = "請先點右側「做空」或「空手」預約下單";
+        setPracticeStep(6);
       } else {
-        hint.innerHTML = "💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！";
+        resumeBtn.disabled = false;
+        resumeBtn.textContent = "▶ 繼續遊戲";
+        if (state.role === "host") {
+          hint.innerHTML = "📱 現場玩家正透過手機<strong>預約下單</strong>，解說完畢請按下繼續！";
+        } else if (me && me.isLiquidated) {
+          hint.innerHTML = "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。";
+        } else {
+          hint.innerHTML = "💡 可點右側<strong>預約下單</strong>，按下繼續立即成交！";
+        }
       }
 
       pushHostStateNow();
@@ -3622,7 +3944,12 @@
       state.phase = "intraday";
 
       hideAllOverlays();
-      $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+      if (state.isPractice) {
+        $("chart-month-label").textContent = `練習 ${state.candleIdx + 1} / ${round.candles.length}`;
+        setPracticeStep(7);
+      } else {
+        $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+      }
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -3639,6 +3966,17 @@
       state.livePrice = closePrice;
       state.liveHigh = Math.max(state.liveHigh, candle.h);
       state.liveLow = Math.min(state.liveLow, candle.l);
+
+      // 練習回合僅結算玩家練習資產，不寫入正式 84 根紀錄
+      if (state.isPractice) {
+        const me = getMe();
+        if (me && !me.isLiquidated) {
+          const eq = calcEquity(me, closePrice);
+          if (eq <= 0) liquidateParticipant(me);
+          else me.equity = eq;
+        }
+        return;
+      }
 
       if (state.role === "host") {
         state.candleCloseSeq++;
@@ -3692,6 +4030,10 @@
     }
 
     function finishRound() {
+      if (state.isPractice) {
+        finishPracticeRound();
+        return;
+      }
       const round = getCurrentRound();
       const me = getMe();
       const openP = round.candles[0].o;
@@ -3851,9 +4193,16 @@
         const rank = idx + 1;
         const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
         const tot = (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
-        const tagHtml = (p.isMe || state.role === "host")
-          ? ""
-          : (p.isGhost ? `<span class="npc-tag tag-real">真人</span>` : `<span class="npc-tag tag-ai">AI</span>`);
+        let tagHtml = "";
+        if (state.role === "host") {
+          tagHtml = renderDiffBadge(state.pace);
+        } else if (p.isMe) {
+          tagHtml = renderDiffBadge(p.pace || state.pace);
+        } else if (p.isGhost) {
+          tagHtml = `<span class="npc-tag tag-real">真人</span>${renderDiffBadge(p.pace)}`;
+        } else {
+          tagHtml = `<span class="npc-tag tag-ai">AI</span>`;
+        }
         return `
           <div class="rank-row ${p.isMe ? "is-me" : ""}">
             <div class="rank-left">
@@ -3878,6 +4227,7 @@
       }
 
       const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+      const paceInfo = getTiming();
       if (state.role === "host") {
         const champ = sorted[0];
         const champRoi = champ ? (champ.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash : 0;
@@ -3885,7 +4235,7 @@
         $("final-equity").textContent = champ ? `${fmtMoney(champ.equity)} 元` : "1,000,000 元";
         $("final-total-roi").textContent = `冠軍總報酬 ${fmtPct(champRoi)}`;
         $("final-total-roi").className = `pct-pill tabular ${champRoi > 0 ? "bg-up" : champRoi < 0 ? "bg-down" : "bg-flat"}`;
-        $("final-bailout-stat").textContent = `共 ${sorted.length} 位玩家參賽`;
+        $("final-bailout-stat").textContent = `${paceInfo.name}（${paceInfo.intraSec}s）・共 ${sorted.length} 位玩家參賽`;
         $("ghost-saved-badge").classList.add("hidden");
         pushHostStateNow();
       } else {
@@ -3894,6 +4244,7 @@
           const saved = GhostStore.save({
             id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
             name: me.name,
+            pace: state.pace,
             finalEquity: Math.round(me.equity),
             timeline: state.myTimeline,
             createdAt: Date.now()
@@ -3908,7 +4259,7 @@
         $("final-equity").textContent = `${fmtMoney(me.equity)} 元`;
         $("final-total-roi").textContent = `總報酬 ${fmtPct(totalRoi)}`;
         $("final-total-roi").className = `pct-pill tabular ${totalRoi > 0 ? "bg-up" : totalRoi < 0 ? "bg-down" : "bg-flat"}`;
-        $("final-bailout-stat").textContent = `跑贏 ${beatCount}/7 年・紓困 ${me.bailouts} 次`;
+        $("final-bailout-stat").textContent = `${paceInfo.name}（${paceInfo.intraSec}s）・跑贏 ${beatCount}/7 年・紓困 ${me.bailouts} 次`;
       }
 
       $("reveal-truth-btn").classList.remove("hidden");
@@ -3975,9 +4326,10 @@
           }
         } else if (state.phase === "intraday") {
           const round = getCurrentRound();
-          const candleDur = getTiming().intraSec / 12;
+          const totalBars = round.candles.length;
+          const candleDur = state.isPractice ? 2.0 : (getTiming().intraSec / totalBars);
           state.candleProgress += dt / candleDur;
-          state.phaseTimeLeft = Math.max(0, (12 - state.candleIdx - Math.min(1, state.candleProgress)) * candleDur);
+          state.phaseTimeLeft = Math.max(0, (totalBars - state.candleIdx - Math.min(1, state.candleProgress)) * candleDur);
 
           if (state.candleProgress >= 1) {
             // 結束當前這根月 K 棒
@@ -3986,14 +4338,16 @@
 
             // 檢查此根與下一根之間是否有盤中新聞
             const hitEvent = (round.intradayEvents || []).find(ev => ev.afterMonth === finishedMonth);
-            if (hitEvent && state.candleIdx < 11) {
+            if (hitEvent && state.candleIdx < totalBars - 1) {
               updateHUD();
               renderLeaderboard();
               triggerIntradayNews(hitEvent);
-            } else if (state.candleIdx < 11) {
+            } else if (state.candleIdx < totalBars - 1) {
               state.candleIdx++;
               resetLiveCandle(round.candles[state.candleIdx]);
-              $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+              $("chart-month-label").textContent = state.isPractice
+                ? `練習 ${state.candleIdx + 1} / ${totalBars}`
+                : `${state.candleIdx + 1} / 12 月`;
               updateHUD();
               renderLeaderboard();
             } else {
@@ -4006,17 +4360,24 @@
             if (pNow > state.liveHigh) state.liveHigh = pNow;
             if (pNow < state.liveLow) state.liveLow = pNow;
 
-            // 即時刷新非幽靈玩家的浮動資產（盤中顯示用，收盤 finalizeCandle 才判定斷頭）
-            const globalIdx = state.roundIdx * 12 + state.candleIdx;
-            state.participants.forEach(p => {
-              if (p.isGhost) {
-                const prevEq = globalIdx > 0 ? (p.ghostTimeline[globalIdx - 1]?.eq ?? GAME_DATA.config.initialCash) : GAME_DATA.config.initialCash;
-                const nextEq = p.ghostTimeline[globalIdx]?.eq ?? prevEq;
-                p.equity = prevEq + (nextEq - prevEq) * state.candleProgress;
-              } else if (!p.isLiquidated) {
-                p.equity = calcEquity(p, state.livePrice);
+            // 即時刷新浮動資產（練習回合僅刷新玩家自身）
+            if (state.isPractice) {
+              const me = getMe();
+              if (me && !me.isLiquidated) {
+                me.equity = calcEquity(me, state.livePrice);
               }
-            });
+            } else {
+              const globalIdx = state.roundIdx * 12 + state.candleIdx;
+              state.participants.forEach(p => {
+                if (p.isGhost) {
+                  const prevEq = globalIdx > 0 ? (p.ghostTimeline[globalIdx - 1]?.eq ?? GAME_DATA.config.initialCash) : GAME_DATA.config.initialCash;
+                  const nextEq = p.ghostTimeline[globalIdx]?.eq ?? prevEq;
+                  p.equity = prevEq + (nextEq - prevEq) * state.candleProgress;
+                } else if (!p.isLiquidated) {
+                  p.equity = calcEquity(p, state.livePrice);
+                }
+              });
+            }
 
             $("top-timer").textContent = `${state.phaseTimeLeft.toFixed(1)}s`;
             updateHUD();
@@ -4040,6 +4401,30 @@
     /* =========================================================================
        9. HUD、按鈕與排行榜渲染
        ========================================================================= */
+    function updateHostControlPanel() {
+      const total = state.participants.length;
+      const dead = state.participants.filter(p => p.isLiquidated).length;
+      $("host-alive-stat").textContent = `線上 ${total} 人・斷頭 ${dead} 人`;
+
+      let longCnt = 0, shortCnt = 0, cashCnt = 0;
+      state.participants.forEach(p => {
+        if (p.isLiquidated || p.leverage === 0) cashCnt++;
+        else if (p.leverage > 0) longCnt++;
+        else shortCnt++;
+      });
+
+      const longPct = total > 0 ? Math.round((longCnt / total) * 100) : 0;
+      const shortPct = total > 0 ? Math.round((shortCnt / total) * 100) : 0;
+      const cashPct = total > 0 ? Math.max(0, 100 - longPct - shortPct) : 100;
+
+      $("sent-long-txt").textContent = `做多 ${longPct}%`;
+      $("sent-cash-txt").textContent = `空手 ${cashPct}%`;
+      $("sent-short-txt").textContent = `做空 ${shortPct}%`;
+      $("sent-long-bar").style.width = `${longPct}%`;
+      $("sent-cash-bar").style.width = `${cashPct}%`;
+      $("sent-short-bar").style.width = `${shortPct}%`;
+    }
+
     function updateHUD() {
       const round = getCurrentRound();
       if (!round) return;
@@ -4085,16 +4470,25 @@
       const me = getMe();
       if (!me) return;
 
+      const isPracticeLongStep = (state.isPractice && state.phase === "practice_wait_long");
+      const isPracticeReserveStep = (state.isPractice && state.phase === "paused_news" && state.practiceStep === 6);
       const isTradeable = (state.phase === "premarket" || state.phase === "intraday");
       const isReserve = (state.phase === "paused_news");
-      const locked = me.isLiquidated || (!isTradeable && !isReserve) || (isTradeable && state.cdRemainingMs > 0);
+      const baseLocked = me.isLiquidated || (!isTradeable && !isReserve && !isPracticeLongStep) || (isTradeable && state.cdRemainingMs > 0);
 
       document.querySelectorAll("#order-grid .order-btn").forEach(btn => {
         const pid = btn.dataset.pos;
         const isActive = (!me.isLiquidated && me.posId === pid);
         const isQueued = (!me.isLiquidated && isReserve && me.queuedPosId === pid);
 
-        btn.disabled = locked;
+        let btnDisabled = baseLocked;
+        if (isPracticeLongStep) {
+          btnDisabled = !pid.startsWith("long_");
+        } else if (isPracticeReserveStep) {
+          btnDisabled = !(pid.startsWith("short_") || pid === "cash");
+        }
+
+        btn.disabled = btnDisabled;
         btn.classList.toggle("is-active", isActive);
         btn.classList.toggle("is-queued", isQueued);
 
@@ -4114,13 +4508,21 @@
       const foot = $("status-foot");
       if (me.isLiquidated) {
         foot.textContent = "💥 已斷頭！下回合盤前發 20 萬紓困金";
+      } else if (state.phase === "practice_tour") {
+        foot.textContent = "🎓 請先看上方導覽並點「下一步」";
+      } else if (isPracticeLongStep) {
+        foot.textContent = "👉 教學實作：請點擊上方任一紅色「做多」鍵！";
+      } else if (isPracticeReserveStep) {
+        foot.textContent = me.queuedPosId
+          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，請點左側按鈕繼續！`
+          : "👉 教學實作：請點綠色「做空」或灰色「空手」預約！";
       } else if (state.phase === "opening_news") {
         foot.textContent = "📰 開盤前導：請先閱讀 mama 現況";
       } else if (state.phase === "paused_news") {
         foot.textContent = me.queuedPosId
           ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，繼續後生效`
           : "⏸ 可點上方按鈕預約下一根倉位";
-      } else if (state.phase === "settle" || state.phase === "aftermarket") {
+      } else if (state.phase === "settle" || state.phase === "aftermarket" || state.phase === "practice_done") {
         foot.textContent = "🔒 收盤鎖定，請看左側結算與新聞";
       } else if (state.cdRemainingMs > 0) {
         foot.textContent = "⏳ 冷卻中...";
@@ -4133,8 +4535,25 @@
       const me = getMe();
       if (!me || me.isLiquidated || state.helpPaused) return;
 
+      // 新手教學步驟 4：玩家點選做多即開倉並啟動練習走勢
+      if (state.isPractice && state.phase === "practice_wait_long") {
+        if (!posId.startsWith("long_")) return;
+        setParticipantPosition(me, posId, PRACTICE_ROUND.candles[0].o, true);
+        startPracticePlay();
+        return;
+      }
+
       if (state.phase === "paused_news") {
+        if (state.isPractice && state.practiceStep === 6 && posId.startsWith("long_")) return;
         me.queuedPosId = posId;
+        if (state.isPractice && state.practiceStep === 6) {
+          const posLabel = GAME_DATA.positions[posId].label;
+          const resumeBtn = $("resume-game-btn");
+          resumeBtn.disabled = false;
+          resumeBtn.textContent = `✅ 已預約「${posLabel}」！點我繼續看結果 ▶`;
+          $("coach-text").textContent = `✅ 預約成功！現在請點左側「繼續」按鈕，預約單會立刻成交！`;
+          clearTourSpotlights();
+        }
         updateOrderUI();
         return;
       }
@@ -4205,21 +4624,22 @@
       if (!canvas || !round) return;
       const { ctx, w, h } = setupCanvas(canvas);
       const candles = round.candles;
+      const totalBars = candles.length;
 
       ctx.clearRect(0, 0, w, h);
       const pad = { top: 24, right: 58, bottom: 30, left: 16 };
       const plotW = w - pad.left - pad.right;
       const plotH = h - pad.top - pad.bottom;
-      const slotW = plotW / 12;
+      const slotW = plotW / totalBars;
 
-      // 計算可見根數（盤前 0 根；盤中到當前這根；暫停/收盤包含已完成根數）
+      // 計算可見根數（盤前/導覽 0 根；盤中到當前這根；暫停/收盤包含已完成根數）
       let visibleCount = 0;
       if (state.phase === "intraday") {
         visibleCount = state.candleIdx + 1;
       } else if (state.phase === "paused_news") {
         visibleCount = state.candleIdx + 1;
-      } else if (state.phase === "settle" || state.phase === "aftermarket") {
-        visibleCount = 12;
+      } else if (state.phase === "settle" || state.phase === "aftermarket" || state.phase === "practice_done") {
+        visibleCount = totalBars;
       }
 
       // 動態計算 Y 軸上下界：嚴格只看「已完成 K 棒＋當根已走出區間」，絕不偷看未來高低
@@ -4232,8 +4652,8 @@
         const isCurrent = (i === state.candleIdx && state.phase === "intraday");
         const hi = isCurrent ? state.liveHigh : c.h;
         const lo = isCurrent ? state.liveLow : c.l;
-        if (hi > targetMax) targetMax = hi;
         if (lo < targetMin) targetMin = lo;
+        if (hi > targetMax) targetMax = hi;
       }
 
       const margin = Math.max(4, (targetMax - targetMin) * 0.14);
@@ -4279,12 +4699,12 @@
       ctx.stroke();
       ctx.restore();
 
-      // 月份刻度
+      // 月份／練習根數刻度
       ctx.textAlign = "center";
       ctx.fillStyle = "#94a3b8";
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < totalBars; i++) {
         const cx = pad.left + slotW * (i + 0.5);
-        ctx.fillText(`${i + 1}月`, cx, h - 8);
+        ctx.fillText(state.isPractice ? `練習${i + 1}` : `${i + 1}月`, cx, h - 8);
       }
 
       // 繪製已走過與進行中的 K 棒
@@ -4831,6 +5251,7 @@
           GhostStore.save({
             id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
             name: remote.name,
+            pace: rs.pace || "master",
             finalEquity: Math.round(remote.equity),
             timeline: remote.myTimeline,
             createdAt: Date.now()
@@ -4944,15 +5365,25 @@
         return Array.from(clean).slice(0, GAME_DATA.config.maxNameLength).join("");
       };
 
-      // 大廳 -> 單人挑戰玩法說明
-      $("to-tutorial-btn").addEventListener("click", () => {
+      // 大廳 -> 單人挑戰（須完成互動新手教學練習回合）
+      $("start-rookie-btn").addEventListener("click", () => {
         state.pendingJoinRoom = "";
         state.playerName = getCleanNick();
-        $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，快速看完規則即可開局`;
-        const t = getTiming();
-        $("tut-pace-badge").textContent = `${state.pace === "fast" ? "快速試玩" : "標準節奏"}：${t.preSec}s / ${t.intraSec}s`;
-        $("start-game-btn").textContent = "開始第 1 年 🚀";
-        showScreen("tutorial");
+        initNewGame(true);
+      });
+
+      // 大廳 -> 老手（跳過新手教學，維持原本直接開局流程）
+      $("start-veteran-btn").addEventListener("click", () => {
+        state.pendingJoinRoom = "";
+        state.playerName = getCleanNick();
+        initNewGame(false);
+      });
+
+      // 新手互動導覽「下一步」按鈕
+      $("coach-next-btn").addEventListener("click", () => {
+        if (state.isPractice && state.practiceStep >= 1 && state.practiceStep <= 3) {
+          setPracticeStep(state.practiceStep + 1);
+        }
       });
 
       // 大廳 -> 主持人開啟講座大螢幕
@@ -5077,7 +5508,13 @@
 
       // 盤中新聞繼續、年度結算下一步、盤後新聞與開盤前導切換
       $("resume-game-btn").addEventListener("click", resumeFromNews);
-      $("to-aftermarket-btn").addEventListener("click", openAfterMarketNews);
+      $("to-aftermarket-btn").addEventListener("click", () => {
+        if (state.isPractice) {
+          completePracticeAndBeginRealGame();
+          return;
+        }
+        openAfterMarketNews();
+      });
       $("am-next-btn").addEventListener("click", () => {
         if (state.phase === "opening_news") {
           if (state.openingNewsIdx < GAME_DATA.openingNews.length - 1) {
