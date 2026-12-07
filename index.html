@@ -1185,6 +1185,216 @@
       gap: 8px;
     }
 
+    /* 終局個人結局與操盤分析卡 */
+    .ending-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ending-card.tier-park {
+      border-left-color: #94a3b8;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.11), var(--bg-panel) 55%);
+    }
+    .ending-card.tier-leek,
+    .ending-card.tier-fuel {
+      border-left-color: #22c55e;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.11), var(--bg-panel) 55%);
+    }
+    .ending-card.tier-passerby {
+      border-left-color: #64748b;
+      background: linear-gradient(135deg, rgba(100, 116, 139, 0.12), var(--bg-panel) 55%);
+    }
+    .ending-card.tier-zen,
+    .ending-card.tier-steady,
+    .ending-card.tier-raider {
+      border-left-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), var(--bg-panel) 55%);
+    }
+    .ending-card.tier-pro,
+    .ending-card.tier-sniper {
+      border-left-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.13), var(--bg-panel) 55%);
+    }
+    .ending-card.tier-whale,
+    .ending-card.tier-bear_cmd {
+      border-left-color: #f97316;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), var(--bg-panel) 60%);
+    }
+    .ending-card.tier-god,
+    .ending-card.tier-short_god,
+    .ending-card.tier-tycoon {
+      border-left-color: #ef4444;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.10) 48%, var(--bg-panel) 82%);
+    }
+
+    .ending-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ending-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ending-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ending-kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      margin-bottom: 2px;
+    }
+    .ending-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ending-title {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .achv-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      white-space: nowrap;
+    }
+    .ending-story {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+    .style-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .style-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .report-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .report-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .report-subcard {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .report-subcard h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .report-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .report-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .report-list li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold-soft);
+      font-size: 0.65rem;
+      line-height: 2.2;
+    }
+    .report-list strong {
+      color: var(--text);
+    }
+    .host-ending-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .host-ending-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .host-ending-pill .hep-icon { font-size: 1.4rem; }
+    .host-ending-pill .hep-name { font-size: 0.82rem; font-weight: 800; color: var(--text-sub); }
+    .host-ending-pill .hep-cnt { font-size: 1.22rem; font-weight: 900; color: var(--gold-soft); }
+
+    /* 手機端遙控器結局小卡調整 */
+    .rem-report-card {
+      padding: 16px;
+      gap: 12px;
+    }
+    .rem-report-card .ending-icon { font-size: 1.9rem; }
+    .rem-report-card .ending-title { font-size: 1.18rem; }
+    .rem-report-card .report-metrics { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .rem-report-card .report-two-col { grid-template-columns: 1fr; gap: 10px; }
+
     /* 玩法說明彈窗 */
     .modal-backdrop {
       position: fixed;
@@ -1241,8 +1451,15 @@
       }
       .tut-grid,
       .final-two-col,
-      .final-rank-grid {
+      .final-rank-grid,
+      .report-two-col {
         grid-template-columns: 1fr;
+      }
+      .report-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .host-ending-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -2101,6 +2318,9 @@
         </div>
       </div>
 
+      <!-- 終局結局稱號與個人操盤分析卡（單人顯示個人診斷，講座大螢幕顯示全場結局分布） -->
+      <div class="ending-card" id="final-report-card"></div>
+
       <div class="final-card">
         <div class="final-card-title">
           <span id="overview-chart-title">mama 7 年完整月 K 線</span>
@@ -2223,6 +2443,7 @@
           🇹🇼 真相揭曉：mama 就是 2020–2026 台灣加權指數！
         </p>
       </div>
+      <div class="ending-card rem-report-card" id="rem-report-card"></div>
       <div class="final-card" style="padding:14px;">
         <div class="final-card-title" style="font-size:1rem;"><span>📋 你的 7 年績效</span></div>
         <table class="perf-table" style="font-size:0.9rem;">
@@ -3115,6 +3336,12 @@
        ========================================================================= */
     const $ = id => document.getElementById(id);
     const fmtMoney = n => Math.round(n).toLocaleString("en-US");
+    const fmtSignedMoney = n => {
+      const r = Math.round(n);
+      if (r > 0) return `+${r.toLocaleString("en-US")}`;
+      if (r < 0) return `-${Math.abs(r).toLocaleString("en-US")}`;
+      return "0";
+    };
     const fmtPct = r => `${r > 0 ? "+" : ""}${(r * 100).toFixed(1)}%`;
     const esc = s => String(s).replace(/[&<>"']/g, m => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -3603,8 +3830,9 @@
 
       // 參賽者陣列（index 0 固定為真人玩家）
       participants: [],
-      // 記錄玩家 84 根 K 棒軌跡（存成未來幽靈對手）
+      // 記錄玩家 84 根 K 棒軌跡（存成未來幽靈對手）與正式換倉次數
       myTimeline: [],
+      myTradeCount: 0,
       // 7 年年度戰績紀錄
       yearHistory: [],
 
@@ -3664,6 +3892,25 @@
       return Math.max(-1, p.leverage * pctMove);
     }
 
+    function recordSettledPnl(p, settledEquity) {
+      if (p.isMe && state.isPractice) return;
+      if (!p.leverage || !p.entryEquity) return;
+      const delta = settledEquity - p.entryEquity;
+      if (p.leverage > 0) p.realizedLongPnl = (p.realizedLongPnl || 0) + delta;
+      else if (p.leverage < 0) p.realizedShortPnl = (p.realizedShortPnl || 0) + delta;
+    }
+
+    function getTotalLongShortPnl(p) {
+      let longPnl = Number(p.realizedLongPnl || 0);
+      let shortPnl = Number(p.realizedShortPnl || 0);
+      if (!p.isLiquidated && p.leverage && p.entryEquity) {
+        const openDelta = p.equity - p.entryEquity;
+        if (p.leverage > 0) longPnl += openDelta;
+        else if (p.leverage < 0) shortPnl += openDelta;
+      }
+      return { longPnl, shortPnl };
+    }
+
     function setParticipantPosition(p, newPosId, execPrice, triggerCooldown = false) {
       if (p.isLiquidated) return false;
       const changed = (p.posId !== newPosId);
@@ -3672,6 +3919,7 @@
         liquidateParticipant(p);
         return false;
       }
+      recordSettledPnl(p, currentEq);
       const posObj = GAME_DATA.positions[newPosId];
       p.posId = posObj.id;
       p.leverage = posObj.leverage;
@@ -3680,6 +3928,9 @@
       p.equity = currentEq;
       p.queuedPosId = null;
 
+      if (p.isMe && changed && !state.isPractice) {
+        state.myTradeCount++;
+      }
       if (p.isMe && changed && triggerCooldown) {
         state.cdRemainingMs = GAME_DATA.config.cooldownMs;
         updateCooldownUI();
@@ -3688,6 +3939,7 @@
     }
 
     function liquidateParticipant(p) {
+      recordSettledPnl(p, 0);
       p.isLiquidated = true;
       p.equity = 0;
       p.entryEquity = 0;
@@ -3927,7 +4179,10 @@
             yearStartEquity: Number(p.yearStartEquity ?? GAME_DATA.config.initialCash),
             isLiquidated: Boolean(p.isLiquidated),
             queuedPosId: p.queuedPosId || null,
-            bailouts: Number(p.bailouts || 0)
+            bailouts: Number(p.bailouts || 0),
+            longPnl: Number(p.longPnl || 0),
+            shortPnl: Number(p.shortPnl || 0),
+            cashRatio: Number(p.cashRatio || 0)
           };
           if (state.phase === "intraday" && !item.isLiquidated) {
             item.equity = calcEquity(item, state.livePrice);
@@ -3945,6 +4200,7 @@
         if (state.phase !== "intraday") scheduleHostStatePush();
       } else if (state.screen === "final") {
         renderFinalRankList();
+        renderFinalReportCard();
         scheduleHostStatePush();
       }
     }
@@ -4089,7 +4345,9 @@
         yearStartEquity: GAME_DATA.config.initialCash,
         isLiquidated: false,
         queuedPosId: null,
-        bailouts: 0
+        bailouts: 0,
+        realizedLongPnl: 0,
+        realizedShortPnl: 0
       });
 
       // 加入歷屆真人幽靈對手
@@ -4140,6 +4398,7 @@
 
       state.participants = participants;
       state.myTimeline = [];
+      state.myTradeCount = 0;
       state.yearHistory = [];
       state.roundIdx = 0;
       state.truthRevealed = false;
@@ -4330,8 +4589,11 @@
         p.isLiquidated = false;
         p.queuedPosId = null;
         p.bailouts = 0;
+        p.realizedLongPnl = 0;
+        p.realizedShortPnl = 0;
       });
       state.myTimeline = [];
+      state.myTradeCount = 0;
       state.yearHistory = [];
       state.triggeredMonths = new Set();
       state.pendingNews = null;
@@ -4849,7 +5111,15 @@
         const tot = (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
         let tagHtml = "";
         if (state.role === "host") {
-          tagHtml = renderDiffBadge(state.pace);
+          const pEnding = getEndingResult({
+            equity: p.equity,
+            isLiquidated: p.isLiquidated,
+            isFirstPlace: rank === 1 && !p.isLiquidated && p.equity > 0,
+            longPnl: p.longPnl || 0,
+            shortPnl: p.shortPnl || 0,
+            cashRatio: p.cashRatio || 0
+          });
+          tagHtml = `<span class="npc-tag tag-real">${pEnding.ending.icon} ${esc(pEnding.ending.title)}</span>`;
         } else if (p.isMe) {
           tagHtml = renderDiffBadge(p.pace || state.pace);
         } else if (p.isGhost) {
@@ -4885,7 +5155,7 @@
       if (state.role === "host") {
         const champ = sorted[0];
         const champRoi = champ ? (champ.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash : 0;
-        $("final-rank-badge").textContent = champ ? `👑 mama 首富誕生：${champ.name}` : "🏆 全員對決結束";
+        $("final-rank-badge").textContent = (champ && !champ.isLiquidated && champ.equity > 0) ? `👑 mama 新首富誕生：${champ.name}` : "🏆 全員對決結束";
         $("final-equity").textContent = champ ? `${fmtMoney(champ.equity)} 元` : "1,000,000 元";
         $("final-total-roi").textContent = `冠軍總報酬 ${fmtPct(champRoi)}`;
         $("final-total-roi").className = `pct-pill tabular ${champRoi > 0 ? "bg-up" : champRoi < 0 ? "bg-down" : "bg-flat"}`;
@@ -4909,7 +5179,7 @@
         const totalRoi = (me.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
         const beatCount = state.yearHistory.filter(y => !y.liquidated && y.myRoi >= y.mamaRoi).length;
 
-        $("final-rank-badge").textContent = myRank === 1 ? "👑 第 1 名・mama 首富！" : `🏆 第 ${myRank} 名 / ${sorted.length} 人`;
+        $("final-rank-badge").textContent = (myRank === 1 && !me.isLiquidated && me.equity > 0) ? "👑 第 1 名・mama 新首富！" : `🏆 第 ${myRank} 名 / ${sorted.length} 人`;
         $("final-equity").textContent = `${fmtMoney(me.equity)} 元`;
         $("final-total-roi").textContent = `總報酬 ${fmtPct(totalRoi)}`;
         $("final-total-roi").className = `pct-pill tabular ${totalRoi > 0 ? "bg-up" : totalRoi < 0 ? "bg-down" : "bg-flat"}`;
@@ -4923,6 +5193,450 @@
       BGM.setTradingIntense(false);
       BGM.play("fanfare", { restart: true, fadeInMs: BGM_CONFIG.fanfareFadeInMs, fadeOutMs: 1000, delayMs: 100 });
       showScreen("final");
+    }
+
+    /* =========================================================================
+       7.8 終局結局判定與個人化操盤分析引擎（多空損益分流 × 資產級距 × 冠軍疊加徽章）
+       ========================================================================= */
+    const ENDING_TIERS = {
+      tycoon: {
+        id: "tycoon",
+        icon: "👑",
+        title: "mama 新首富",
+        story: "登上本局全場第 1 名寶座！你在 7 年多空循環中技壓群雄，把每一次行情轉折都變成拉開差距的關鍵籌碼，今天的資本市場由你說了算！"
+      },
+      god: {
+        id: "god",
+        icon: "☄️",
+        title: "股神再世",
+        story: "7 年資產突破 1 億元大關！你在主升段精準放大部位、把複利與趨勢發揮到極致，簡直是教科書等級的傳奇操盤。"
+      },
+      short_god: {
+        id: "short_god",
+        icon: "⚡",
+        title: "大空頭之神",
+        story: "靠放空在 7 年內把資產滾破 1 億元！每次高檔崩盤與升息急殺都被你精準收割，連投顧偉嘉都要起立向你致敬。"
+      },
+      whale: {
+        id: "whale",
+        icon: "🐋",
+        title: "市場巨鯨",
+        story: "7 年資產衝破 1,000 萬、翻漲 10 倍以上！你緊抓多頭主升段、遇亂流懂得避險，已具備呼風喚雨的巨鯨級操盤格局。"
+      },
+      bear_cmd: {
+        id: "bear_cmd",
+        icon: "🐻",
+        title: "空軍總司令",
+        story: "賣出獲利超越買進獲利，且資產一舉突破 1,000 萬大關！危機來襲時大家都在逃命，你卻優雅放空收割，堪稱全場最強空頭統帥。"
+      },
+      pro: {
+        id: "pro",
+        icon: "🦅",
+        title: "專業操盤手",
+        story: "資產成功翻倍站上 200 萬大關！你進退有據、獲利紮實，能看懂盤勢並守住戰果，已經具備相當成熟的盤感與紀律。"
+      },
+      sniper: {
+        id: "sniper",
+        icon: "🎯",
+        title: "放空狙擊手",
+        story: "靠精準放空讓資產翻倍站上 200 萬！你能冷靜辨識高檔警訊與空頭轉折，出手果斷不戀戰，是市場上最令多頭忌憚的狙擊手。"
+      },
+      zen: {
+        id: "zen",
+        icon: "🧘",
+        title: "佛系存股",
+        story: "7 年驚濤駭浪裡有超過 7 成時間安穩觀望，情緒穩如泰山、成功保本全身而退，守財功力已贏過不少追高殺低的衝動玩家。"
+      },
+      steady: {
+        id: "steady",
+        icon: "📈",
+        title: "穩健贏家",
+        story: "守住百萬本金並穩步累積正報酬！在 7 年多次股災與急殺中避開重傷，展現出穩健務實的投資節奏，下一局可試著在主升段適度放大部位。"
+      },
+      raider: {
+        id: "raider",
+        icon: "🦊",
+        title: "逆勢奇兵",
+        story: "在長期偏多的 7 年盤勢裡靠放空打出一片天並守住正報酬！逆向思維與靈活反應令人驚豔，搭配順勢抱單會更具爆發力。"
+      },
+      passerby: {
+        id: "passerby",
+        icon: "🚶",
+        title: "市場路人",
+        story: "7 年下來帳面微幅縮水，就像逛了一圈股市大觀園的市場路人——沒住進公園也算繳了最便宜的學費，復盤關鍵轉折就能反敗為勝！"
+      },
+      leek: {
+        id: "leek",
+        icon: "🥬",
+        title: "頂級韭菜",
+        story: "市場感謝你的無私贊助！高檔追多套牢讓本金大幅縮水，但至少保住最後一線生機沒進公園，避開「過去財報陷阱」下一局一定討回來！"
+      },
+      fuel: {
+        id: "fuel",
+        icon: "🚀",
+        title: "軋空燃料",
+        story: "本金大幅縮水，且多數虧損來自逆勢放空被深 V 急拉輾過！感謝你用真金白銀為多頭火箭提供滿滿燃料，下一局記得放空見好就收。"
+      },
+      park: {
+        id: "park",
+        icon: "📦",
+        title: "公園住戶",
+        story: "最終資產歸零斷頭收場！別灰心，大安森林公園第一排已為你保留視野最佳的紙箱位——這趟 7 年旅程也送了你一堂價值百萬的風險控管震撼課。"
+      }
+    };
+
+    // 依資產級距與多空損益貢獻判定基礎稱號（不看排名）
+    function getAssetTier({ equity, isLiquidated = false, longPnl = 0, shortPnl = 0, cashRatio = 0 }) {
+      const isShortDom = shortPnl > longPnl;
+      if (isLiquidated || equity <= 0) return ENDING_TIERS.park;
+      if (equity >= 100000000) return isShortDom ? ENDING_TIERS.short_god : ENDING_TIERS.god;
+      if (equity >= 10000000)  return isShortDom ? ENDING_TIERS.bear_cmd : ENDING_TIERS.whale;
+      if (equity >= 2000000)   return isShortDom ? ENDING_TIERS.sniper : ENDING_TIERS.pro;
+      if (equity >= 1000000) {
+        if (cashRatio >= 0.70) return ENDING_TIERS.zen;
+        return isShortDom ? ENDING_TIERS.raider : ENDING_TIERS.steady;
+      }
+      if (equity >= 500000) return ENDING_TIERS.passerby;
+      // 重度虧損（1 ~ 499,999 元）：依哪一邊賠較多判定頂級韭菜或軋空燃料
+      return (shortPnl < longPnl) ? ENDING_TIERS.fuel : ENDING_TIERS.leek;
+    }
+
+    // 綜合排名與資產級距，產出主結局、動態結局文案與冠軍疊加成就徽章
+    function getEndingResult({ equity, isLiquidated = false, isFirstPlace = false, longPnl = 0, shortPnl = 0, cashRatio = 0 }) {
+      const assetTier = getAssetTier({ equity, isLiquidated, longPnl, shortPnl, cashRatio });
+      const achvBadges = [];
+
+      if (isFirstPlace && !isLiquidated && equity > 0) {
+        // 當局第 1 名固定獲頒「mama 新首富」，若同時達標破億或破千萬自動疊加成就徽章
+        if (assetTier.id === "god" || assetTier.id === "short_god" || assetTier.id === "whale" || assetTier.id === "bear_cmd") {
+          achvBadges.push(`${assetTier.icon} ${assetTier.title}`);
+        }
+        return {
+          ending: ENDING_TIERS.tycoon,
+          story: ENDING_TIERS.tycoon.story,
+          achvBadges,
+          assetTier
+        };
+      }
+
+      let story = assetTier.story;
+      if (assetTier.id === "park" && shortPnl < longPnl) {
+        story = "放空硬扛遭到史詩級軋空，最終資產歸零斷頭收場！別灰心，大安森林公園第一排已為你保留視野最佳的紙箱位——下一局記得順勢而為！";
+      }
+
+      return {
+        ending: assetTier,
+        story,
+        achvBadges,
+        assetTier
+      };
+    }
+
+    function buildPlayerReport({ equity, isLiquidated, isFirstPlace, bailouts, tradeCount, longPnl, shortPnl, timeline, yearHistory, revealTruth, pace }) {
+      const init = GAME_DATA.config.initialCash;
+      const totalRoi = (equity - init) / init;
+
+      const validMonths = (timeline || []).filter(Boolean);
+      const totalM = Math.max(1, validMonths.length);
+      const aliveM = Math.max(1, validMonths.filter(s => !s.dead).length);
+      const cashMonths = validMonths.filter(s => !s.dead && (s.lev || 0) === 0).length;
+      const highLevMonths = validMonths.filter(s => !s.dead && Math.abs(s.lev || 0) === 5).length;
+      const longMonths = validMonths.filter(s => !s.dead && (s.lev || 0) > 0).length;
+      const shortMonths = validMonths.filter(s => !s.dead && (s.lev || 0) < 0).length;
+
+      const cashRatio = cashMonths / totalM;
+      const highLevRatio = highLevMonths / aliveM;
+      const liquidatedYears = (yearHistory || []).filter(y => y.liquidated).length;
+      const crashCount = Math.max((bailouts || 0) + (isLiquidated ? 1 : 0), liquidatedYears);
+      const trades = Number(tradeCount || 0);
+      const beatCount = (yearHistory || []).filter(y => !y.liquidated && y.myRoi >= y.mamaRoi).length;
+      const lp = Number(longPnl || 0);
+      const sp = Number(shortPnl || 0);
+
+      const endingRes = getEndingResult({
+        equity,
+        isLiquidated,
+        isFirstPlace,
+        longPnl: lp,
+        shortPnl: sp,
+        cashRatio
+      });
+
+      // 操盤風格標籤
+      const styleTags = [];
+      if (cashRatio >= 0.50) styleTags.push("💵 滿手現金派");
+      else if (cashRatio <= 0.12) styleTags.push("🔥 全場滿倉派");
+
+      if (trades >= 32) styleTags.push("⚡ 極速當沖客");
+      else if (trades <= 8 && cashRatio < 0.50) styleTags.push("🪨 佛系長抱派");
+
+      if (highLevRatio >= 0.30) styleTags.push("🎢 5X 槓桿狂人");
+      else if (highLevMonths === 0 && cashRatio < 0.70) styleTags.push("🛡️ 穩健低槓桿");
+
+      if (shortMonths >= 12 && longMonths >= 12) styleTags.push("⚔️ 多空雙向手");
+      else if (sp > lp && sp > 0) styleTags.push("🐻 空軍主場");
+      else if (longMonths >= 30 && shortMonths <= 6) styleTags.push("🐂 多頭信仰家");
+
+      if (crashCount >= 2) styleTags.push("🚑 紓困常客");
+      else if (crashCount === 0 && totalRoi >= 0.25) styleTags.push("🎯 紀律零斷頭");
+
+      if (styleTags.length === 0) styleTags.push("📊 均衡波段派");
+
+      const yrName = y => revealTruth ? `${y.hiddenYear} 年` : `第 ${y.round} 年`;
+      const sortedYears = [...(yearHistory || [])].sort((a, b) => b.myRoi - a.myRoi);
+      const bestYear = sortedYears[0] || null;
+      const worstYear = sortedYears[sortedYears.length - 1] || null;
+
+      // 個人化本局診斷與進階建議
+      const analyses = [];
+      const advices = [];
+
+      // 多空損益歸因分析
+      if (sp > lp && sp > 0) {
+        analyses.push(`本局<strong>做空損益（${fmtSignedMoney(sp)} 元）</strong>高於做多損益（${fmtSignedMoney(lp)} 元），在崩跌與升息回檔段收割功力一流。`);
+      } else if (sp < 0 && sp < lp && Math.abs(sp) >= 300000) {
+        analyses.push(`本局<strong>做空累計虧損 ${fmtMoney(Math.abs(sp))} 元</strong>是主要失血點，在長期創高的盤勢中逆勢硬空容易慘遭深 V 軋空。`);
+        advices.push("<strong>放空見好就收、順勢為主</strong>：做空最適合用在「升息＋高庫存」或「高檔爆量轉弱」段落，一旦出現長下影線或政策轉彎應果斷平倉翻多。");
+      }
+
+      if (cashRatio >= 0.50) {
+        analyses.push(`本局有 <strong>${Math.round(cashRatio * 100)}%</strong> 的時間維持空手觀望，雖然有效壓低波動，但也錯過了 mama 7 年長期向上的主升段紅利。`);
+        advices.push("<strong>提高基本資產配置</strong>：看到「未來財測轉強」或「技術面突破」訊號時，可先建立 1X 基本倉位跟上趨勢，不必等到零風險才進場。");
+      }
+
+      if (trades >= 32) {
+        analyses.push(`7 年合計換倉 <strong>${trades} 次</strong>，屬於高頻短打節奏；在盤中劇烈上下刷洗與 1 秒換倉冷卻下，過度進出容易把原本看對的大波段洗掉。`);
+        advices.push("<strong>降低無效交易與磨損</strong>：下單前先用盤後總經與財測定調年度方向，看懂大趨勢時給部位多一點呼吸空間，減少追高殺低。");
+      } else if (trades <= 6 && cashRatio < 0.50) {
+        analyses.push(`全場僅換倉 <strong>${trades} 次</strong>，操作極具耐心；只要大方向站對邊就能省去頻繁進出的磨損，但遇重大黑天鵝時要留意減碼時機。`);
+      }
+
+      if (highLevRatio >= 0.30 || crashCount >= 1) {
+        const crashNote = crashCount > 0 ? `，並觸發 <strong>${crashCount} 次斷頭</strong>` : "";
+        analyses.push(`5X 高槓桿占比達 <strong>${Math.round(highLevRatio * 100)}%</strong>${crashNote}；高倍槓桿下只要單根月 K 棒反向急殺 20% 就會歸零，風險高度集中。`);
+        advices.push("<strong>做好風險分散與槓桿分級</strong>：趨勢明朗時改以 1X / 2X 順勢持有；當老王提醒正乖離過大或遇到關稅、升息利空時，務必先降槓桿或空手保本。");
+      }
+
+      if (totalRoi >= 0.25 && crashCount === 0 && analyses.length < 3) {
+        analyses.push(`整局達成 <strong>0 斷頭</strong> 並跑贏大盤 <strong>${beatCount} / 7 年</strong>，總報酬 <strong>${fmtPct(totalRoi)}</strong>，在順風放大獲利與逆風守本之間拿捏得相當漂亮。`);
+        if (pace !== "expert") {
+          const nextMode = pace === "normal" ? "高手模式（30 秒）" : "專家模式（18 秒）";
+          advices.push(`<strong>進階挑戰更高節奏</strong>：目前已穩定掌握新聞判讀與倉位控管，下一局推薦挑戰 <strong>${nextMode}</strong>，測試更短窗口下的臨場決策力！`);
+        } else {
+          advices.push("<strong>已達專家級水準</strong>：你已在最快的 18 秒節奏下全身而退並獲利，試著在下一局精準掌握第 3 年空頭與第 7 年末段回檔，衝擊破億傳說！");
+        }
+      }
+
+      // 補充最佳／最痛年度具體復盤，確保診斷與建議皆至少有 2 條具體內容
+      if (bestYear && bestYear.myRoi > 0 && analyses.length < 3) {
+        analyses.push(`本局高光時刻落在 <strong>${yrName(bestYear)}</strong>（單年績效 <strong>${fmtPct(bestYear.myRoi)}</strong>，同期市場 ${fmtPct(bestYear.mamaRoi)}），成功抓住關鍵轉折。`);
+      }
+      if (worstYear && (worstYear.liquidated || worstYear.myRoi < -0.10) && analyses.length < 3) {
+        const wDesc = worstYear.liquidated ? "遭遇斷頭" : `單年回撤 ${fmtPct(worstYear.myRoi)}`;
+        analyses.push(`最痛的一役在 <strong>${yrName(worstYear)}</strong>（${wDesc}），多半與高檔追價或誤信「只看過去財報」的樂觀喊盤有關。`);
+      }
+      if (advices.length < 2) {
+        advices.push("<strong>分辨「過去財報」與「未來財測」</strong>：股市反映的是未來；看到營收創高卻伴隨升息或關稅警訊時，切記別被激昂喊多沖昏頭。");
+      }
+      if (advices.length < 2) {
+        advices.push("<strong>善用盤中新聞「預約下單」</strong>：黑天鵝暫停時先冷靜看清是「結構性空頭」還是「短線恐慌急殺」，再提前卡位下一根開盤價。");
+      }
+
+      return {
+        ending: endingRes.ending,
+        story: endingRes.story,
+        achvBadges: endingRes.achvBadges,
+        styleTags: styleTags.slice(0, 3),
+        metrics: {
+          longPnl: Math.round(lp),
+          shortPnl: Math.round(sp),
+          tradeCount: trades,
+          cashPct: Math.round(cashRatio * 100),
+          highLevPct: Math.round(highLevRatio * 100),
+          crashCount
+        },
+        analyses: analyses.slice(0, 3),
+        advices: advices.slice(0, 3)
+      };
+    }
+
+    function buildPersonalReportHTML(report) {
+      const { ending, story, achvBadges, styleTags, metrics, analyses, advices } = report;
+      const longCls = metrics.longPnl > 0 ? "c-up" : metrics.longPnl < 0 ? "c-down" : "c-flat";
+      const shortCls = metrics.shortPnl > 0 ? "c-up" : metrics.shortPnl < 0 ? "c-down" : "c-flat";
+      const achvHtml = (achvBadges || []).map(b => `<span class="achv-badge">🏆 ${esc(b)}</span>`).join("");
+
+      return `
+        <div class="ending-head">
+          <div class="ending-title-group">
+            <div class="ending-icon">${ending.icon}</div>
+            <div>
+              <div class="ending-kicker">本局結局稱號</div>
+              <div class="ending-title-row">
+                <div class="ending-title">${esc(ending.title)}</div>
+                ${achvHtml}
+              </div>
+            </div>
+          </div>
+          <div class="style-tags">
+            ${styleTags.map(t => `<span class="style-tag">${esc(t)}</span>`).join("")}
+          </div>
+        </div>
+        <p class="ending-story">${esc(story)}</p>
+        <div class="report-metrics">
+          <div class="metric-box">
+            <div class="metric-label">買進（做多）損益</div>
+            <div class="metric-val tabular ${longCls}">${fmtSignedMoney(metrics.longPnl)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">賣出（做空）損益</div>
+            <div class="metric-val tabular ${shortCls}">${fmtSignedMoney(metrics.shortPnl)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">總換倉次數</div>
+            <div class="metric-val tabular">${metrics.tradeCount} 次</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">空手觀望率</div>
+            <div class="metric-val tabular">${metrics.cashPct}%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">5X 槓桿占比</div>
+            <div class="metric-val tabular">${metrics.highLevPct}%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">斷頭次數</div>
+            <div class="metric-val tabular ${metrics.crashCount > 0 ? "c-down" : ""}">${metrics.crashCount} 次</div>
+          </div>
+        </div>
+        <div class="report-two-col">
+          <div class="report-subcard">
+            <h4>🔍 本局操盤診斷</h4>
+            <ul class="report-list">${analyses.map(a => `<li>${a}</li>`).join("")}</ul>
+          </div>
+          <div class="report-subcard">
+            <h4>💡 專屬進階建議</h4>
+            <ul class="report-list">${advices.map(a => `<li>${a}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinalReportCard() {
+      const card = $("final-report-card");
+      if (!card) return;
+
+      if (state.role === "host") {
+        // 講座大螢幕模式：以 6 大核心指標統計全場結局分布，炒熱現場頒獎氣氛
+        const buckets = [
+          { key: "billion", icon: "☄️", name: "股神／破億", count: 0 },
+          { key: "whale",   icon: "🐋", name: "市場巨鯨",   count: 0 },
+          { key: "bear",    icon: "🐻", name: "空軍總司令", count: 0 },
+          { key: "winners", icon: "🦅", name: "操盤／贏家", count: 0 },
+          { key: "losers",  icon: "🥬", name: "路人／韭菜", count: 0 },
+          { key: "park",    icon: "📦", name: "公園住戶",   count: 0 }
+        ];
+        const bucketMap = Object.fromEntries(buckets.map(b => [b.key, b]));
+        let totalBailouts = 0;
+        let sumRoi = 0;
+        const players = state.participants || [];
+        players.forEach(p => {
+          const tier = getAssetTier({
+            equity: p.equity,
+            isLiquidated: p.isLiquidated,
+            longPnl: p.longPnl || 0,
+            shortPnl: p.shortPnl || 0,
+            cashRatio: p.cashRatio || 0
+          });
+          if (tier.id === "park") bucketMap.park.count++;
+          else if (tier.id === "god" || tier.id === "short_god") bucketMap.billion.count++;
+          else if (tier.id === "whale") bucketMap.whale.count++;
+          else if (tier.id === "bear_cmd") bucketMap.bear.count++;
+          else if (tier.id === "pro" || tier.id === "sniper" || tier.id === "zen" || tier.id === "steady" || tier.id === "raider") bucketMap.winners.count++;
+          else bucketMap.losers.count++;
+
+          totalBailouts += (p.bailouts || 0);
+          sumRoi += (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
+        });
+        const avgRoi = players.length > 0 ? sumRoi / players.length : 0;
+
+        card.className = "ending-card tier-tycoon";
+        card.innerHTML = `
+          <div class="ending-head">
+            <div class="ending-title-group">
+              <div class="ending-icon">🎭</div>
+              <div>
+                <div class="ending-kicker">全場結局分布總覽</div>
+                <div class="ending-title">共 ${players.length} 位玩家完賽・${bucketMap.park.count} 人成為公園住戶</div>
+              </div>
+            </div>
+            <div class="style-tags">
+              <span class="style-tag">全場平均報酬 ${fmtPct(avgRoi)}</span>
+              <span class="style-tag">累計發放紓困 ${totalBailouts} 次</span>
+            </div>
+          </div>
+          <div class="host-ending-grid">
+            ${buckets.map(b => `
+              <div class="host-ending-pill">
+                <span class="hep-icon">${b.icon}</span>
+                <span class="hep-name">${esc(b.name)}</span>
+                <span class="hep-cnt tabular">${b.count} 人</span>
+              </div>
+            `).join("")}
+          </div>
+          <p class="ending-story" style="font-size:0.92rem;">📱 每位現場來賓的手機畫面上，都已同步產出專屬結局稱號、買賣損益分析與個人建議！</p>
+        `;
+        return;
+      }
+
+      const me = getMe();
+      if (!me) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
+      const myRank = sorted.findIndex(p => p.isMe) + 1;
+      const { longPnl, shortPnl } = getTotalLongShortPnl(me);
+
+      const report = buildPlayerReport({
+        equity: me.equity,
+        isLiquidated: me.isLiquidated,
+        isFirstPlace: myRank === 1 && !me.isLiquidated && me.equity > 0,
+        bailouts: me.bailouts,
+        tradeCount: state.myTradeCount,
+        longPnl,
+        shortPnl,
+        timeline: state.myTimeline,
+        yearHistory: state.yearHistory,
+        revealTruth: state.truthRevealed,
+        pace: state.pace
+      });
+      card.className = `ending-card tier-${report.ending.id}`;
+      card.innerHTML = buildPersonalReportHTML(report);
+    }
+
+    function renderRemoteReportCard(rs) {
+      const card = $("rem-report-card");
+      if (!card) return;
+      const myRank = (rs && rs.ranks && rs.ranks[remote.playerId]) ? rs.ranks[remote.playerId] : 0;
+      const { longPnl, shortPnl } = getTotalLongShortPnl(remote);
+
+      const report = buildPlayerReport({
+        equity: remote.equity,
+        isLiquidated: remote.isLiquidated,
+        isFirstPlace: myRank === 1 && !remote.isLiquidated && remote.equity > 0,
+        bailouts: remote.bailouts,
+        tradeCount: remote.tradeCount,
+        longPnl,
+        shortPnl,
+        timeline: remote.myTimeline,
+        yearHistory: remote.yearHistory,
+        revealTruth: Boolean(rs && rs.truthRevealed),
+        pace: (rs && rs.pace) || "normal"
+      });
+      card.className = `ending-card rem-report-card tier-${report.ending.id}`;
+      card.innerHTML = buildPersonalReportHTML(report);
     }
 
     function renderFinalTablesAndCharts() {
@@ -4950,6 +5664,7 @@
         `;
       }).join("");
 
+      renderFinalReportCard();
       drawOverviewChart();
       drawComparisonBarChart();
     }
@@ -5601,6 +6316,9 @@
       isLiquidated: false,
       queuedPosId: null,
       bailouts: 0,
+      tradeCount: 0,
+      realizedLongPnl: 0,
+      realizedShortPnl: 0,
       cdRemainingMs: 0,
 
       lastRoundStartSeq: 0,
@@ -5614,6 +6332,11 @@
     };
 
     function getRemotePlayerSnapshot() {
+      const { longPnl, shortPnl } = getTotalLongShortPnl(remote);
+      const validM = (remote.myTimeline || []).filter(Boolean);
+      const cashRatio = validM.length > 0
+        ? validM.filter(s => !s.dead && (s.lev || 0) === 0).length / validM.length
+        : 0;
       return {
         id: remote.playerId,
         name: remote.name,
@@ -5626,6 +6349,9 @@
         isLiquidated: remote.isLiquidated,
         queuedPosId: remote.queuedPosId,
         bailouts: remote.bailouts,
+        longPnl: Math.round(longPnl),
+        shortPnl: Math.round(shortPnl),
+        cashRatio: Number(cashRatio.toFixed(3)),
         updatedAt: Date.now()
       };
     }
@@ -5662,6 +6388,9 @@
         isLiquidated: false,
         queuedPosId: null,
         bailouts: 0,
+        tradeCount: 0,
+        realizedLongPnl: 0,
+        realizedShortPnl: 0,
         cdRemainingMs: 0,
         lastRoundStartSeq: 0,
         lastCandleCloseSeq: 0,
@@ -5728,11 +6457,15 @@
           const posObj = GAME_DATA.positions[remote.queuedPosId];
           const curEq = calcEquity(remote, rs.resumeExecPrice);
           if (curEq <= 0) {
+            recordSettledPnl(remote, 0);
             remote.isLiquidated = true;
             remote.equity = 0;
+            remote.entryEquity = 0;
             remote.posId = "cash";
             remote.leverage = 0;
           } else {
+            recordSettledPnl(remote, curEq);
+            if (remote.posId !== posObj.id) remote.tradeCount++;
             remote.posId = posObj.id;
             remote.leverage = posObj.leverage;
             remote.entryEquity = curEq;
@@ -5751,6 +6484,7 @@
         if (!remote.isLiquidated) {
           const eq = calcEquity(remote, rs.lastClosePrice);
           if (eq <= 0) {
+            recordSettledPnl(remote, 0);
             remote.isLiquidated = true;
             remote.equity = 0;
             remote.entryEquity = 0;
@@ -5817,12 +6551,16 @@
         const execP = rs.phase === "premarket" ? rs.openPrice : rs.livePrice;
         const curEq = calcEquity(remote, execP);
         if (curEq <= 0) {
+          recordSettledPnl(remote, 0);
           remote.isLiquidated = true;
           remote.equity = 0;
+          remote.entryEquity = 0;
           remote.posId = "cash";
           remote.leverage = 0;
         } else {
+          recordSettledPnl(remote, curEq);
           const posObj = GAME_DATA.positions[posId];
+          if (remote.posId !== posObj.id) remote.tradeCount++;
           remote.posId = posObj.id;
           remote.leverage = posObj.leverage;
           remote.entryEquity = curEq;
@@ -5933,6 +6671,7 @@
             <td class="tabular">${fmtMoney(y.endEquity)}</td>
           </tr>
         `).join("");
+        renderRemoteReportCard(rs);
         return;
       }
 
