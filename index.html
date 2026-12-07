@@ -161,11 +161,28 @@
       margin-bottom: 10px;
     }
 
+    .lobby-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
     .lobby-title {
       font-size: 2.05rem;
       font-weight: 900;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 0;
+    }
+
+    .bgm-toggle-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bgm-toggle-btn.is-muted {
+      opacity: 0.72;
+      color: var(--text-muted);
     }
 
     .lobby-sub {
@@ -1542,7 +1559,10 @@
        ===================================================================== -->
   <section id="lobby-screen">
     <div class="lobby-card">
-      <h1 class="lobby-title">我要成為mama首富</h1>
+      <div class="lobby-head-row">
+        <h1 class="lobby-title">我要成為mama首富</h1>
+        <button type="button" class="btn btn-subtle bgm-toggle-btn" style="padding:6px 11px;font-size:0.86rem;" title="切換背景音樂">🔊 音樂</button>
+      </div>
       <p class="lobby-sub">起始 100 萬，挑戰 7 年股市多空對決！</p>
 
       <div class="form-group">
@@ -1654,6 +1674,7 @@
           <div style="display:flex;gap:8px;">
             <button id="host-back-lobby-btn" class="btn btn-subtle">← 返回大廳</button>
             <button id="host-cloud-btn" class="btn btn-subtle">⚙️ 雲端連線</button>
+            <button type="button" class="btn btn-subtle bgm-toggle-btn" title="切換背景音樂">🔊 音樂</button>
           </div>
           <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;">🚀 開始講座對戰</button>
         </div>
@@ -1723,6 +1744,7 @@
       </div>
       <div class="top-right">
         <div class="timer-pill tabular" id="top-timer">05.0s</div>
+        <button type="button" class="btn btn-subtle bgm-toggle-btn" title="切換背景音樂">🔊 音樂</button>
         <button id="help-btn" class="btn btn-subtle" title="玩法說明">? 玩法</button>
       </div>
     </header>
@@ -1904,6 +1926,7 @@
         <div class="hero-actions">
           <button id="reveal-truth-btn" class="btn btn-reveal">✨ 揭曉 mama 真實身分</button>
           <button id="toggle-truth-btn" class="btn btn-subtle hidden">🔀 切換 mama / 台灣加權指數</button>
+          <button type="button" class="btn btn-subtle bgm-toggle-btn" title="切換背景音樂">🔊 音樂</button>
           <button id="final-replay-btn" class="btn btn-primary">↻ 再玩一局</button>
         </div>
       </div>
@@ -2107,6 +2130,262 @@
           範例："https://mama-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app"
        ========================================================================= */
     const DEFAULT_FIREBASE_DB_URL = "https://stockgame-649b2-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    /* =========================================================================
+       0.5 背景音樂設定與管理器（方案 A：2:23 AM ／ 緊張 ／ ファンファーレ）
+           1. 盤中最後 10 秒或專家模式（18s）自動加速至 1.15 倍
+           2. 多人連線時僅大螢幕出聲，手機遙控端（remote）預設靜音
+           3. 綁定按鈕點擊解鎖自動播放，並具備淡入淡出與缺檔防呆
+       ========================================================================= */
+    const BGM_STORAGE_KEY = "mama_tycoon_bgm_muted_v1";
+    const BGM_CONFIG = {
+      tracks: {
+        // 請將壓縮後（建議 96~128 kbps）的 MP3 放進與 index.html 同層的 audio/ 資料夾
+        lobby:   { src: "./audio/bgm_lobby.mp3",   loop: true,  volume: 0.42 }, // 2:23 AM（しゃろう）待機／開盤前導／新聞解盤
+        trading: { src: "./audio/bgm_trading.mp3", loop: true,  volume: 0.50 }, // 緊張（マニーラ）盤中交易
+        fanfare: { src: "./audio/bgm_fanfare.mp3", loop: false, volume: 0.58 }  // ファンファーレ（beckman）終局揭曉
+      },
+      fadeMs: 450,
+      normalRate: 1.0,
+      intenseRate: 1.15,
+      intenseThresholdSec: 10
+    };
+
+    const BGM = {
+      audios: {},
+      fadeTimers: {},
+      failedKeys: new Set(),
+      currentKey: null,
+      desiredKey: "lobby",
+      muted: false,
+      unlocked: false,
+      remoteSilent: false,
+      ducked: false,
+      tradingRate: BGM_CONFIG.normalRate,
+
+      init() {
+        try {
+          this.muted = localStorage.getItem(BGM_STORAGE_KEY) === "1";
+        } catch (e) {
+          this.muted = false;
+        }
+
+        Object.entries(BGM_CONFIG.tracks).forEach(([key, cfg]) => {
+          const audio = new Audio(cfg.src);
+          audio.loop = Boolean(cfg.loop);
+          audio.preload = "auto";
+          audio.volume = 0;
+          // 保持音高不變，加速至 1.15 倍時維持俐落質感不變調
+          audio.preservesPitch = true;
+          audio.mozPreservesPitch = true;
+          audio.webkitPreservesPitch = true;
+
+          audio.addEventListener("error", () => {
+            this.failedKeys.add(key);
+          });
+
+          // 終局頒獎號角播完後，自動平滑接回 2:23 AM，方便檢視戰績不冷場
+          if (key === "fanfare") {
+            audio.addEventListener("ended", () => {
+              if (this.currentKey === "fanfare" && state.screen === "final") {
+                this.currentKey = null;
+                this.play("lobby");
+              }
+            });
+          }
+
+          this.audios[key] = audio;
+        });
+
+        document.querySelectorAll(".bgm-toggle-btn").forEach(btn => {
+          btn.addEventListener("click", () => this.toggleMute());
+        });
+        this.updateButtons();
+      },
+
+      getTargetVolume(key) {
+        const cfg = BGM_CONFIG.tracks[key];
+        if (!cfg) return 0;
+        return Math.max(0, Math.min(1, cfg.volume * (this.ducked ? 0.35 : 1)));
+      },
+
+      clearFade(key) {
+        if (this.fadeTimers[key]) {
+          clearInterval(this.fadeTimers[key]);
+          delete this.fadeTimers[key];
+        }
+      },
+
+      fadeTo(key, targetVol, durationMs, pauseOnZero = false) {
+        const audio = this.audios[key];
+        if (!audio) return;
+        this.clearFade(key);
+        const clampedTarget = Math.max(0, Math.min(1, targetVol));
+
+        if (!durationMs || durationMs <= 0) {
+          audio.volume = clampedTarget;
+          if (pauseOnZero && clampedTarget <= 0.001) audio.pause();
+          return;
+        }
+
+        const startVol = audio.volume;
+        const stepMs = 30;
+        const steps = Math.max(1, Math.round(durationMs / stepMs));
+        let step = 0;
+
+        this.fadeTimers[key] = setInterval(() => {
+          step++;
+          const ratio = Math.min(1, step / steps);
+          const nextVol = startVol + (clampedTarget - startVol) * ratio;
+          audio.volume = Math.max(0, Math.min(1, nextVol));
+          if (ratio >= 1) {
+            this.clearFade(key);
+            if (pauseOnZero && clampedTarget <= 0.001) audio.pause();
+          }
+        }, stepMs);
+      },
+
+      stopAll(immediate = false) {
+        Object.keys(this.audios).forEach(k => {
+          const audio = this.audios[k];
+          if (!audio) return;
+          if (immediate) {
+            this.clearFade(k);
+            audio.volume = 0;
+            audio.pause();
+          } else if (!audio.paused) {
+            this.fadeTo(k, 0, Math.min(240, BGM_CONFIG.fadeMs), true);
+          }
+        });
+        this.currentKey = null;
+      },
+
+      // 由玩家按下開始／開大螢幕等點擊事件呼叫，解鎖瀏覽器自動播放限制
+      unlock() {
+        this.unlocked = true;
+        if (!this.remoteSilent && !this.muted && this.desiredKey) {
+          this.play(this.desiredKey);
+        }
+      },
+
+      setRemoteSilent(flag) {
+        this.remoteSilent = Boolean(flag);
+        if (this.remoteSilent) {
+          this.stopAll(true);
+        }
+      },
+
+      setDucked(flag) {
+        this.ducked = Boolean(flag);
+        if (this.currentKey && !this.muted && !this.remoteSilent) {
+          this.fadeTo(this.currentKey, this.getTargetVolume(this.currentKey), 220, false);
+        }
+      },
+
+      setTradingIntense(isIntense) {
+        const nextRate = isIntense ? BGM_CONFIG.intenseRate : BGM_CONFIG.normalRate;
+        if (this.tradingRate === nextRate) return;
+        this.tradingRate = nextRate;
+        const audio = this.audios.trading;
+        if (audio) {
+          try {
+            audio.playbackRate = nextRate;
+          } catch (e) {}
+        }
+      },
+
+      play(key, { restart = false } = {}) {
+        if (!BGM_CONFIG.tracks[key]) return;
+        this.desiredKey = key;
+
+        if (this.remoteSilent || this.muted || !this.unlocked) {
+          return;
+        }
+
+        const targetAudio = this.audios[key];
+        if (!targetAudio) return;
+
+        // 若已在播放同一首且不需重頭播，僅確保未暫停與音量正確
+        if (this.currentKey === key && !restart) {
+          try {
+            targetAudio.playbackRate = (key === "trading") ? this.tradingRate : 1.0;
+          } catch (e) {}
+          if (targetAudio.paused) {
+            targetAudio.volume = 0;
+            const p = targetAudio.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false)).catch(() => {});
+            }
+          } else {
+            this.fadeTo(key, this.getTargetVolume(key), 220, false);
+          }
+          return;
+        }
+
+        // 淡出其他正在播放的音軌
+        Object.keys(this.audios).forEach(k => {
+          if (k !== key && this.audios[k] && !this.audios[k].paused) {
+            this.fadeTo(k, 0, BGM_CONFIG.fadeMs, true);
+          }
+        });
+
+        this.currentKey = key;
+        if (restart) {
+          try { targetAudio.currentTime = 0; } catch (e) {}
+        }
+        try {
+          targetAudio.playbackRate = (key === "trading") ? this.tradingRate : 1.0;
+        } catch (e) {}
+
+        this.clearFade(key);
+        targetAudio.volume = 0;
+        const playPromise = targetAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (this.currentKey === key && !this.muted && !this.remoteSilent) {
+                this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false);
+              }
+            })
+            .catch(() => {
+              // 若尚未放入音檔或瀏覽器阻擋，靜默略過以免影響遊戲進行
+            });
+        } else {
+          this.fadeTo(key, this.getTargetVolume(key), BGM_CONFIG.fadeMs, false);
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        this.unlocked = true;
+        try {
+          localStorage.setItem(BGM_STORAGE_KEY, this.muted ? "1" : "0");
+        } catch (e) {}
+
+        if (this.muted) {
+          this.stopAll(false);
+          showToast("🔇 已靜音背景音樂");
+        } else {
+          if (this.remoteSilent) {
+            showToast("📱 手機遙控模式預設靜音（由大螢幕統一播放）");
+          } else if (this.failedKeys.has(this.desiredKey)) {
+            showToast("⚠️ 尚未讀取到音檔，請確認 audio/ 資料夾已放入 MP3", 3200);
+          } else {
+            this.play(this.desiredKey);
+            showToast("🔊 已開啟背景音樂");
+          }
+        }
+        this.updateButtons();
+      },
+
+      updateButtons() {
+        document.querySelectorAll(".bgm-toggle-btn").forEach(btn => {
+          btn.textContent = this.muted ? "🔇 靜音" : "🔊 音樂";
+          btn.classList.toggle("is-muted", this.muted);
+          btn.setAttribute("aria-pressed", String(!this.muted));
+        });
+      }
+    };
 
     /* =========================================================================
        1. 核心遊戲資料（7 回合 84 根月 K 棒＋精簡新聞＋投顧設定）
@@ -3356,6 +3635,9 @@
     function openHostLobby() {
       NetSync.stopAllListeners();
       state.role = "host";
+      BGM.setRemoteSilent(false);
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       state.roomId = String(Math.floor(1000 + Math.random() * 9000));
       state.phase = "lobby";
       state.roundIdx = 0;
@@ -3408,6 +3690,7 @@
 
     function startHostGame() {
       state.role = "host";
+      BGM.setRemoteSilent(false);
       state.isPractice = false;
       state.practiceStep = 0;
       clearTourSpotlights();
@@ -3433,6 +3716,7 @@
     function initNewGame(withPractice = false) {
       NetSync.stopAllListeners();
       state.role = "solo";
+      BGM.setRemoteSilent(false);
       state.roomId = "";
       state.isPractice = Boolean(withPractice);
       state.practiceStep = 0;
@@ -3567,6 +3851,8 @@
       $("chart-title-label").textContent = "練習走勢圖（實際操作演練）";
       $("chart-month-label").textContent = "0 / 6 根";
 
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       setPracticeStep(1);
     }
 
@@ -3635,6 +3921,8 @@
       state.phase = "intraday";
       state.phaseTimeLeft = PRACTICE_ROUND.candles.length * 2.0;
       $("chart-month-label").textContent = "練習 1 / 6";
+      BGM.setTradingIntense(false);
+      BGM.play("trading", { restart: true });
       setPracticeStep(5);
     }
 
@@ -3672,6 +3960,8 @@
       $("settle-summary-text").textContent = `練習結算資產 ${fmtMoney(me.equity)} 元！接下來資產將重置回 1,000,000 元，正式展開 7 年挑戰。`;
       $("to-aftermarket-btn").textContent = "🚀 重置資產，正式進入第 1 年 →";
       $("top-timer").textContent = "完成";
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       updateHUD();
       updateOrderUI();
       renderLeaderboard();
@@ -3726,6 +4016,8 @@
 
       hideAllOverlays();
       $("overlay-aftermarket").classList.remove("hidden");
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       renderOpeningNewsCard();
       updateHUD();
       updateOrderUI();
@@ -3828,6 +4120,8 @@
 
       state.phase = "premarket";
       state.phaseTimeLeft = getTiming().preSec;
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
 
       hideAllOverlays();
       $("overlay-premarket").classList.remove("hidden");
@@ -3864,6 +4158,8 @@
 
       hideAllOverlays();
       $("chart-month-label").textContent = "1 / 12 月";
+      BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
+      BGM.play("trading", { restart: true });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -3915,6 +4211,8 @@
         }
       }
 
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       pushHostStateNow();
       updateOrderUI();
       drawKlineChart();
@@ -3950,6 +4248,8 @@
       } else {
         $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
       }
+      BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
+      BGM.play("trading", { restart: false });
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -4121,6 +4421,8 @@
       }
 
       $("top-timer").textContent = "收盤";
+      BGM.setTradingIntense(false);
+      BGM.play("lobby");
       pushHostStateNow();
       updateHUD();
       updateOrderUI();
@@ -4266,6 +4568,8 @@
       $("toggle-truth-btn").classList.add("hidden");
 
       renderFinalRankList();
+      BGM.setTradingIntense(false);
+      BGM.play("fanfare", { restart: true });
       showScreen("final");
     }
 
@@ -4380,6 +4684,7 @@
             }
 
             $("top-timer").textContent = `${state.phaseTimeLeft.toFixed(1)}s`;
+            BGM.setTradingIntense(!state.isPractice && (state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec));
             updateHUD();
             if (now - state.lastRankDrawTs >= 150) {
               state.lastRankDrawTs = now;
@@ -4981,6 +5286,7 @@
     function joinRoomAsRemote(roomId, playerName) {
       NetSync.stopAllListeners();
       state.role = "remote";
+      BGM.setRemoteSilent(true);
       state.roomId = roomId;
 
       const sessKey = `mama_sess_${roomId}`;
@@ -5367,6 +5673,8 @@
 
       // 大廳 -> 單人挑戰（須完成互動新手教學練習回合）
       $("start-rookie-btn").addEventListener("click", () => {
+        BGM.setRemoteSilent(false);
+        BGM.unlock();
         state.pendingJoinRoom = "";
         state.playerName = getCleanNick();
         initNewGame(true);
@@ -5374,6 +5682,8 @@
 
       // 大廳 -> 老手（跳過新手教學，維持原本直接開局流程）
       $("start-veteran-btn").addEventListener("click", () => {
+        BGM.setRemoteSilent(false);
+        BGM.unlock();
         state.pendingJoinRoom = "";
         state.playerName = getCleanNick();
         initNewGame(false);
@@ -5387,7 +5697,11 @@
       });
 
       // 大廳 -> 主持人開啟講座大螢幕
-      $("open-host-btn").addEventListener("click", () => openHostLobby());
+      $("open-host-btn").addEventListener("click", () => {
+        BGM.setRemoteSilent(false);
+        BGM.unlock();
+        openHostLobby();
+      });
 
       // 大廳 -> 玩家輸入房號加入（先看 4 格玩法說明再進入手機遙控器）
       $("join-room-btn").addEventListener("click", () => {
@@ -5397,6 +5711,7 @@
           $("join-room-input").focus();
           return;
         }
+        BGM.setRemoteSilent(true);
         state.pendingJoinRoom = code;
         state.playerName = getCleanNick();
         $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將進入房間 ${code}`;
@@ -5413,9 +5728,13 @@
       });
       $("host-back-lobby-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
+        BGM.play("lobby");
         showScreen("lobby");
       });
-      $("host-start-game-btn").addEventListener("click", () => startHostGame());
+      $("host-start-game-btn").addEventListener("click", () => {
+        BGM.unlock();
+        startHostGame();
+      });
 
       // 主控台緊急重設（免 confirm 兩段點擊確認）
       $("host-reset-btn").addEventListener("click", () => {
@@ -5462,7 +5781,10 @@
         if (state.screen === "host-lobby") openHostLobby();
       });
 
-      $("back-lobby-btn").addEventListener("click", () => showScreen("lobby"));
+      $("back-lobby-btn").addEventListener("click", () => {
+        BGM.setRemoteSilent(false);
+        showScreen("lobby");
+      });
       $("start-game-btn").addEventListener("click", () => {
         if (state.pendingJoinRoom) {
           joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
@@ -5483,11 +5805,13 @@
       $("rem-leave-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
         if (remote.cdTimer) clearInterval(remote.cdTimer);
+        BGM.setRemoteSilent(false);
         showScreen("lobby");
       });
       $("rem-back-home-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
         if (remote.cdTimer) clearInterval(remote.cdTimer);
+        BGM.setRemoteSilent(false);
         showScreen("lobby");
       });
 
@@ -5536,14 +5860,18 @@
         }
       });
 
-      // 盤中 ? 玩法彈窗（單人時自動暫停 / 繼續）
+      // 盤中 ? 玩法彈窗（單人時自動暫停 / 繼續，並降低背景音量）
       $("help-btn").addEventListener("click", () => {
-        if (state.role === "solo") state.helpPaused = true;
+        if (state.role === "solo") {
+          state.helpPaused = true;
+          BGM.setDucked(true);
+        }
         $("help-modal").classList.remove("hidden");
       });
       $("close-help-btn").addEventListener("click", () => {
         $("help-modal").classList.add("hidden");
         state.helpPaused = false;
+        BGM.setDucked(false);
         state.lastFrameTs = performance.now();
       });
 
@@ -5552,6 +5880,7 @@
         state.truthRevealed = true;
         $("reveal-truth-btn").classList.add("hidden");
         $("toggle-truth-btn").classList.remove("hidden");
+        BGM.play("fanfare", { restart: true });
         pushHostStateNow();
         renderFinalTablesAndCharts();
       });
@@ -5562,6 +5891,8 @@
       });
       $("final-replay-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
+        BGM.setTradingIntense(false);
+        BGM.play("lobby");
         showScreen("lobby");
       });
 
@@ -5574,6 +5905,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       NetSync.init();
+      BGM.init();
       GhostStore.load();
       bindEvents();
 
@@ -5581,6 +5913,7 @@
       const params = new URLSearchParams(window.location.search);
       const roomFromUrl = (params.get("room") || "").trim().toUpperCase();
       if (roomFromUrl) {
+        BGM.setRemoteSilent(true);
         $("join-room-input").value = roomFromUrl;
         $("nick-input").value = "";
         $("nick-input").placeholder = "請輸入您的暱稱（最多 8 字）";
