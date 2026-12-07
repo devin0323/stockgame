@@ -1276,10 +1276,149 @@
       background: var(--border);
     }
 
+    /* 大廳模式雙頁籤（單人挑戰／多人連線） */
+    .lobby-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .lobby-tab-btn {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .lobby-tab-btn:hover:not(.active) {
+      color: var(--text-sub);
+      background: rgba(30, 43, 66, 0.45);
+    }
+    .lobby-tab-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: var(--gold-soft);
+    }
+
+    /* 掃碼專屬報到卡 */
+    .qr-checkin-banner {
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .qr-checkin-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .qr-checkin-room {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .qr-checkin-room strong {
+      font-size: 1.45rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      margin-left: 4px;
+    }
+    .qr-checkin-sub {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+    .qr-checkin-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .qr-switch-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s;
+    }
+    .qr-switch-link:hover {
+      color: var(--text-sub);
+    }
+
+    /* 底部低調主持人收折列 */
+    .lobby-host-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(37, 51, 77, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .footer-text-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .footer-text-btn:hover {
+      color: var(--text-sub);
+      background: rgba(30, 43, 66, 0.55);
+    }
+    .footer-sep {
+      color: var(--border-light);
+      font-size: 0.82rem;
+      user-select: none;
+    }
+
     .multi-box {
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .multi-tip {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      background: rgba(15, 21, 34, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
     .join-row {
@@ -1561,9 +1700,16 @@
     <div class="lobby-card">
       <div class="lobby-head-row">
         <h1 class="lobby-title">我要成為mama首富</h1>
-        <button type="button" class="btn btn-subtle bgm-toggle-btn" style="padding:6px 11px;font-size:0.86rem;" title="切換背景音樂">🔊 音樂</button>
+        <button type="button" id="lobby-bgm-btn" class="btn btn-subtle bgm-toggle-btn" style="padding:6px 11px;font-size:0.86rem;" title="切換背景音樂">🔊 音樂</button>
       </div>
-      <p class="lobby-sub">起始 100 萬，挑戰 7 年股市多空對決！</p>
+      <p class="lobby-sub" id="lobby-sub-text">起始 100 萬，挑戰 7 年股市多空對決！</p>
+
+      <!-- 掃碼專屬報到卡標頭（僅由大螢幕 QR Code ?room= 進場時顯示） -->
+      <div id="qr-checkin-banner" class="qr-checkin-banner hidden">
+        <div class="qr-checkin-badge">🎯 現場掃碼報到</div>
+        <div class="qr-checkin-room">準備加入房間 <strong id="qr-checkin-room-code" class="tabular">----</strong></div>
+        <p class="qr-checkin-sub">輸入暱稱後點擊下方按鈕，即可與現場大螢幕同步對戰！</p>
+      </div>
 
       <div class="form-group">
         <div class="form-label-row">
@@ -1573,66 +1719,90 @@
         <input id="nick-input" class="nick-input" type="text" maxlength="8" placeholder="輸入暱稱（最多 8 字）" value="股神小明" autocomplete="off" />
       </div>
 
-      <div class="lobby-divider" style="margin-top:14px;">多人連線</div>
-
-      <div class="multi-box">
-        <div class="join-row">
-          <input id="join-room-input" class="room-code-input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off" />
-          <button id="join-room-btn" class="btn btn-primary" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
-        </div>
-        <button id="open-host-btn" class="btn btn-subtle" style="width:100%;padding:12px;">🖥️ 開啟講座大螢幕 (QR Code)</button>
+      <!-- 掃碼專屬報到按鈕區（隱藏頁籤與單人干擾） -->
+      <div id="qr-checkin-actions" class="qr-checkin-actions hidden">
+        <button id="qr-join-btn" class="btn btn-primary lobby-start-btn" style="margin-top:0;">📱 立即加入房間</button>
+        <button type="button" id="qr-switch-solo-btn" class="qr-switch-link">想自己先練習？改玩單人挑戰</button>
       </div>
 
-      <div class="cloud-bar">
-        <div style="display:flex;align-items:center;">
-          <span class="cloud-dot" id="cloud-dot"></span>
-          <span id="cloud-status-text">本機模式（單機／雙分頁試測）</span>
+      <!-- 一般模式雙頁籤區（預設停在「單人挑戰」） -->
+      <div id="lobby-standard-area">
+        <div class="lobby-tabs" role="tablist" aria-label="遊戲模式選擇">
+          <button type="button" class="lobby-tab-btn active" role="tab" aria-selected="true" data-lobby-tab="solo">👤 單人挑戰</button>
+          <button type="button" class="lobby-tab-btn" role="tab" aria-selected="false" data-lobby-tab="multi">👥 多人連線</button>
         </div>
-        <button id="open-cloud-modal-btn" class="btn btn-subtle" style="padding:5px 10px;font-size:0.84rem;">⚙️ 雲端設定</button>
+
+        <!-- 頁籤一：單人挑戰 -->
+        <div id="lobby-panel-solo">
+          <div class="form-group" style="margin-bottom:10px;">
+            <div class="form-label-row" style="margin-bottom:6px;">
+              <span>選擇難度（每回合盤中時間）</span>
+            </div>
+            <div class="pace-grid">
+              <button type="button" class="pace-btn active" data-pace="normal">
+                <span class="pace-name">一般模式</span>
+                <span class="pace-meta">45 秒</span>
+              </button>
+              <button type="button" class="pace-btn" data-pace="master">
+                <span class="pace-name">高手模式</span>
+                <span class="pace-meta">30 秒</span>
+              </button>
+              <button type="button" class="pace-btn" data-pace="expert">
+                <span class="pace-name">專家模式</span>
+                <span class="pace-meta">18 秒</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="solo-btn-grid">
+            <button id="start-rookie-btn" class="btn btn-primary solo-mode-btn">
+              <span>🎓 單人挑戰</span>
+              <span class="solo-mode-sub">須完成新手教學</span>
+            </button>
+            <button id="start-veteran-btn" class="btn btn-subtle solo-mode-btn">
+              <span>⚡ 老手</span>
+              <span class="solo-mode-sub">跳過教學直接開局</span>
+            </button>
+          </div>
+
+          <div class="ghost-lobby-box">
+            <div class="ghost-lobby-head">
+              <span>👻 歷屆真人對手</span>
+              <span class="ghost-lobby-count tabular" id="ghost-lobby-count">讀取中...</span>
+            </div>
+            <details class="ghost-preview-details hidden" id="ghost-preview-details">
+              <summary>查看收錄名單</summary>
+              <div class="ghost-preview-list" id="ghost-preview-list"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 頁籤二：多人連線 -->
+        <div id="lobby-panel-multi" class="hidden">
+          <div class="multi-box">
+            <div class="form-group" style="margin-bottom:2px;">
+              <div class="form-label-row">
+                <label for="join-room-input">現場 4 碼房號（由主持人提供）</label>
+              </div>
+              <div class="join-row">
+                <input id="join-room-input" class="room-code-input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off" />
+                <button id="join-room-btn" class="btn btn-primary" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
+              </div>
+            </div>
+            <div class="multi-tip">
+              💡 若現場有大螢幕 QR Code，用手機相機掃碼即可免輸房號快速報到。
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="lobby-divider">單人挑戰</div>
-
-      <div class="form-group" style="margin-bottom:10px;">
-        <div class="form-label-row" style="margin-bottom:6px;">
-          <span>選擇難度（每回合盤中時間）</span>
-        </div>
-        <div class="pace-grid">
-          <button type="button" class="pace-btn active" data-pace="normal">
-            <span class="pace-name">一般模式</span>
-            <span class="pace-meta">45 秒</span>
-          </button>
-          <button type="button" class="pace-btn" data-pace="master">
-            <span class="pace-name">高手模式</span>
-            <span class="pace-meta">30 秒</span>
-          </button>
-          <button type="button" class="pace-btn" data-pace="expert">
-            <span class="pace-name">專家模式</span>
-            <span class="pace-meta">18 秒</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="solo-btn-grid">
-        <button id="start-rookie-btn" class="btn btn-primary solo-mode-btn">
-          <span>🎓 單人挑戰</span>
-          <span class="solo-mode-sub">須完成新手教學</span>
+      <!-- 底部低調主持人控場入口（不干擾一般玩家） -->
+      <div id="lobby-host-footer" class="lobby-host-footer">
+        <button type="button" id="open-host-btn" class="footer-text-btn">🖥️ 主持人開房（大螢幕）</button>
+        <span class="footer-sep">｜</span>
+        <button type="button" id="open-cloud-modal-btn" class="footer-text-btn" title="Firebase 雲端連線設定">
+          <span class="cloud-dot" id="cloud-dot" style="margin-right:2px;"></span>⚙️ 雲端設定
         </button>
-        <button id="start-veteran-btn" class="btn btn-subtle solo-mode-btn">
-          <span>⚡ 老手</span>
-          <span class="solo-mode-sub">跳過教學直接開局</span>
-        </button>
-      </div>
-
-      <div class="ghost-lobby-box">
-        <div class="ghost-lobby-head">
-          <span>👻 歷屆真人對手</span>
-          <span class="ghost-lobby-count tabular" id="ghost-lobby-count">讀取中...</span>
-        </div>
-        <details class="ghost-preview-details hidden" id="ghost-preview-details">
-          <summary>查看收錄名單</summary>
-          <div class="ghost-preview-list" id="ghost-preview-list"></div>
-        </details>
       </div>
     </div>
   </section>
@@ -2073,6 +2243,12 @@
         <h3 style="font-size:1.28rem;font-weight:900;">☁️ 跨手機多人連線設定（Firebase）</h3>
         <button id="close-cloud-btn" class="btn btn-subtle" style="padding:6px 12px;">✕</button>
       </div>
+      <div class="cloud-bar" style="margin-top:0;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;">
+          <span class="cloud-dot" id="cloud-modal-dot"></span>
+          <span id="cloud-status-text">本機模式（單機／雙分頁試測）</span>
+        </div>
+      </div>
       <p style="font-size:0.94rem;color:var(--text-sub);line-height:1.55;margin-bottom:12px;">
         填入免費的 <strong>Firebase Realtime Database 網址</strong>，採用<strong>單一連線低流量模式</strong>（每支手機僅佔 1 條連線，免費版即可穩撐 90+ 位來賓掃碼同玩），同時跨裝置保存歷屆玩家排行榜！
       </p>
@@ -2225,7 +2401,7 @@
         const onFirstGesture = (ev) => {
           if (this.unlocked || this.muted || this.remoteSilent) return;
           // 避開音樂開關（由 toggleMute 處理）、手機加入房間欄位，以及會自行切歌的開始按鈕
-          if (ev && ev.target && ev.target.closest && ev.target.closest(".bgm-toggle-btn, #join-room-btn, #join-room-input, #start-rookie-btn, #start-veteran-btn, #open-host-btn, #host-start-game-btn")) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest(".bgm-toggle-btn, #join-room-btn, #join-room-input, #qr-join-btn, .lobby-tab-btn[data-lobby-tab=\"multi\"], #start-rookie-btn, #start-veteran-btn, #open-host-btn, #host-start-game-btn")) {
             return;
           }
           this.unlock();
@@ -3060,13 +3236,16 @@
 
       updateStatusUI() {
         const dot = $("cloud-dot");
+        const modalDot = $("cloud-modal-dot");
         const txt = $("cloud-status-text");
+        const cloudBtn = $("open-cloud-modal-btn");
+        const statusStr = this.isCloud()
+          ? "雲端連線已啟用（可跨手機掃碼）"
+          : "本機模式（單機／雙分頁試測）";
         if (dot) dot.classList.toggle("online", this.isCloud());
-        if (txt) {
-          txt.textContent = this.isCloud()
-            ? "雲端連線已啟用（可跨手機掃碼）"
-            : "本機模式（單機／雙分頁試測）";
-        }
+        if (modalDot) modalDot.classList.toggle("online", this.isCloud());
+        if (txt) txt.textContent = statusStr;
+        if (cloudBtn) cloudBtn.title = statusStr;
         const hostHint = $("host-net-mode-hint");
         if (hostHint) {
           hostHint.textContent = this.isCloud()
@@ -3399,6 +3578,8 @@
       hostPlayersMap: {},
       hostResetArmed: false,
       pendingJoinRoom: "",
+      qrRoomCode: "",
+      lobbyTab: "solo",
 
       // 即時價格與由真實走勢推出的當根 K 棒高低
       livePrice: 100,
@@ -5817,6 +5998,38 @@
     /* =========================================================================
        11. 事件綁定與初始化
        ========================================================================= */
+    function switchLobbyTab(tabName) {
+      const target = (tabName === "multi") ? "multi" : "solo";
+      state.lobbyTab = target;
+      document.querySelectorAll(".lobby-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.lobbyTab === target;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+      $("lobby-panel-solo").classList.toggle("hidden", target !== "solo");
+      $("lobby-panel-multi").classList.toggle("hidden", target !== "multi");
+    }
+
+    function setQrCheckinMode(roomCode) {
+      const cleanCode = String(roomCode || "").trim().toUpperCase();
+      state.qrRoomCode = cleanCode;
+      const isQr = Boolean(cleanCode);
+
+      $("qr-checkin-banner").classList.toggle("hidden", !isQr);
+      $("qr-checkin-actions").classList.toggle("hidden", !isQr);
+      $("lobby-standard-area").classList.toggle("hidden", isQr);
+      $("lobby-host-footer").classList.toggle("hidden", isQr);
+      $("lobby-sub-text").classList.toggle("hidden", isQr);
+
+      const lobbyBgmBtn = $("lobby-bgm-btn");
+      if (lobbyBgmBtn) lobbyBgmBtn.classList.toggle("hidden", isQr);
+
+      if (isQr) {
+        $("qr-checkin-room-code").textContent = cleanCode;
+        $("join-room-input").value = cleanCode;
+      }
+    }
+
     function bindEvents() {
       const nickInput = $("nick-input");
       const updateCounter = () => {
@@ -5874,12 +6087,26 @@
         openHostLobby();
       });
 
-      // 大廳 -> 玩家輸入房號加入（先看 4 格玩法說明再進入手機遙控器）
-      $("join-room-btn").addEventListener("click", () => {
-        const code = $("join-room-input").value.trim().toUpperCase();
+      // 大廳雙頁籤切換（單人挑戰／多人連線）
+      document.querySelectorAll(".lobby-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchLobbyTab(btn.dataset.lobbyTab);
+          if (btn.dataset.lobbyTab === "multi") {
+            $("join-room-input").focus();
+          }
+        });
+      });
+
+      const proceedJoinRoom = (rawCode, requireTypedNick = false) => {
+        const code = String(rawCode || "").trim().toUpperCase();
         if (!code) {
-          showToast("請先輸入大螢幕上的 4 碼房號");
+          showToast("請先輸入主持人提供的 4 碼房號");
           $("join-room-input").focus();
+          return;
+        }
+        if (requireTypedNick && !nickInput.value.trim()) {
+          showToast("請先輸入您的暱稱（最多 8 字）");
+          nickInput.focus();
           return;
         }
         BGM.setRemoteSilent(true);
@@ -5889,6 +6116,38 @@
         $("tut-pace-badge").textContent = `房間 ${code}・手機遙控模式`;
         $("start-game-btn").textContent = `進入房間 ${code} 📱`;
         showScreen("tutorial");
+      };
+
+      // 掃碼專屬報到卡 -> 立即加入房間 / 切換單人練習
+      $("qr-join-btn").addEventListener("click", () => {
+        proceedJoinRoom(state.qrRoomCode || $("join-room-input").value, true);
+      });
+      $("qr-switch-solo-btn").addEventListener("click", () => {
+        setQrCheckinMode("");
+        switchLobbyTab("solo");
+        BGM.setRemoteSilent(false);
+        if (!nickInput.value.trim()) {
+          nickInput.value = "股神小明";
+          updateCounter();
+        }
+        BGM.unlock();
+      });
+
+      // 大廳 -> 玩家輸入房號加入（先看 4 格玩法說明再進入手機遙控器）
+      $("join-room-btn").addEventListener("click", () => {
+        proceedJoinRoom($("join-room-input").value, false);
+      });
+      $("join-room-input").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          proceedJoinRoom($("join-room-input").value, false);
+        }
+      });
+      nickInput.addEventListener("keydown", e => {
+        if (e.key === "Enter" && state.screen === "lobby" && state.qrRoomCode) {
+          e.preventDefault();
+          proceedJoinRoom(state.qrRoomCode, true);
+        }
       });
 
       // 主持人等待大廳事件
@@ -5953,7 +6212,9 @@
       });
 
       $("back-lobby-btn").addEventListener("click", () => {
-        BGM.setRemoteSilent(false);
+        if (!state.qrRoomCode) {
+          BGM.setRemoteSilent(false);
+        }
         showScreen("lobby");
       });
       $("start-game-btn").addEventListener("click", () => {
@@ -5982,6 +6243,8 @@
       $("rem-back-home-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
         if (remote.cdTimer) clearInterval(remote.cdTimer);
+        setQrCheckinMode("");
+        switchLobbyTab("solo");
         BGM.setRemoteSilent(false);
         showScreen("lobby");
       });
@@ -6085,13 +6348,14 @@
       const roomFromUrl = (params.get("room") || "").trim().toUpperCase();
       if (roomFromUrl) {
         BGM.setRemoteSilent(true);
-        $("join-room-input").value = roomFromUrl;
+        setQrCheckinMode(roomFromUrl);
         $("nick-input").value = "";
         $("nick-input").placeholder = "請輸入您的暱稱（最多 8 字）";
         $("char-counter").textContent = `0 / ${GAME_DATA.config.maxNameLength}`;
-        showToast(`已帶入房號 ${roomFromUrl}，輸入暱稱後點「加入房間」！`, 4000);
         $("nick-input").focus();
       } else {
+        setQrCheckinMode("");
+        switchLobbyTab("solo");
         // 非手機掃碼進場時，進到大廳即嘗試自動播放待機 BGM
         BGM.tryAutoStart();
       }
