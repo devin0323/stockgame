@@ -2389,6 +2389,75 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+    .host-settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .read-speed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .read-speed-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #0d1524;
+      color: var(--text-sub);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .read-speed-btn.active {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text);
+    }
+    .read-speed-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .read-speed-meta {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+    .btn-ready-done {
+      background: linear-gradient(135deg, #16a34a, #15803d) !important;
+      color: #ffffff !important;
+      opacity: 0.92 !important;
+    }
+    .online-wait-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .online-mode-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .host-settings-row { grid-template-columns: 1fr; }
+    }
 
     /* 玩家手機極簡遙控器畫面（不渲染 K 線，專注大按鈕低延遲） */
     #remote-screen {
@@ -2580,25 +2649,29 @@
         <!-- 頁籤二：多人連線 -->
         <div id="lobby-panel-multi" class="hidden">
           <div class="multi-box">
+            <button type="button" id="create-online-room-btn" class="btn btn-primary" style="width:100%;padding:13px 16px;font-size:1.04rem;">
+              ⚔️ 建立線上對戰房（自己也下場玩）
+            </button>
+            <div class="lobby-divider" style="margin:6px 0;">或加入現有房間</div>
             <div class="form-group" style="margin-bottom:2px;">
               <div class="form-label-row">
-                <label for="join-room-input">現場 4 碼房號（由主持人提供）</label>
+                <label for="join-room-input">輸入 4 碼房號（自動辨識線上／現場模式）</label>
               </div>
               <div class="join-row">
                 <input id="join-room-input" class="room-code-input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off" />
-                <button id="join-room-btn" class="btn btn-primary" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
+                <button id="join-room-btn" class="btn btn-subtle" style="padding:11px 16px;font-size:0.98rem;">📱 加入房間</button>
               </div>
             </div>
             <div class="multi-tip">
-              💡 若現場有大螢幕 QR Code，用手機相機掃碼即可免輸房號快速報到。
+              💡 <strong>線上對戰</strong>：全員看完整 K 線與新聞，限時閱讀並按「準備」同步推進；<strong>現場對戰</strong>：掃大螢幕 QR Code 用手機快速下單。
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 底部低調主持人控場入口（不干擾一般玩家） -->
+      <!-- 底部低調現場對戰入口（不干擾一般玩家） -->
       <div id="lobby-host-footer" class="lobby-host-footer">
-        <button type="button" id="open-host-btn" class="footer-text-btn">🖥️ 主持人開房（大螢幕）</button>
+        <button type="button" id="open-host-btn" class="footer-text-btn">🖥️ 現場對戰（主持人模式）</button>
         <span class="footer-sep">｜</span>
         <button type="button" id="open-cloud-modal-btn" class="footer-text-btn" title="Firebase 雲端連線設定">
           <span class="cloud-dot" id="cloud-dot" style="margin-right:2px;"></span>⚙️ 雲端設定
@@ -2629,41 +2702,71 @@
       <div class="host-roster-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <h2 style="font-size:1.6rem;font-weight:900;">我要成為mama首富・講座大螢幕</h2>
-            <p style="font-size:0.96rem;color:var(--text-sub);margin-top:4px;">請現場來賓掃描左側 QR Code 輸入暱稱報到</p>
+            <h2 id="host-lobby-title" style="font-size:1.55rem;font-weight:900;">現場對戰（主持人模式）</h2>
+            <p id="host-lobby-sub" style="font-size:0.94rem;color:var(--text-sub);margin-top:4px;">請現場來賓掃描左側 QR Code 輸入暱稱報到</p>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="round-badge" id="host-script-badge">🎲 挑戰劇本</span>
             <span class="round-badge" id="host-pace-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">一般模式 45s</span>
+            <span class="online-mode-tag hidden" id="host-read-badge">⚡ 極速 10s/5s</span>
             <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
           </div>
         </div>
 
-        <div class="script-mode-grid">
-          <button type="button" class="script-btn is-challenge active" data-script="challenge">
-            <div class="script-btn-top">
-              <span class="script-name">🎲 挑戰劇本（全隨機動態走勢）</span>
-              <span class="script-hot-tag">🔥 主推</span>
+        <div id="host-settings-wrap" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="script-mode-grid">
+            <button type="button" class="script-btn is-challenge active" data-script="challenge">
+              <div class="script-btn-top">
+                <span class="script-name">🎲 挑戰劇本（全隨機動態走勢）</span>
+                <span class="script-hot-tag">🔥 主推</span>
+              </div>
+              <span class="script-meta">每局隨機生成 5 年行情與突發事件</span>
+            </button>
+            <button type="button" class="script-btn is-classic" data-script="classic">
+              <div class="script-btn-top">
+                <span class="script-name">📘 經典劇本</span>
+              </div>
+              <span class="script-meta">7 年真實歷史走勢＋新情報邏輯</span>
+            </button>
+          </div>
+
+          <div class="host-settings-row">
+            <div>
+              <div class="form-label-row" style="margin-bottom:5px;font-size:0.84rem;"><span>盤中時間難度</span></div>
+              <div class="pace-grid">
+                <button type="button" class="pace-btn active" data-pace="normal"><span class="pace-name" style="font-size:0.86rem;">一般</span><span class="pace-meta" style="font-size:0.74rem;">45s</span></button>
+                <button type="button" class="pace-btn" data-pace="master"><span class="pace-name" style="font-size:0.86rem;">高手</span><span class="pace-meta" style="font-size:0.74rem;">30s</span></button>
+                <button type="button" class="pace-btn" data-pace="expert"><span class="pace-name" style="font-size:0.86rem;">專家</span><span class="pace-meta" style="font-size:0.74rem;">18s</span></button>
+              </div>
             </div>
-            <span class="script-meta">每局隨機生成 5 年行情與突發事件</span>
-          </button>
-          <button type="button" class="script-btn is-classic" data-script="classic">
-            <div class="script-btn-top">
-              <span class="script-name">📘 經典劇本</span>
+            <div id="online-read-speed-box" class="hidden">
+              <div class="form-label-row" style="margin-bottom:5px;font-size:0.84rem;"><span>新聞閱讀節奏（全員準備即跳過）</span></div>
+              <div class="read-speed-grid">
+                <button type="button" class="read-speed-btn active" data-read-speed="fast">
+                  <span class="read-speed-name">⚡ 極速版</span>
+                  <span class="read-speed-meta">早報 10s・焦點/盤中 5s</span>
+                </button>
+                <button type="button" class="read-speed-btn" data-read-speed="relax">
+                  <span class="read-speed-name">☕ 寬裕版</span>
+                  <span class="read-speed-meta">早報 15s・焦點/盤中 8s</span>
+                </button>
+              </div>
             </div>
-            <span class="script-meta">7 年真實歷史走勢＋新情報邏輯</span>
-          </button>
+          </div>
         </div>
 
         <div id="host-roster-grid" class="roster-grid"></div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="host-back-lobby-btn" class="btn btn-subtle">← 返回大廳</button>
             <button id="host-cloud-btn" class="btn btn-subtle">⚙️ 雲端連線</button>
             <button type="button" class="btn btn-subtle bgm-toggle-btn" title="切換背景音樂">🔊 音樂</button>
           </div>
-          <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;">🚀 開始講座對戰</button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="online-guest-wait-pill" class="online-wait-pill hidden">⏳ 等待房主開始對戰...</span>
+            <button id="host-start-game-btn" class="btn btn-primary" style="padding:13px 26px;">🚀 開始現場對戰</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2688,12 +2791,12 @@
           <p>採台股<strong>紅漲綠跌</strong>。看漲按紅色<strong>做多</strong>、看跌按綠色<strong>做空</strong>、觀望按灰色<strong>空手</strong>；年底會<strong>自動留倉</strong>到明年。</p>
         </div>
         <div class="tut-card">
-          <h3>⚡ 槓桿與紓困</h3>
-          <p><strong>1X / 2X / 5X</strong> 放大盈虧。資產歸 0 即斷頭，下回合盤前發放 <strong>20 萬紓困金</strong>復活。每次換倉冷卻 <strong>1 秒</strong>。</p>
+          <h3>⏰ 什麼時候可以點下單？</h3>
+          <p><strong>可下單 3 時機</strong>：① <strong>盤前倒數</strong>先卡位、② <strong>盤中隨時換倉</strong>（冷卻 1 秒）、③ <strong>盤中新聞暫停</strong>時點按鈕<strong>預約</strong>。<br>看早報、收盤結算或已斷頭時按鈕會自動鎖定。</p>
         </div>
         <div class="tut-card">
-          <h3>📰 盤中突發新聞</h3>
-          <p>每年盤前有 <strong>5 則早報看板 ＋ 2 則焦點情報</strong>、盤中跳 <strong>1~2 則突發快報</strong>（暫停時可預約下單）。注意<strong>角色特質</strong>與<strong>不同產業雜訊</strong>！</p>
+          <h3>⚡ 槓桿與紓困</h3>
+          <p><strong>1X / 2X / 5X</strong> 放大盈虧。資產歸 0 即斷頭，下回合盤前發放 <strong>20 萬紓困金</strong>復活。留意<strong>不同產業雜訊</strong>與<strong>媒體誇示</strong>！</p>
         </div>
         <div class="tut-card">
           <h3>🎮 7 鍵極速下單</h3>
@@ -3118,10 +3221,14 @@
   <div id="help-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="font-size:1.35rem;font-weight:900;">📖 玩法速查（已暫停）</h3>
+        <h3 id="help-modal-title" style="font-size:1.35rem;font-weight:900;">📖 玩法速查（已暫停）</h3>
         <button id="close-help-btn" class="btn btn-primary" style="padding:8px 16px;font-size:0.96rem;">繼續遊戲</button>
       </div>
       <div class="tut-grid" style="margin-bottom:0;">
+        <div class="tut-card">
+          <h3>⏰ 何時可以下單？</h3>
+          <p>① <strong>盤前倒數</strong>先卡位、② <strong>盤中隨時換倉</strong>（冷卻 1 秒）、③ <strong>新聞暫停</strong>時先按鍵<strong>預約</strong>。看早報與結算時鎖定。</p>
+        </div>
         <div class="tut-card">
           <h3>📈 多空與留倉</h3>
           <p><strong>紅漲綠跌</strong>。看漲做多、看跌做空、觀望空手。跨年<strong>自動留倉</strong>。</p>
@@ -3129,10 +3236,6 @@
         <div class="tut-card">
           <h3>⚡ 槓桿與紓困</h3>
           <p>1X/2X/5X 放大盈虧。歸 0 斷頭，下回合發 <strong>20 萬紓困</strong>。換倉冷卻 <strong>1 秒</strong>。</p>
-        </div>
-        <div class="tut-card">
-          <h3>📰 新聞預約</h3>
-          <p>盤中新聞暫停時可先<strong>預約下單</strong>，按繼續瞬間立即成交。</p>
         </div>
         <div class="tut-card">
           <h3>⌨️ 快捷鍵</h3>
@@ -3246,7 +3349,7 @@
         const onFirstGesture = (ev) => {
           if (this.unlocked || this.muted || this.remoteSilent) return;
           // 避開音樂開關（由 toggleMute 處理）、手機加入房間欄位，以及會自行切歌的開始按鈕
-          if (ev && ev.target && ev.target.closest && ev.target.closest(".bgm-toggle-btn, #join-room-btn, #join-room-input, #qr-join-btn, .lobby-tab-btn[data-lobby-tab=\"multi\"], #start-rookie-btn, #start-veteran-btn, #open-host-btn, #host-start-game-btn")) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest(".bgm-toggle-btn, #join-room-btn, #join-room-input, #qr-join-btn, .lobby-tab-btn[data-lobby-tab=\"multi\"], #start-rookie-btn, #start-veteran-btn, #open-host-btn, #create-online-room-btn, #host-start-game-btn")) {
             return;
           }
           this.unlock();
@@ -5592,6 +5695,66 @@
         }
       },
 
+      async fetchRoomState(roomId) {
+        if (this.isCloud()) {
+          try {
+            const res = await fetch(`${this.dbUrl}/rooms/${roomId}/state.json`);
+            if (res.ok) return await res.json();
+          } catch (e) {}
+          return null;
+        } else {
+          try {
+            const raw = localStorage.getItem(`mama_room_${roomId}_state`);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) { return null; }
+        }
+      },
+
+      async fetchPlayer(roomId, playerId) {
+        if (this.isCloud()) {
+          try {
+            const res = await fetch(`${this.dbUrl}/rooms/${roomId}/players/${playerId}.json`);
+            if (res.ok) return await res.json();
+          } catch (e) {}
+          return null;
+        } else {
+          try {
+            const raw = localStorage.getItem(`mama_room_${roomId}_players`);
+            const map = raw ? JSON.parse(raw) : {};
+            return map[playerId] || null;
+          } catch (e) { return null; }
+        }
+      },
+
+      async writeRoomScript(roomId, roundsData) {
+        if (this.isCloud()) {
+          try {
+            await fetch(`${this.dbUrl}/rooms/${roomId}/script.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(roundsData)
+            });
+          } catch (e) {}
+        } else {
+          try { localStorage.setItem(`mama_room_${roomId}_script`, JSON.stringify(roundsData)); } catch (e) {}
+        }
+      },
+
+      async fetchRoomScript(roomId) {
+        if (this.isCloud()) {
+          try {
+            const res = await fetch(`${this.dbUrl}/rooms/${roomId}/script.json`);
+            if (res.ok) return await res.json();
+          } catch (e) {}
+          return null;
+        } else {
+          try {
+            const raw = localStorage.getItem(`mama_room_${roomId}_script`);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) { return null; }
+        }
+      },
+
       // ---- 訂閱房間狀態（玩家手機呼叫）----
       subscribeRoomState(roomId, onData) {
         if (this.isCloud()) {
@@ -5827,17 +5990,26 @@
     /* =========================================================================
        3. 全域遊戲狀態
        ========================================================================= */
+    const ONLINE_READ_SPEEDS = {
+      fast:  { id: "fast",  name: "極速版", badge: "⚡ 極速 10s/5s", boardSec: 10, spotSec: 5, intraNewsSec: 5, settleSec: 6 },
+      relax: { id: "relax", name: "寬裕版", badge: "☕ 寬裕 15s/8s", boardSec: 15, spotSec: 8, intraNewsSec: 8, settleSec: 8 }
+    };
+
     const state = {
       screen: "lobby",          // lobby | host-lobby | tutorial | game | final | remote
-      role: "solo",             // solo | host | remote
+      role: "solo",             // solo | host | remote | online_host | online_guest
+      roomMode: "host_live",    // host_live (現場對戰主持人模式) | online (線上對戰)
+      readSpeed: "fast",        // fast (10s/5s) | relax (15s/8s)
       roomId: "",
+      myPlayerId: "",
+      myJoinedAt: 0,
       scriptMode: "challenge",  // challenge (隨機劇本) | classic (經典歷史劇本)
-      activeRounds: [],         // 當局 7 年完整劇本（由 buildChallengeScript / buildClassicScript 產生）
+      activeRounds: [],         // 當局完整劇本（由 buildChallengeScript / buildClassicScript 產生）
       pace: "normal",           // normal (45s) | master (30s) | expert (18s)
       playerName: "",
 
       isPractice: false,        // 是否處於新手互動練習回合
-      practiceStep: 0,          // 1..8 練習教學步驟
+      practiceStep: 0,          // 1..9 練習教學步驟
 
       phase: "idle",            // lobby | practice_tour | practice_wait_long | practice_done | premarket_news | premarket | intraday | paused_news | settle | final
       roundIdx: 0,              // 0..6
@@ -5845,7 +6017,7 @@
       candleProgress: 0,        // 0..1 當前 K 棒進度
       phaseTimeLeft: 0,
 
-      // 主持人事件遞增序號（確保手機端精準不重複結算）
+      // 房主同步＆線上對戰準備／移交狀態
       roundStartSeq: 0,
       candleCloseSeq: 0,
       resumeSeq: 0,
@@ -5855,9 +6027,31 @@
       lastNetPushTs: 0,
       lastRankDrawTs: 0,
       hostSyncTimer: null,
+      hostBeatTimer: null,
       hostPlayersMap: {},
       hostResetArmed: false,
+      hostId: "",
+      hostEpoch: 0,
+      hostOrder: [],
+      stepKey: "",
+      readyCount: 0,
+      totalRoomPlayers: 0,
+      lastReadyRenderMs: 0,
+
+      // 線上對戰 Guest 端同步與自動移交追蹤
+      guestLastHostContactMs: 0,
+      guestLastBeatSeen: 0,
+      guestLastRoundStartSeq: 0,
+      guestLastCandleCloseSeq: 0,
+      guestLastResumeSeq: 0,
+      guestScriptLoadedRoom: "",
+      guestScriptFetching: false,
+      guestLatestRoomState: null,
+      guestSavedGhost: false,
+      guestMigrating: false,
+
       pendingJoinRoom: "",
+      pendingJoinMode: "host_live",
       qrRoomCode: "",
       lobbyTab: "solo",
 
@@ -5901,6 +6095,49 @@
 
     function getTiming() {
       return getPaceInfo(state.pace);
+    }
+
+    function getReadSpeedCfg() {
+      return ONLINE_READ_SPEEDS[state.readSpeed] || ONLINE_READ_SPEEDS.fast;
+    }
+
+    function isOnlineRole() {
+      return state.role === "online_host" || state.role === "online_guest";
+    }
+
+    function isHostAuthority() {
+      return state.role === "host" || state.role === "online_host";
+    }
+
+    function getExistingSessionPlayerId(roomId) {
+      try { return sessionStorage.getItem(`mama_sess_${roomId}`) || ""; } catch (e) { return ""; }
+    }
+
+    function getOrCreateSessionPlayerId(roomId) {
+      let pid = getExistingSessionPlayerId(roomId);
+      if (!pid) {
+        pid = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        try { sessionStorage.setItem(`mama_sess_${roomId}`, pid); } catch (e) {}
+      }
+      return pid;
+    }
+
+    function stopHostHeartbeat() {
+      if (state.hostBeatTimer) {
+        clearInterval(state.hostBeatTimer);
+        state.hostBeatTimer = null;
+      }
+    }
+
+    function startHostHeartbeat() {
+      stopHostHeartbeat();
+      state.hostBeatTimer = setInterval(() => {
+        if (state.role === "online_host" && state.roomId && state.phase !== "final") {
+          if (performance.now() - state.lastNetPushTs >= 1800) {
+            pushHostStateNow();
+          }
+        }
+      }, 2000);
     }
 
     function getActiveRoundsList() {
@@ -6229,8 +6466,54 @@
     }
 
     /* =========================================================================
-       7. 賽程與狀態機控制（完整支援單人模式與講座大螢幕 Host 同步廣播）
+       7. 賽程與狀態機控制（支援單人、現場對戰主持人模式、以及線上對戰星狀同步＋自動房主移交）
        ========================================================================= */
+    function buildOnlineSelfSnapshot() {
+      const me = getMe();
+      if (!me) return null;
+      const { longPnl, shortPnl } = getTotalLongShortPnl(me);
+      const validM = (state.myTimeline || []).filter(Boolean);
+      const cashRatio = validM.length > 0
+        ? validM.filter(s => !s.dead && (s.lev || 0) === 0).length / validM.length
+        : 0;
+      return {
+        id: state.myPlayerId,
+        name: me.name,
+        posId: me.posId,
+        leverage: me.leverage,
+        entryEquity: Math.round(me.entryEquity),
+        entryPrice: Number(me.entryPrice),
+        equity: Math.round(me.equity),
+        yearStartEquity: Math.round(me.yearStartEquity),
+        isLiquidated: me.isLiquidated,
+        queuedPosId: me.queuedPosId,
+        bailouts: me.bailouts,
+        longPnl: Math.round(longPnl),
+        shortPnl: Math.round(shortPnl),
+        cashRatio: Number(cashRatio.toFixed(3)),
+        readyStep: me.readyStep || "",
+        joinedAt: state.myJoinedAt || Date.now(),
+        updatedAt: Date.now()
+      };
+    }
+
+    function pushOnlineSelfSnapshot() {
+      if (!isOnlineRole() || !state.roomId || !state.myPlayerId) return;
+      const snap = buildOnlineSelfSnapshot();
+      if (!snap) return;
+      if (state.role === "online_host") {
+        state.hostPlayersMap[state.myPlayerId] = snap;
+      }
+      NetSync.writePlayer(state.roomId, state.myPlayerId, snap);
+    }
+
+    function computeOnlineReadyStats() {
+      const total = state.participants.length;
+      if (!state.stepKey || total === 0) return { readyCnt: 0, totalCnt: total };
+      const readyCnt = state.participants.filter(p => p.readyStep === state.stepKey).length;
+      return { readyCnt, totalCnt: total };
+    }
+
     function buildHostRoomStatePayload() {
       const round = getCurrentRound();
       const openP = round ? round.candles[0].o : 100;
@@ -6247,14 +6530,38 @@
         }
       }
 
-      // 由主持人統一結算名次並壓縮成極簡 { playerId: rank }，大幅降低全場手機流量與連線數
       const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
       const ranks = {};
       sorted.forEach((p, idx) => {
         ranks[p.id] = idx + 1;
       });
 
+      // 星狀低流量架構：線上對戰由房主壓縮前 30 名（終局前 60 名）打包於單一 state.json，所有 Guest 僅佔 1 條連線
+      let boardTop = null;
+      let readyCount = 0;
+      if (state.roomMode === "online") {
+        const limit = state.phase === "final" ? 60 : 30;
+        boardTop = sorted.slice(0, limit).map(p => ({
+          id: p.id,
+          name: p.name,
+          eq: Math.round(p.equity),
+          ys: Math.round(p.yearStartEquity || GAME_DATA.config.initialCash),
+          lev: p.leverage || 0,
+          dead: p.isLiquidated ? 1 : 0,
+          rdy: p.readyStep || "",
+          bail: p.bailouts || 0,
+          lp: Math.round(p.longPnl || 0),
+          sp: Math.round(p.shortPnl || 0),
+          cr: Number((p.cashRatio || 0).toFixed(3))
+        }));
+        readyCount = computeOnlineReadyStats().readyCnt;
+        state.readyCount = readyCount;
+        state.totalRoomPlayers = sorted.length;
+      }
+
       return {
+        roomMode: state.roomMode,
+        readSpeed: state.readSpeed,
         phase: state.phase,
         scriptMode: state.scriptMode,
         pace: state.pace,
@@ -6262,9 +6569,19 @@
         roundNum: round ? round.round : 1,
         totalRounds: getTotalRounds(),
         hiddenYear: round ? (round.hiddenYear || 0) : 0,
+        briefingStep: state.briefingStep,
+        candleIdx: state.candleIdx,
+        candleProgress: Number((state.candleProgress || 0).toFixed(3)),
+        triggeredMonths: Array.from(state.triggeredMonths || []),
         openPrice: openP,
         livePrice: Number(state.livePrice.toFixed(2)),
         phaseTimeLeft: Number(Math.max(0, state.phaseTimeLeft).toFixed(1)),
+        stepKey: state.stepKey || "",
+        readyCount,
+        hostId: state.hostId || "",
+        hostEpoch: state.hostEpoch || 1,
+        hostOrder: state.hostOrder || [],
+        hostBeatTs: Date.now(),
         roundStartSeq: state.roundStartSeq,
         candleCloseSeq: state.candleCloseSeq,
         lastClosePrice: state.lastClosePrice,
@@ -6272,8 +6589,11 @@
         resumeSeq: state.resumeSeq,
         resumeExecPrice: state.resumeExecPrice,
         pendingNews: state.pendingNews ? {
+          roleId: state.pendingNews.roleId || "",
           category: state.pendingNews.category,
           industryTag: state.pendingNews.industryTag || "晶片通路",
+          topicLabel: state.pendingNews.topicLabel || "",
+          afterMonth: state.pendingNews.afterMonth || 0,
           title: state.pendingNews.title,
           content: state.pendingNews.content
         } : null,
@@ -6284,10 +6604,11 @@
           const sameN = allN.filter(n => n.isSameIndustry && !n.noEffect);
           const mTop = sameN.some(n => (n.roleId === "media" || n.roleId === "qieyun") && n.weight < -0.7);
           const mBot = sameN.some(n => n.roleId === "media" && n.weight > 0.8);
-          const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => n.topicLabel.replace(/^焦點・/, "")))].slice(0, 2);
+          const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => (n.topicLabel || "").replace(/^焦點・/, "")))].slice(0, 2);
           const evs = (r.intradayEvents || []).filter(e => e.isSameIndustry && !e.noEffect).map(e => ({ m: e.afterMonth, dir: e.weight > 0 ? 1 : -1, t: e.topicLabel }));
           return { r: r.round, hy: r.hiddenYear || 0, pos: r.phasePos || "", tr: r.phaseTrend || "", mTop, mBot, axes, evs };
         }) : null,
+        boardTop,
         totalPlayers: sorted.length,
         ranks,
         updatedAt: Date.now()
@@ -6299,59 +6620,83 @@
         clearTimeout(state.hostSyncTimer);
         state.hostSyncTimer = null;
       }
-      if (state.role !== "host" || !state.roomId) return;
+      if (!isHostAuthority() || !state.roomId) return;
       state.lastNetPushTs = performance.now();
       NetSync.writeRoomState(state.roomId, buildHostRoomStatePayload());
     }
 
-    // 節流推播（非盤中時段有玩家報到、預約或回報結算時，將最新名次打包廣播出去）
+    // 節流推播（非盤中時段有玩家報到、準備、預約或結算時，將最新狀態與名次打包廣播出去）
     function scheduleHostStatePush() {
-      if (state.role !== "host" || !state.roomId || state.hostSyncTimer) return;
+      if (!isHostAuthority() || !state.roomId || state.hostSyncTimer) return;
       state.hostSyncTimer = setTimeout(() => {
         state.hostSyncTimer = null;
-        if (state.role === "host" && state.roomId) {
+        if (isHostAuthority() && state.roomId) {
           pushHostStateNow();
         }
-      }, 500);
+      }, 320);
     }
 
     function syncHostParticipantsFromMap(playersMap) {
       state.hostPlayersMap = playersMap || {};
-      const list = Object.values(state.hostPlayersMap)
-        .filter(p => p && p.id && p.name)
-        .map(p => {
-          const item = {
-            id: p.id,
-            name: p.name,
-            isMe: false,
-            isGhost: false,
-            isAI: false,
-            posId: p.posId || "cash",
-            leverage: Number(p.leverage || 0),
-            entryEquity: Number(p.entryEquity ?? GAME_DATA.config.initialCash),
-            entryPrice: Number(p.entryPrice ?? 100),
-            equity: Number(p.equity ?? GAME_DATA.config.initialCash),
-            yearStartEquity: Number(p.yearStartEquity ?? GAME_DATA.config.initialCash),
-            isLiquidated: Boolean(p.isLiquidated),
-            queuedPosId: p.queuedPosId || null,
-            bailouts: Number(p.bailouts || 0),
-            longPnl: Number(p.longPnl || 0),
-            shortPnl: Number(p.shortPnl || 0),
-            cashRatio: Number(p.cashRatio || 0)
-          };
-          if (state.phase === "intraday" && !item.isLiquidated) {
-            item.equity = calcEquity(item, state.livePrice);
-          }
-          return item;
-        });
+      const localMe = state.role === "online_host" ? getMe() : null;
+      const rawEntries = Object.values(state.hostPlayersMap).filter(p => p && p.id && p.name);
+
+      // 維護有序 hostOrder（依加入時間固定排序，確保房主自動移交具決定性不搶權）
+      if (state.roomMode === "online") {
+        const ordered = [...rawEntries].sort((a, b) => (Number(a.joinedAt || 0) - Number(b.joinedAt || 0)) || String(a.id).localeCompare(String(b.id)));
+        const nextOrder = ordered.map(p => p.id);
+        if (state.myPlayerId && !nextOrder.includes(state.myPlayerId)) {
+          nextOrder.unshift(state.myPlayerId);
+        }
+        state.hostOrder = nextOrder;
+      }
+
+      const list = rawEntries.map(p => {
+        if (localMe && p.id === state.myPlayerId) {
+          return localMe;
+        }
+        const item = {
+          id: p.id,
+          name: p.name,
+          isMe: false,
+          isGhost: false,
+          isAI: false,
+          posId: p.posId || "cash",
+          leverage: Number(p.leverage || 0),
+          entryEquity: Number(p.entryEquity ?? GAME_DATA.config.initialCash),
+          entryPrice: Number(p.entryPrice ?? 100),
+          equity: Number(p.equity ?? GAME_DATA.config.initialCash),
+          yearStartEquity: Number(p.yearStartEquity ?? GAME_DATA.config.initialCash),
+          isLiquidated: Boolean(p.isLiquidated),
+          queuedPosId: p.queuedPosId || null,
+          bailouts: Number(p.bailouts || 0),
+          longPnl: Number(p.longPnl || 0),
+          shortPnl: Number(p.shortPnl || 0),
+          cashRatio: Number(p.cashRatio || 0),
+          readyStep: p.readyStep || "",
+          joinedAt: Number(p.joinedAt || 0)
+        };
+        if (state.phase === "intraday" && !item.isLiquidated) {
+          item.equity = calcEquity(item, state.livePrice);
+        }
+        return item;
+      });
+
+      if (localMe && !list.some(p => p.id === state.myPlayerId)) {
+        list.unshift(localMe);
+      }
       state.participants = list;
 
       if (state.screen === "host-lobby") {
         renderHostLobbyRoster();
         scheduleHostStatePush();
       } else if (state.screen === "game") {
-        updateHostControlPanel();
+        if (state.role === "host") updateHostControlPanel();
         renderLeaderboard();
+        if (state.role === "online_host") {
+          updateOnlineReadyUI();
+          checkOnlineAllReadyAndAdvance();
+        }
         if (state.phase !== "intraday") scheduleHostStatePush();
       } else if (state.screen === "final") {
         renderFinalRankList();
@@ -6364,7 +6709,6 @@
       const base = `${window.location.origin}${window.location.pathname}`;
       const params = new URLSearchParams();
       params.set("room", roomId);
-      // 若使用者透過 UI 設定了 Firebase URL（非寫死在程式碼內），自動帶入網址讓手機掃碼即連
       if (NetSync.isCloud() && NetSync.dbUrl !== normalizeDbUrl(DEFAULT_FIREBASE_DB_URL)) {
         params.set("db", NetSync.dbUrl);
       }
@@ -6387,9 +6731,52 @@
       box.innerHTML = `<div style="color:#0f172a;font-weight:900;font-size:1rem;padding:12px;">請複製下方網址<br>或輸入房號加入</div>`;
     }
 
-    function openHostLobby() {
+    function syncReadSpeedUI() {
+      const cfg = getReadSpeedCfg();
+      document.querySelectorAll(".read-speed-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.readSpeed === state.readSpeed);
+      });
+      const badge = $("host-read-badge");
+      if (badge) badge.textContent = cfg.badge;
+    }
+
+    function syncPaceBadgesUI() {
+      const paceInfo = getTiming();
+      document.querySelectorAll(".pace-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.pace === state.pace);
+      });
+      const badge = $("host-pace-badge");
+      if (badge) badge.textContent = `${paceInfo.name} ${paceInfo.intraSec}s`;
+    }
+
+    function configureHostLobbyUI() {
+      const isOnline = state.roomMode === "online";
+      const isGuest = state.role === "online_guest";
+      $("host-lobby-title").textContent = isOnline
+        ? "⚔️ 線上對戰・等待大廳"
+        : "🖥️ 現場對戰（主持人模式）";
+      $("host-lobby-sub").textContent = isOnline
+        ? (isGuest ? "已加入線上對戰房！等待房主設定完成並開始對戰（全員使用完整終端同步開戰）" : "分享左側房號或網址邀請好友加入，房主本人也會一起下場對戰！")
+        : "請現場來賓掃描左側 QR Code 輸入暱稱報到（手機為極簡下單遙控器）";
+      $("online-read-speed-box").classList.toggle("hidden", !isOnline);
+      $("host-read-badge").classList.toggle("hidden", !isOnline);
+      $("host-settings-wrap").classList.toggle("hidden", isGuest);
+      $("host-start-game-btn").classList.toggle("hidden", isGuest);
+      $("host-start-game-btn").textContent = isOnline ? "🚀 開始線上對戰" : "🚀 開始現場對戰";
+      $("online-guest-wait-pill").classList.toggle("hidden", !isGuest);
+      $("open-demo-phone-btn").classList.toggle("hidden", isGuest);
+      $("host-cloud-btn").classList.toggle("hidden", isGuest);
+      syncScriptModeUI();
+      syncPaceBadgesUI();
+      syncReadSpeedUI();
+    }
+
+    // 開啟現場對戰（主持人模式）或線上對戰房
+    function openHostLobby(mode = "host_live") {
       NetSync.stopAllListeners();
-      state.role = "host";
+      stopHostHeartbeat();
+      state.roomMode = (mode === "online") ? "online" : "host_live";
+      state.role = (state.roomMode === "online") ? "online_host" : "host";
       BGM.setRemoteSilent(false);
       BGM.setTradingIntense(false);
       BGM.play("lobby");
@@ -6402,19 +6789,60 @@
       state.truthRevealed = false;
       state.participants = [];
       state.hostPlayersMap = {};
+      state.stepKey = "";
+      state.hostEpoch = 1;
+      state.hostOrder = [];
+
+      if (state.roomMode === "online") {
+        state.myPlayerId = getOrCreateSessionPlayerId(state.roomId);
+        state.myJoinedAt = Date.now();
+        state.hostId = state.myPlayerId;
+        state.hostOrder = [state.myPlayerId];
+        state.myTimeline = [];
+        state.myTradeCount = 0;
+        state.yearHistory = [];
+        const selfObj = {
+          id: state.myPlayerId,
+          name: state.playerName,
+          pace: state.pace,
+          isMe: true,
+          isGhost: false,
+          isAI: false,
+          posId: "cash",
+          leverage: 0,
+          entryEquity: GAME_DATA.config.initialCash,
+          entryPrice: 100,
+          equity: GAME_DATA.config.initialCash,
+          yearStartEquity: GAME_DATA.config.initialCash,
+          isLiquidated: false,
+          queuedPosId: null,
+          bailouts: 0,
+          realizedLongPnl: 0,
+          realizedShortPnl: 0,
+          readyStep: "",
+          joinedAt: state.myJoinedAt
+        };
+        state.participants = [selfObj];
+      } else {
+        state.myPlayerId = "";
+        state.hostId = "live_host";
+      }
 
       const joinUrl = buildJoinUrl(state.roomId);
-      const paceInfo = getTiming();
       $("host-room-code").textContent = state.roomId;
       $("host-join-url").textContent = joinUrl;
-      $("host-pace-badge").textContent = `${paceInfo.name} ${paceInfo.intraSec}s`;
-      syncScriptModeUI();
       renderQrCode(joinUrl);
+      configureHostLobbyUI();
       NetSync.updateStatusUI();
 
-      NetSync.clearRoomPlayers(state.roomId);
-      pushHostStateNow();
+      NetSync.clearRoomPlayers(state.roomId).then(() => {
+        if (state.roomMode === "online") {
+          pushOnlineSelfSnapshot();
+        }
+        pushHostStateNow();
+      });
       NetSync.subscribePlayers(state.roomId, map => syncHostParticipantsFromMap(map));
+      if (state.roomMode === "online") startHostHeartbeat();
 
       renderHostLobbyRoster();
       showScreen("host-lobby");
@@ -6428,41 +6856,72 @@
         grid.innerHTML = `<span style="color:var(--text-muted);font-size:0.96rem;">等待玩家掃碼加入中...（可點左側「模擬手機」先在瀏覽器實測）</span>`;
         return;
       }
-      grid.innerHTML = state.participants.map(p => `
-        <span class="roster-pill">
-          <span>${esc(p.name)}</span>
-          <button type="button" class="roster-kick" data-kick-id="${esc(p.id)}" title="移除玩家">×</button>
-        </span>
-      `).join("");
+      const canKick = isHostAuthority();
+      grid.innerHTML = state.participants.map(p => {
+        const isHostTag = (state.roomMode === "online" && p.id === state.hostId) ? "👑 " : "";
+        const showKick = canKick && p.id !== state.myPlayerId;
+        return `
+          <span class="roster-pill">
+            <span>${isHostTag}${esc(p.name)}</span>
+            ${showKick ? `<button type="button" class="roster-kick" data-kick-id="${esc(p.id)}" title="移除玩家">×</button>` : ""}
+          </span>
+        `;
+      }).join("");
 
-      grid.querySelectorAll(".roster-kick").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const pid = btn.dataset.kickId;
-          NetSync.removePlayer(state.roomId, pid);
-          showToast("已移除該名玩家");
+      if (canKick) {
+        grid.querySelectorAll(".roster-kick").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pid = btn.dataset.kickId;
+            NetSync.removePlayer(state.roomId, pid);
+            showToast("已移除該名玩家");
+          });
         });
-      });
+      }
     }
 
-    function startHostGame() {
-      state.role = "host";
+    async function startHostGame() {
+      const isOnline = (state.roomMode === "online");
+      state.role = isOnline ? "online_host" : "host";
       BGM.setRemoteSilent(false);
       state.isPractice = false;
       state.practiceStep = 0;
       clearTourSpotlights();
       $("practice-coach-bar").classList.add("hidden");
       state.yearHistory = [];
+      state.myTimeline = [];
+      state.myTradeCount = 0;
       state.roundIdx = 0;
       state.truthRevealed = false;
       state.helpPaused = false;
       state.hostResetArmed = false;
 
-      $("solo-control-box").classList.add("hidden");
-      $("host-control-box").classList.remove("hidden");
-      $("host-live-room-badge").textContent = `房號 ${state.roomId}`;
-      $("rank-sub-label").textContent = "即時戰況";
+      if (isOnline) {
+        $("solo-control-box").classList.remove("hidden");
+        $("host-control-box").classList.add("hidden");
+        $("rank-sub-label").textContent = `線上對戰・房號 ${state.roomId}`;
+        const me = getMe();
+        if (me) {
+          me.posId = "cash"; me.leverage = 0; me.equity = GAME_DATA.config.initialCash;
+          me.entryEquity = GAME_DATA.config.initialCash; me.entryPrice = 100;
+          me.yearStartEquity = GAME_DATA.config.initialCash; me.isLiquidated = false;
+          me.queuedPosId = null; me.bailouts = 0; me.realizedLongPnl = 0; me.realizedShortPnl = 0;
+          me.readyStep = "";
+        }
+        pushOnlineSelfSnapshot();
+      } else {
+        $("solo-control-box").classList.add("hidden");
+        $("host-control-box").classList.remove("hidden");
+        $("host-live-room-badge").textContent = `房號 ${state.roomId}`;
+        $("rank-sub-label").textContent = "即時戰況";
+      }
 
       prepareActiveScript();
+      if (isOnline) {
+        // 線上對戰：開局一次性寫入整局劇本，所有 Guest 只需下載 1 次
+        await NetSync.writeRoomScript(state.roomId, state.activeRounds);
+        startHostHeartbeat();
+      }
+
       showScreen("game");
       openPremarketBriefing(0);
 
@@ -6470,11 +6929,571 @@
       state.lastFrameTs = performance.now();
       state.rafId = requestAnimationFrame(gameLoop);
     }
+
+    // -------------------------------------------------------------------------
+    // 7.1 線上對戰：Guest 加入、星狀同步、準備機制與自動房主移交（Host Migration）
+    // -------------------------------------------------------------------------
+    function updateOnlineReadyUI() {
+      if (!isOnlineRole()) return;
+      const phase = state.phase;
+      if (phase !== "premarket_news" && phase !== "paused_news" && phase !== "settle") return;
+
+      const me = getMe();
+      const isMyReady = Boolean(me && state.stepKey && me.readyStep === state.stepKey);
+      let readyCnt = state.readyCount || 0;
+      let totalCnt = Math.max(1, state.totalRoomPlayers || state.participants.length || 1);
+      if (state.role === "online_host") {
+        const st = computeOnlineReadyStats();
+        readyCnt = st.readyCnt;
+        totalCnt = Math.max(1, st.totalCnt);
+        state.readyCount = readyCnt;
+        state.totalRoomPlayers = totalCnt;
+      } else if (isMyReady && readyCnt === 0) {
+        readyCnt = 1;
+      }
+
+      const secLeft = Math.max(0, Math.ceil(state.phaseTimeLeft || 0));
+      const label = isMyReady
+        ? `✓ 已準備，等待其他玩家（${readyCnt}/${totalCnt}｜剩 ${secLeft}s）`
+        : `✓ 準備（剩 ${secLeft}s｜已準備 ${readyCnt}/${totalCnt} 人）`;
+
+      const targetBtnId = phase === "premarket_news"
+        ? "am-next-btn"
+        : (phase === "paused_news" ? "resume-game-btn" : "to-aftermarket-btn");
+      const btn = $(targetBtnId);
+      if (btn) {
+        btn.textContent = label;
+        btn.disabled = isMyReady;
+        btn.classList.toggle("btn-ready-done", isMyReady);
+      }
+      $("top-timer").textContent = `${Math.max(0, state.phaseTimeLeft || 0).toFixed(1)}s`;
+    }
+
+    function clearReadyButtonStyles() {
+      ["am-next-btn", "resume-game-btn", "to-aftermarket-btn"].forEach(id => {
+        const b = $(id);
+        if (b) {
+          b.disabled = false;
+          b.classList.remove("btn-ready-done");
+        }
+      });
+    }
+
+    function markOnlineSelfReady() {
+      if (!isOnlineRole() || !state.stepKey) return;
+      const me = getMe();
+      if (!me || me.readyStep === state.stepKey) return;
+      me.readyStep = state.stepKey;
+      pushOnlineSelfSnapshot();
+      updateOnlineReadyUI();
+      if (state.role === "online_host") {
+        if (!checkOnlineAllReadyAndAdvance()) {
+          pushHostStateNow();
+        }
+      }
+    }
+
+    function checkOnlineAllReadyAndAdvance() {
+      if (state.role !== "online_host" || !state.stepKey) return false;
+      if (state.phase !== "premarket_news" && state.phase !== "paused_news" && state.phase !== "settle") return false;
+      const { readyCnt, totalCnt } = computeOnlineReadyStats();
+      state.readyCount = readyCnt;
+      state.totalRoomPlayers = totalCnt;
+      if (totalCnt > 0 && readyCnt >= totalCnt) {
+        advanceOnlineStep();
+        return true;
+      }
+      return false;
+    }
+
+    function advanceOnlineStep() {
+      if (state.role !== "online_host") return;
+      const prevPhase = state.phase;
+      state.stepKey = "";
+      clearReadyButtonStyles();
+      if (prevPhase === "premarket_news") {
+        const round = getCurrentRound();
+        const spots = (round && round.preMarketSpotlights) ? round.preMarketSpotlights : [];
+        if (state.briefingStep < spots.length) {
+          state.briefingStep++;
+          renderPremarketBriefingStep();
+        } else {
+          startRound(state.roundIdx);
+        }
+      } else if (prevPhase === "paused_news") {
+        resumeFromNews();
+      } else if (prevPhase === "settle") {
+        proceedAfterSettle();
+      }
+    }
+
+    async function joinRoomAsOnlineGuest(roomId, playerName, existingSnap = null) {
+      NetSync.stopAllListeners();
+      stopHostHeartbeat();
+      state.role = "online_guest";
+      state.roomMode = "online";
+      state.roomId = roomId;
+      state.playerName = playerName;
+      state.myPlayerId = getOrCreateSessionPlayerId(roomId);
+      state.myJoinedAt = existingSnap && existingSnap.joinedAt ? Number(existingSnap.joinedAt) : Date.now();
+      state.isPractice = false;
+      state.practiceStep = 0;
+      state.helpPaused = false;
+      state.truthRevealed = false;
+      state.cdRemainingMs = 0;
+      state.guestLastHostContactMs = performance.now();
+      state.guestLastBeatSeen = 0;
+      state.guestLastRoundStartSeq = 0;
+      state.guestLastCandleCloseSeq = 0;
+      state.guestLastResumeSeq = 0;
+      state.guestScriptLoadedRoom = "";
+      state.guestScriptFetching = false;
+      state.guestLatestRoomState = null;
+      state.guestSavedGhost = false;
+      state.guestMigrating = false;
+      state.myTimeline = [];
+      state.myTradeCount = 0;
+      state.yearHistory = [];
+
+      BGM.setRemoteSilent(false);
+      BGM.unlock({ playCurrent: false });
+      BGM.play("lobby");
+
+      const selfObj = {
+        id: state.myPlayerId,
+        name: playerName,
+        pace: state.pace,
+        isMe: true,
+        isGhost: false,
+        isAI: false,
+        posId: (existingSnap && existingSnap.posId) || "cash",
+        leverage: Number((existingSnap && existingSnap.leverage) || 0),
+        entryEquity: Number((existingSnap && existingSnap.entryEquity) ?? GAME_DATA.config.initialCash),
+        entryPrice: Number((existingSnap && existingSnap.entryPrice) ?? 100),
+        equity: Number((existingSnap && existingSnap.equity) ?? GAME_DATA.config.initialCash),
+        yearStartEquity: Number((existingSnap && existingSnap.yearStartEquity) ?? GAME_DATA.config.initialCash),
+        isLiquidated: Boolean(existingSnap && existingSnap.isLiquidated),
+        queuedPosId: (existingSnap && existingSnap.queuedPosId) || null,
+        bailouts: Number((existingSnap && existingSnap.bailouts) || 0),
+        realizedLongPnl: Number((existingSnap && existingSnap.longPnl) || 0),
+        realizedShortPnl: Number((existingSnap && existingSnap.shortPnl) || 0),
+        readyStep: (existingSnap && existingSnap.readyStep) || "",
+        joinedAt: state.myJoinedAt
+      };
+      state.participants = [selfObj];
+
+      const joinUrl = buildJoinUrl(roomId);
+      $("host-room-code").textContent = roomId;
+      $("host-join-url").textContent = joinUrl;
+      renderQrCode(joinUrl);
+      configureHostLobbyUI();
+      NetSync.updateStatusUI();
+      renderHostLobbyRoster();
+      showScreen("host-lobby");
+
+      pushOnlineSelfSnapshot();
+      NetSync.subscribeRoomState(roomId, rs => applyOnlineGuestRoomState(rs));
+
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      state.lastFrameTs = performance.now();
+      state.rafId = requestAnimationFrame(gameLoop);
+      showToast(`⚔️ 已加入線上對戰房 ${roomId}！`);
+    }
+
+    function rebuildGuestParticipants(boardTop) {
+      const me = getMe();
+      if (!Array.isArray(boardTop) || boardTop.length === 0) return;
+      const list = boardTop.map(row => {
+        if (me && row.id === state.myPlayerId) {
+          return me;
+        }
+        return {
+          id: row.id,
+          name: row.name,
+          isMe: false,
+          isGhost: false,
+          isAI: false,
+          posId: row.lev > 0 ? `long_${row.lev}x` : (row.lev < 0 ? `short_${Math.abs(row.lev)}x` : "cash"),
+          leverage: Number(row.lev || 0),
+          equity: Number(row.eq ?? GAME_DATA.config.initialCash),
+          yearStartEquity: Number(row.ys ?? GAME_DATA.config.initialCash),
+          isLiquidated: Boolean(row.dead),
+          readyStep: row.rdy || "",
+          bailouts: Number(row.bail || 0),
+          longPnl: Number(row.lp || 0),
+          shortPnl: Number(row.sp || 0),
+          cashRatio: Number(row.cr || 0)
+        };
+      });
+      if (me && !list.some(p => p.id === state.myPlayerId)) {
+        list.push(me);
+      }
+      state.participants = list;
+    }
+
+    async function ensureGuestScriptLoaded(roomId) {
+      if (state.guestScriptLoadedRoom === roomId && state.activeRounds.length > 0) return true;
+      if (state.guestScriptFetching) return false;
+      state.guestScriptFetching = true;
+      const rounds = await NetSync.fetchRoomScript(roomId);
+      state.guestScriptFetching = false;
+      if (Array.isArray(rounds) && rounds.length > 0) {
+        state.activeRounds = rounds;
+        state.guestScriptLoadedRoom = roomId;
+        if (state.guestLatestRoomState) {
+          applyOnlineGuestRoomState(state.guestLatestRoomState);
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function applyOnlineGuestRoomState(rs) {
+      if (state.role !== "online_guest" || !rs || !rs.phase) return;
+      state.guestLatestRoomState = rs;
+
+      // 偵測房主是否活躍或已發生自動移交
+      const beatVal = Number(rs.hostBeatTs || rs.updatedAt || 0);
+      const prevHostId = state.hostId;
+      const prevEpoch = state.hostEpoch || 0;
+      if (beatVal !== state.guestLastBeatSeen || (rs.hostEpoch || 0) > prevEpoch) {
+        state.guestLastBeatSeen = beatVal;
+        state.guestLastHostContactMs = performance.now();
+      }
+      if (rs.hostEpoch && rs.hostEpoch > prevEpoch && prevEpoch > 0 && rs.hostId && rs.hostId !== prevHostId) {
+        const newHost = (rs.boardTop || []).find(p => p.id === rs.hostId);
+        showToast(`🔄 房主已自動移交給「${newHost ? newHost.name : "新房主"}」，對戰無縫繼續！`, 3000);
+      }
+
+      if (rs.scriptMode) state.scriptMode = rs.scriptMode;
+      if (rs.pace) state.pace = rs.pace;
+      if (rs.readSpeed) state.readSpeed = rs.readSpeed;
+      if (rs.hostId) state.hostId = rs.hostId;
+      if (rs.hostEpoch) state.hostEpoch = rs.hostEpoch;
+      if (Array.isArray(rs.hostOrder)) state.hostOrder = rs.hostOrder;
+      state.readyCount = Number(rs.readyCount || 0);
+      state.totalRoomPlayers = Number(rs.totalPlayers || (rs.boardTop ? rs.boardTop.length : 1));
+      state.stepKey = rs.stepKey || "";
+
+      rebuildGuestParticipants(rs.boardTop);
+
+      // 等待大廳同步
+      if (rs.phase === "lobby") {
+        state.phase = "lobby";
+        configureHostLobbyUI();
+        renderHostLobbyRoster();
+        if (state.screen !== "host-lobby") showScreen("host-lobby");
+        return;
+      }
+
+      // 開局後先一次性載入整局 script.json
+      if (state.guestScriptLoadedRoom !== state.roomId || state.activeRounds.length === 0) {
+        ensureGuestScriptLoaded(state.roomId);
+        return;
+      }
+
+      const me = getMe();
+      let dirtySelf = false;
+      const prevPhase = state.phase;
+      const prevRoundIdx = state.roundIdx;
+      const prevBriefStep = state.briefingStep;
+      const prevCandleIdx = state.candleIdx;
+
+      state.roundIdx = Number(rs.roundIdx || 0);
+      state.briefingStep = Number(rs.briefingStep || 0);
+      state.phaseTimeLeft = Number(rs.phaseTimeLeft || 0);
+      state.triggeredMonths = new Set(rs.triggeredMonths || []);
+      state.pendingNews = rs.pendingNews || null;
+      const round = getCurrentRound();
+
+      // 1. 新回合盤前初始化（含斷頭 20 萬紓困金）
+      if (rs.roundStartSeq && rs.roundStartSeq > state.guestLastRoundStartSeq) {
+        state.guestLastRoundStartSeq = rs.roundStartSeq;
+        state.roundStartSeq = rs.roundStartSeq;
+        state.cdRemainingMs = 0;
+        updateCooldownUI();
+        if (me) {
+          if (state.roundIdx > 0 && me.isLiquidated) {
+            me.isLiquidated = false;
+            me.equity = GAME_DATA.config.bailoutCash;
+            me.entryEquity = GAME_DATA.config.bailoutCash;
+            me.entryPrice = rs.openPrice;
+            me.posId = "cash";
+            me.leverage = 0;
+            me.bailouts++;
+            showToast("💰 已領取 20 萬紓困金復活！");
+          } else {
+            me.equity = calcEquity(me, rs.openPrice);
+          }
+          me.yearStartEquity = Math.max(1, me.equity);
+          me.queuedPosId = null;
+          dirtySelf = true;
+        }
+      }
+
+      // 2. 盤中新聞恢復瞬間：統一以收盤價成交預約單
+      if (rs.resumeSeq && rs.resumeSeq > state.guestLastResumeSeq) {
+        state.guestLastResumeSeq = rs.resumeSeq;
+        state.resumeSeq = rs.resumeSeq;
+        if (me && !me.isLiquidated && me.queuedPosId) {
+          setParticipantPosition(me, me.queuedPosId, rs.resumeExecPrice, true);
+          dirtySelf = true;
+        }
+      }
+
+      // 3. 單根月 K 棒收盤結算
+      if (rs.candleCloseSeq && rs.candleCloseSeq > state.guestLastCandleCloseSeq) {
+        state.guestLastCandleCloseSeq = rs.candleCloseSeq;
+        state.candleCloseSeq = rs.candleCloseSeq;
+        state.lastClosePrice = rs.lastClosePrice;
+        state.lastClosedCandle = rs.lastClosedCandle;
+        if (me && !me.isLiquidated) {
+          const eq = calcEquity(me, rs.lastClosePrice);
+          if (eq <= 0) {
+            liquidateParticipant(me);
+            showToast("💥 資產歸零已斷頭！下回合盤前將發紓困金");
+          } else {
+            me.equity = eq;
+          }
+        }
+        const gIdx = state.roundIdx * 12 + rs.lastClosedCandle;
+        if (me && gIdx >= 0 && gIdx < getTotalRounds() * 12) {
+          state.myTimeline[gIdx] = {
+            eq: Math.round(me.equity),
+            lev: me.leverage,
+            dead: me.isLiquidated ? 1 : 0
+          };
+        }
+        if (rs.lastClosedCandle === 11 && round && me) {
+          const roundNum = round.round;
+          if (!state.yearHistory.some(y => y.round === roundNum)) {
+            const mamaRoi = (round.candles[11].c - round.candles[0].o) / round.candles[0].o;
+            const myRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / Math.max(1, me.yearStartEquity);
+            state.yearHistory.push({
+              round: roundNum,
+              hiddenYear: round.hiddenYear || 0,
+              mamaRoi,
+              myRoi,
+              endEquity: me.equity,
+              liquidated: me.isLiquidated
+            });
+          }
+        }
+        dirtySelf = true;
+      }
+
+      // 進入終局畫面
+      if (rs.phase === "final") {
+        if (rs.truthRevealed && !state.truthRevealed) {
+          state.truthRevealed = true;
+          $("reveal-truth-btn").classList.add("hidden");
+          if (state.scriptMode === "classic") $("toggle-truth-btn").classList.remove("hidden");
+        }
+        if (state.phase !== "final") {
+          enterFinalScreen();
+          if (state.truthRevealed) {
+            $("reveal-truth-btn").classList.add("hidden");
+            if (state.scriptMode === "classic") $("toggle-truth-btn").classList.remove("hidden");
+            renderFinalTablesAndCharts();
+          }
+        } else {
+          renderFinalRankList();
+          renderFinalTablesAndCharts();
+        }
+        if (dirtySelf) pushOnlineSelfSnapshot();
+        return;
+      }
+
+      // 確保切到主交易畫面（與單人挑戰完全相同的完整面板！）
+      if (state.screen !== "game") {
+        $("solo-control-box").classList.remove("hidden");
+        $("host-control-box").classList.add("hidden");
+        $("practice-coach-bar").classList.add("hidden");
+        $("rank-sub-label").textContent = `線上對戰・房號 ${state.roomId}`;
+        showScreen("game");
+      }
+
+      // 同步即時價與當根 K 線
+      state.candleIdx = Number(rs.candleIdx || 0);
+      state.candleProgress = Number(rs.candleProgress || 0);
+      state.livePrice = Number(rs.livePrice ?? (round ? round.candles[state.candleIdx].o : 100));
+      if (round && round.candles[state.candleIdx]) {
+        const curC = round.candles[state.candleIdx];
+        if (prevCandleIdx !== state.candleIdx || prevRoundIdx !== state.roundIdx || prevPhase !== "intraday") {
+          state.liveHigh = Math.max(curC.o, state.livePrice);
+          state.liveLow = Math.min(curC.o, state.livePrice);
+        } else {
+          state.liveHigh = Math.max(state.liveHigh, state.livePrice);
+          state.liveLow = Math.min(state.liveLow, state.livePrice);
+        }
+      }
+
+      if (rs.phase === "intraday" && me && !me.isLiquidated) {
+        me.equity = calcEquity(me, state.livePrice);
+      }
+
+      // 階段畫面切換
+      const phaseChanged = (prevPhase !== rs.phase) || (prevRoundIdx !== state.roundIdx) || (rs.phase === "premarket_news" && prevBriefStep !== state.briefingStep);
+      state.phase = rs.phase;
+
+      if (phaseChanged) {
+        clearReadyButtonStyles();
+        if (rs.phase === "premarket_news" && round) {
+          state.yMinSmooth = null;
+          state.yMaxSmooth = null;
+          $("top-round-badge").textContent = `第 ${round.round} 年`;
+          $("chart-month-label").textContent = `第 ${round.round} 年 盤前情報`;
+          hideAllOverlays();
+          $("overlay-aftermarket").classList.remove("hidden");
+          BGM.setTradingIntense(false);
+          BGM.play("lobby", { fadeInMs: 1400, fadeOutMs: 1000 });
+          renderPremarketBriefingStep();
+          syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
+        } else if (rs.phase === "premarket" && round) {
+          state.yMinSmooth = null;
+          state.yMaxSmooth = null;
+          hideAllOverlays();
+          $("overlay-premarket").classList.remove("hidden");
+          $("pre-round-label").textContent = `第 ${round.round} 年 盤前`;
+          $("top-round-badge").textContent = `第 ${round.round} 年`;
+          $("chart-month-label").textContent = "盤前準備";
+          const banner = $("pre-bailout-banner");
+          if (me && state.roundIdx > 0 && me.yearStartEquity === GAME_DATA.config.bailoutCash && me.bailouts > 0) {
+            banner.textContent = "💰 已領 20 萬紓困金，重設空手再出發！";
+            banner.classList.remove("hidden");
+          } else {
+            banner.classList.add("hidden");
+          }
+          BGM.setTradingIntense(false);
+          BGM.play("trading", { restart: true, fadeInMs: BGM_CONFIG.premarketFadeInMs, fadeOutMs: 1000 });
+          syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
+        } else if (rs.phase === "intraday" && round) {
+          hideAllOverlays();
+          $("top-round-badge").textContent = `第 ${round.round} 年`;
+          $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+          BGM.setTradingIntense(state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec);
+          BGM.play("trading", { restart: false, fadeInMs: 1000 });
+          syncMobilePhaseLayout({ resetFold: true, scrollTop: false });
+        } else if (rs.phase === "paused_news" && rs.pendingNews) {
+          state.cdRemainingMs = 0;
+          updateCooldownUI();
+          hideAllOverlays();
+          $("overlay-intraday-news").classList.remove("hidden");
+          const ev = rs.pendingNews;
+          const rStyle = (ev.roleId && NEWS_ROLES[ev.roleId]) ? NEWS_ROLES[ev.roleId] : null;
+          const inCard = $("in-news-card");
+          const inCat = $("in-news-cat");
+          if (rStyle) {
+            inCard.style.borderColor = rStyle.color;
+            inCat.style.background = rStyle.bg;
+            inCat.style.color = rStyle.text;
+            inCat.style.borderColor = rStyle.color;
+          }
+          inCat.textContent = ev.category || "盤中快報";
+          $("in-news-ind").textContent = `產業：${ev.industryTag || "晶片通路"}`;
+          $("in-news-topic").textContent = ev.topicLabel || "盤中快報";
+          $("in-news-title").textContent = ev.title;
+          $("in-news-body").textContent = ev.content;
+          $("in-reserve-hint").innerHTML = (me && me.isLiquidated)
+            ? "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。"
+            : "💡 把握倒數先點操盤區<strong>預約下單</strong>，全員準備或時間到即刻成交！";
+          BGM.setTradingIntense(false);
+          BGM.play("lobby", { fadeInMs: 1200, fadeOutMs: 900 });
+          syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
+        } else if (rs.phase === "settle" && round && me) {
+          hideAllOverlays();
+          $("overlay-settle").classList.remove("hidden");
+          const openP = round.candles[0].o;
+          const closeP = round.candles[11].c;
+          const mamaRoi = (closeP - openP) / openP;
+          const myRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / Math.max(1, me.yearStartEquity);
+          $("settle-round-title").textContent = `第 ${round.round} 年 結算`;
+          $("settle-my-roi").textContent = fmtPct(myRoi);
+          $("settle-my-roi").className = `settle-val tabular ${myRoi > 0 ? "c-up" : myRoi < 0 ? "c-down" : "c-flat"}`;
+          $("settle-mama-roi").textContent = fmtPct(mamaRoi);
+          $("settle-mama-roi").className = `settle-val tabular ${mamaRoi > 0 ? "c-up" : mamaRoi < 0 ? "c-down" : "c-flat"}`;
+          const badge = $("settle-verdict-badge");
+          if (me.isLiquidated) {
+            badge.textContent = "本年斷頭 💥"; badge.className = "pct-pill bg-down";
+            $("settle-summary-text").textContent = round.round < getTotalRounds() ? "下回合盤前將發放 20 萬紓困金！" : "對決結束，準備揭曉總結算！";
+          } else if (myRoi >= mamaRoi) {
+            badge.textContent = "跑贏大盤 🏆"; badge.className = "pct-pill bg-up";
+            $("settle-summary-text").textContent = `年底資產 ${fmtMoney(me.equity)} 元`;
+          } else {
+            badge.textContent = "跑輸大盤"; badge.className = "pct-pill bg-flat";
+            $("settle-summary-text").textContent = `年底資產 ${fmtMoney(me.equity)} 元`;
+          }
+          BGM.setTradingIntense(false);
+          BGM.play("lobby", { fadeInMs: 1400, fadeOutMs: 1000 });
+          syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
+        }
+      }
+
+      if (rs.phase === "premarket") {
+        $("pre-count-num").textContent = Math.max(1, Math.ceil(state.phaseTimeLeft));
+        $("top-timer").textContent = `${Math.max(0, state.phaseTimeLeft).toFixed(1)}s`;
+      } else if (rs.phase === "intraday") {
+        $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
+        $("top-timer").textContent = `${Math.max(0, state.phaseTimeLeft).toFixed(1)}s`;
+      } else {
+        updateOnlineReadyUI();
+      }
+
+      if (dirtySelf) pushOnlineSelfSnapshot();
+      updateHUD();
+      updateOrderUI();
+      renderLeaderboard();
+      drawKlineChart();
+    }
+
+    // 自動房主移交：當 Guest 連續 6 秒未收到原房主心跳且輪到自己順位，無縫晉升為新房主！
+    function promoteGuestToOnlineHost() {
+      if (state.role !== "online_guest" || state.guestMigrating) return;
+      state.guestMigrating = true;
+      NetSync.stopAllListeners();
+
+      state.role = "online_host";
+      state.hostEpoch = (state.hostEpoch || 1) + 1;
+      state.hostId = state.myPlayerId;
+      state.guestMigrating = false;
+
+      // 若當下正在盤中，重建當前 K 棒路徑並延續原本進度
+      const round = getCurrentRound();
+      if (state.phase === "intraday" && round && round.candles[state.candleIdx]) {
+        state.tickPath = buildCandleTickPath(round.candles[state.candleIdx]);
+      }
+
+      NetSync.subscribePlayers(state.roomId, map => syncHostParticipantsFromMap(map));
+      startHostHeartbeat();
+      pushOnlineSelfSnapshot();
+      pushHostStateNow();
+      showToast("🔄 原房主暫無回應，已自動由你接管主持！", 3200);
+    }
+
+    // 防雙房主衝突（Split-Brain）：若原房主自背景切回發現已有更新任期的房主，自動降級為 Guest
+    function demoteOnlineHostToGuest(remoteState) {
+      if (state.role !== "online_host") return;
+      NetSync.stopAllListeners();
+      stopHostHeartbeat();
+      state.role = "online_guest";
+      state.guestLastHostContactMs = performance.now();
+      state.guestScriptLoadedRoom = state.roomId;
+      state.guestLastRoundStartSeq = state.roundStartSeq;
+      state.guestLastCandleCloseSeq = state.candleCloseSeq;
+      state.guestLastResumeSeq = state.resumeSeq;
+      NetSync.subscribeRoomState(state.roomId, rs => applyOnlineGuestRoomState(rs));
+      applyOnlineGuestRoomState(remoteState);
+      showToast("🔄 房間已自動移交給新房主，已無縫切回同步模式！", 3000);
+    }
+
     function initNewGame(withPractice = false) {
       NetSync.stopAllListeners();
+      stopHostHeartbeat();
       state.role = "solo";
+      state.roomMode = "host_live";
       BGM.setRemoteSilent(false);
       state.roomId = "";
+      state.myPlayerId = "";
       state.isPractice = Boolean(withPractice);
       state.practiceStep = 0;
       clearTourSpotlights();
@@ -6487,7 +7506,6 @@
       const ghosts = GhostStore.pickOpponents(9, state.scriptMode);
       const participants = [];
 
-      // index 0：玩家本人
       participants.push({
         id: "me",
         name: state.playerName,
@@ -6508,7 +7526,6 @@
         realizedShortPnl: 0
       });
 
-      // 加入歷屆真人幽靈對手
       ghosts.forEach((g, idx) => {
         participants.push({
           id: `ghost_${idx}`,
@@ -6530,7 +7547,6 @@
         });
       });
 
-      // 不足 9 位對手時由內建 AI 補滿
       const needAI = Math.max(0, 9 - ghosts.length);
       for (let i = 0; i < needAI; i++) {
         const tmpl = AI_ROSTER[i];
@@ -6629,45 +7645,52 @@
 
       if (step === 1) {
         state.phase = "practice_tour";
-        pill.textContent = "UI 導覽 1/5";
-        txt.textContent = "最上方是「即時報價列」：顯示 mama 股價、本年漲跌幅、剩餘倒數秒數，以及隨時可暫停查閱的「? 玩法」。";
+        pill.textContent = "UI 導覽 1/6";
+        txt.textContent = "最上方是「即時報價列」：顯示 mama 股價、本年漲跌幅、剩餘倒數秒數，以及隨時可查閱的「? 玩法」。";
         nextBtn.textContent = "下一步：看 K 線圖 →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight(".top-bar");
       } else if (step === 2) {
         state.phase = "practice_tour";
-        pill.textContent = "UI 導覽 2/5";
+        pill.textContent = "UI 導覽 2/6";
         txt.textContent = "金色高亮區是「月 K 線圖」：每年共有 12 根 K 棒，採台股「紅漲綠跌」，盤中會隨即時走勢推出最高與最低引線。";
         nextBtn.textContent = "下一步：看資產與排行 →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight(".chart-section");
       } else if (step === 3) {
         state.phase = "practice_tour";
-        pill.textContent = "UI 導覽 3/5";
-        txt.textContent = "金色高亮區是「操盤與排行面板」：上方顯示你的總資產（起始 100 萬）、目前部位與本年損益；下方則是即時排行榜，名次隨時變動！";
-        nextBtn.textContent = "開始實作：試試下單 →";
+        pill.textContent = "UI 導覽 3/6";
+        txt.textContent = "金色高亮區是「操盤與排行面板」：上方顯示總資產（起始 100 萬）、目前部位與本年損益；下方則是即時排行榜，名次隨時變動！";
+        nextBtn.textContent = "下一步：何時能點下單？ →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight(".right-panel");
       } else if (step === 4) {
+        state.phase = "practice_tour";
+        pill.textContent = "下單時機 4/6";
+        txt.textContent = "⏰ 可點下單的 3 個時機：①「盤前倒數」先卡位開盤倉、②「盤中交易中」隨時換倉（每次冷卻 1 秒）、③「盤中新聞暫停」可先按鍵預約！看早報、收盤結算或已斷頭時按鈕會自動變灰鎖定。";
+        nextBtn.textContent = "開始實作：試試下單 →";
+        nextBtn.classList.remove("hidden");
+        applyTourSpotlight("#solo-control-box");
+      } else if (step === 5) {
         state.phase = "practice_wait_long";
-        pill.textContent = "實作練習 4/5";
+        pill.textContent = "實作練習 5/6";
         txt.textContent = "看漲時請按紅色「做多」（1X/2X/5X 倍數越高盈虧越大）。👉 請點擊金色高亮區任一紅色「做多」按鈕開倉！";
         nextBtn.classList.add("hidden");
         applyTourSpotlight("#order-grid");
         document.querySelectorAll('#order-grid .order-btn[data-pos^="long_"]').forEach(b => b.classList.add("guide-pulse-btn"));
-      } else if (step === 5) {
+      } else if (step === 6) {
         pill.textContent = "行情觀察中";
         txt.textContent = "📈 下單成功！股價正在上漲，注意操盤區的總資產增加，以及按鈕下方 1 秒換倉冷卻條。";
         nextBtn.classList.add("hidden");
         clearTourSpotlights();
-      } else if (step === 6) {
-        pill.textContent = "實作練習 5/5";
+      } else if (step === 7) {
+        pill.textContent = "實作練習 6/6";
         txt.textContent = "⚠️ 遇到突發利空畫面自動暫停！👉 請先點金色高亮區的綠色「做空」或灰色「空手」預約下單，再按快報卡的繼續！";
         nextBtn.classList.add("hidden");
         applyTourSpotlight("#order-grid");
         document.querySelectorAll('#order-grid .order-btn[data-pos^="short_"], #order-grid .order-btn[data-pos="cash"]')
           .forEach(b => b.classList.add("guide-pulse-btn"));
-      } else if (step === 7) {
+      } else if (step === 8) {
         pill.textContent = "結果觀察中";
         txt.textContent = "📉 預約單已瞬間成交！做空能在下跌時反賺、空手則穩健避險。走完這 3 根即完成新手教學！";
         nextBtn.classList.add("hidden");
@@ -6689,7 +7712,7 @@
       $("chart-month-label").textContent = "練習 1 / 6";
       BGM.setTradingIntense(false);
       BGM.play("trading", { restart: false });
-      setPracticeStep(5);
+      setPracticeStep(8);
     }
 
     function finishPracticeRound() {
@@ -6700,7 +7723,7 @@
       const myRoi = me.isLiquidated ? -1 : (me.equity - me.yearStartEquity) / me.yearStartEquity;
 
       state.phase = "practice_done";
-      state.practiceStep = 8;
+      state.practiceStep = 9;
       state.cdRemainingMs = 0;
       updateCooldownUI();
       clearTourSpotlights();
@@ -6878,6 +7901,17 @@
           : `進入第 ${round.round} 年盤前倒數 →`;
       }
 
+      if (state.role === "online_host") {
+        const readCfg = getReadSpeedCfg();
+        state.phaseTimeLeft = (step === 0) ? readCfg.boardSec : readCfg.spotSec;
+        state.stepKey = `r${state.roundIdx}_pre${step}`;
+        clearReadyButtonStyles();
+        updateOnlineReadyUI();
+      } else if (state.role === "online_guest") {
+        clearReadyButtonStyles();
+        updateOnlineReadyUI();
+      }
+
       if (amCard) amCard.scrollTop = 0;
       if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: "auto" });
       pushHostStateNow();
@@ -6905,10 +7939,33 @@
       let bailCount = 0;
       let meBailed = false;
 
+      state.stepKey = "";
+      clearReadyButtonStyles();
       if (state.role === "host") {
-        // 主持人模式：遞增 roundStartSeq，由各玩家手機自動執行紓困與留倉初始化
+        // 現場對戰（主持人模式）：遞增 roundStartSeq，由各玩家手機自動執行紓困與留倉初始化
         state.roundStartSeq++;
         bailCount = state.participants.filter(p => rIdx > 0 && p.isLiquidated).length;
+      } else if (state.role === "online_host") {
+        state.roundStartSeq++;
+        const me = getMe();
+        if (me) {
+          if (rIdx > 0 && me.isLiquidated) {
+            me.isLiquidated = false;
+            me.equity = GAME_DATA.config.bailoutCash;
+            me.entryEquity = GAME_DATA.config.bailoutCash;
+            me.entryPrice = openPrice;
+            me.posId = "cash";
+            me.leverage = 0;
+            me.bailouts++;
+            meBailed = true;
+          } else {
+            me.equity = calcEquity(me, openPrice);
+          }
+          me.yearStartEquity = Math.max(1, me.equity);
+          me.queuedPosId = null;
+          pushOnlineSelfSnapshot();
+        }
+        bailCount = state.participants.filter(p => rIdx > 0 && p.isLiquidated).length + (meBailed ? 1 : 0);
       } else {
         state.participants.forEach(p => {
           if (p.isGhost) {
@@ -7055,7 +8112,17 @@
         resumeBtn.disabled = true;
         resumeBtn.textContent = "請先點操盤區「做空」或「空手」預約下單";
         setPracticeStep(6);
+      } else if (state.role === "online_host") {
+        const readCfg = getReadSpeedCfg();
+        state.phaseTimeLeft = readCfg.intraNewsSec;
+        state.stepKey = `r${state.roundIdx}_intra${ev.afterMonth}`;
+        clearReadyButtonStyles();
+        hint.innerHTML = (me && me.isLiquidated)
+          ? "💥 本年已斷頭，下回合盤前將領取 <strong>20 萬紓困金</strong>。"
+          : "💡 把握倒數先點操盤區<strong>預約下單</strong>，全員準備或時間到即刻成交！";
+        updateOnlineReadyUI();
       } else {
+        clearReadyButtonStyles();
         resumeBtn.disabled = false;
         resumeBtn.textContent = "▶ 繼續遊戲";
         if (state.role === "host") {
@@ -7085,9 +8152,19 @@
       const round = getCurrentRound();
       const prevClose = round.candles[state.candleIdx].c;
 
+      state.stepKey = "";
+      clearReadyButtonStyles();
       if (state.role === "host") {
         state.resumeSeq++;
         state.resumeExecPrice = prevClose;
+      } else if (state.role === "online_host") {
+        state.resumeSeq++;
+        state.resumeExecPrice = prevClose;
+        const me = getMe();
+        if (me && !me.isLiquidated && me.queuedPosId) {
+          setParticipantPosition(me, me.queuedPosId, prevClose, true);
+          pushOnlineSelfSnapshot();
+        }
       } else {
         // 在恢復瞬間將所有預約單以前一根收盤價（＝下一根開盤價）成交
         state.participants.forEach(p => {
@@ -7141,11 +8218,10 @@
         return;
       }
 
-      if (state.role === "host") {
+      if (state.role === "host" || state.role === "online_host") {
         state.candleCloseSeq++;
         state.lastClosePrice = closePrice;
         state.lastClosedCandle = cIdx;
-        // 同步先在本機更新顯示值，各手機收到 candleCloseSeq 後會回報最終精確結算
         state.participants.forEach(p => {
           if (!p.isLiquidated) {
             const eq = calcEquity(p, closePrice);
@@ -7153,6 +8229,17 @@
             else p.equity = eq;
           }
         });
+        if (state.role === "online_host") {
+          const me = getMe();
+          if (me) {
+            state.myTimeline[globalIdx] = {
+              eq: Math.round(me.equity),
+              lev: me.leverage,
+              dead: me.isLiquidated ? 1 : 0
+            };
+            pushOnlineSelfSnapshot();
+          }
+        }
         pushHostStateNow();
         return;
       }
@@ -7285,7 +8372,15 @@
         toAmBtn.textContent = `查看第 ${round.round + 1} 年盤前早報 →`;
       }
 
-      $("top-timer").textContent = "收盤";
+      if (state.role === "online_host") {
+        const readCfg = getReadSpeedCfg();
+        state.phaseTimeLeft = readCfg.settleSec;
+        state.stepKey = `r${state.roundIdx}_settle`;
+        clearReadyButtonStyles();
+        updateOnlineReadyUI();
+      } else {
+        $("top-timer").textContent = "收盤";
+      }
       BGM.setTradingIntense(false);
       BGM.play("lobby", { fadeInMs: 1800, fadeOutMs: 1300 });
       syncMobilePhaseLayout({ resetFold: true, scrollTop: true });
@@ -7312,6 +8407,16 @@
         const tot = (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
         let tagHtml = "";
         if (state.role === "host") {
+          const pEnding = getEndingResult({
+            equity: p.equity,
+            isLiquidated: p.isLiquidated,
+            isFirstPlace: rank === 1 && !p.isLiquidated && p.equity > 0,
+            longPnl: p.longPnl || 0,
+            shortPnl: p.shortPnl || 0,
+            cashRatio: p.cashRatio || 0
+          });
+          tagHtml = `<span class="npc-tag tag-real">${pEnding.ending.icon} ${esc(pEnding.ending.title)}</span>`;
+        } else if (isOnlineRole()) {
           const pEnding = getEndingResult({
             equity: p.equity,
             isLiquidated: p.isLiquidated,
@@ -7389,6 +8494,11 @@
         $("final-total-roi").textContent = `總報酬 ${fmtPct(totalRoi)}`;
         $("final-total-roi").className = `pct-pill tabular ${totalRoi > 0 ? "bg-up" : totalRoi < 0 ? "bg-down" : "bg-flat"}`;
         $("final-bailout-stat").textContent = `${paceInfo.name}（${paceInfo.intraSec}s）・跑贏 ${beatCount}/${totalRounds} 年・紓困 ${me.bailouts} 次`;
+        if (state.role === "online_host") {
+          stopHostHeartbeat();
+          pushOnlineSelfSnapshot();
+          pushHostStateNow();
+        }
       }
 
       const revealBtn = $("reveal-truth-btn");
@@ -7960,6 +9070,45 @@
       state.lastFrameTs = now;
       const dt = dtMs / 1000;
 
+      // 線上對戰 Guest 端：專責 60fps 冷卻條、倒數平滑顯示與自動房主移交監控
+      if (state.role === "online_guest") {
+        if (state.screen === "game") {
+          if (state.cdRemainingMs > 0) {
+            state.cdRemainingMs = Math.max(0, state.cdRemainingMs - dtMs);
+            updateCooldownUI();
+            if (state.cdRemainingMs === 0) updateOrderUI();
+          }
+          if (state.phase === "premarket_news" || state.phase === "paused_news" || state.phase === "settle" || state.phase === "premarket") {
+            state.phaseTimeLeft = Math.max(0, state.phaseTimeLeft - dt);
+            if (now - state.lastReadyRenderMs >= 160) {
+              state.lastReadyRenderMs = now;
+              if (state.phase === "premarket") {
+                $("pre-count-num").textContent = Math.max(1, Math.ceil(state.phaseTimeLeft));
+                $("top-timer").textContent = `${state.phaseTimeLeft.toFixed(1)}s`;
+              } else {
+                updateOnlineReadyUI();
+              }
+            }
+          }
+          // 房主移交監控：對戰進行中連續 6 秒無房主心跳，依決定性順序自動移交房主權限
+          if (state.phase !== "lobby" && state.phase !== "final" && state.hostOrder && state.hostOrder.length > 1) {
+            const silenceMs = now - (state.guestLastHostContactMs || now);
+            if (silenceMs >= 6000) {
+              const curIdx = Math.max(0, state.hostOrder.indexOf(state.hostId));
+              const steps = Math.floor((silenceMs - 6000) / 5000) + 1;
+              const nextHostId = state.hostOrder[(curIdx + steps) % state.hostOrder.length];
+              if (nextHostId === state.myPlayerId) {
+                promoteGuestToOnlineHost();
+              }
+            }
+          }
+        }
+        if (state.screen === "game" || state.screen === "host-lobby") {
+          state.rafId = requestAnimationFrame(gameLoop);
+        }
+        return;
+      }
+
       if (!state.helpPaused && state.screen === "game") {
         // 更新換倉冷卻倒數
         if (state.cdRemainingMs > 0) {
@@ -7970,7 +9119,20 @@
           }
         }
 
-        if (state.phase === "premarket") {
+        // 線上對戰房主：盤前早報 / 焦點 / 盤中新聞 / 年度結算皆採限時倒數 ＋ 全員準備即跳過
+        if (state.role === "online_host" && (state.phase === "premarket_news" || state.phase === "paused_news" || state.phase === "settle")) {
+          state.phaseTimeLeft -= dt;
+          if (now - state.lastReadyRenderMs >= 150) {
+            state.lastReadyRenderMs = now;
+            updateOnlineReadyUI();
+          }
+          if (now - state.lastNetPushTs >= 900) {
+            pushHostStateNow();
+          }
+          if (state.phaseTimeLeft <= 0) {
+            advanceOnlineStep();
+          }
+        } else if (state.phase === "premarket") {
           state.phaseTimeLeft -= dt;
           const ceilSec = Math.max(1, Math.ceil(state.phaseTimeLeft));
           $("pre-count-num").textContent = ceilSec;
@@ -8040,7 +9202,7 @@
               state.lastRankDrawTs = now;
               renderLeaderboard();
             }
-            if (state.role === "host" && now - state.lastNetPushTs >= 500) {
+            if (isHostAuthority() && now - state.lastNetPushTs >= 450) {
               pushHostStateNow();
             }
           }
@@ -8128,7 +9290,7 @@
       if (!me) return;
 
       const isPracticeLongStep = (state.isPractice && state.phase === "practice_wait_long");
-      const isPracticeReserveStep = (state.isPractice && state.phase === "paused_news" && state.practiceStep === 6);
+      const isPracticeReserveStep = (state.isPractice && state.phase === "paused_news" && state.practiceStep === 7);
       const isTradeable = (state.phase === "premarket" || state.phase === "intraday");
       const isReserve = (state.phase === "paused_news");
       const baseLocked = me.isLiquidated || (!isTradeable && !isReserve && !isPracticeLongStep) || (isTradeable && state.cdRemainingMs > 0);
@@ -8178,7 +9340,7 @@
         foot.textContent = "📰 盤前早報：請詳閱情報後再進入盤前倒數";
       } else if (state.phase === "paused_news") {
         foot.textContent = me.queuedPosId
-          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，繼續後生效`
+          ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，${isOnlineRole() ? "準備完成或倒數結束後生效" : "繼續後生效"}`
           : "⏸ 可點上方按鈕預約下一根倉位";
       } else if (state.phase === "settle" || state.phase === "aftermarket" || state.phase === "practice_done") {
         foot.textContent = "🔒 收盤鎖定，請看結算卡與新聞";
@@ -8204,9 +9366,9 @@
       }
 
       if (state.phase === "paused_news") {
-        if (state.isPractice && state.practiceStep === 6 && posId.startsWith("long_")) return;
+        if (state.isPractice && state.practiceStep === 7 && posId.startsWith("long_")) return;
         me.queuedPosId = posId;
-        if (state.isPractice && state.practiceStep === 6) {
+        if (state.isPractice && state.practiceStep === 7) {
           const posLabel = GAME_DATA.positions[posId].label;
           const resumeBtn = $("resume-game-btn");
           resumeBtn.disabled = false;
@@ -8214,6 +9376,7 @@
           $("coach-text").textContent = `✅ 預約成功！現在請點快報卡的「繼續」按鈕，預約單會立刻成交！`;
           clearTourSpotlights();
         }
+        if (isOnlineRole()) pushOnlineSelfSnapshot();
         updateOrderUI();
         return;
       }
@@ -8221,7 +9384,14 @@
       if (state.phase === "premarket" || state.phase === "intraday") {
         if (state.cdRemainingMs > 0) return;
         if (me.posId === posId) return;
-        setParticipantPosition(me, posId, state.livePrice, true);
+        const execPrice = state.phase === "premarket"
+          ? (getCurrentRound() ? getCurrentRound().candles[0].o : state.livePrice)
+          : state.livePrice;
+        setParticipantPosition(me, posId, execPrice, true);
+        if (isOnlineRole()) {
+          pushOnlineSelfSnapshot();
+          if (state.role === "online_host") scheduleHostStatePush();
+        }
         updateHUD();
         updateOrderUI();
         renderLeaderboard();
@@ -8239,9 +9409,14 @@
         const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
         const dotClass = p.leverage > 0 ? "dot-long" : p.leverage < 0 ? "dot-short" : "dot-cash";
         const yrRoi = p.isLiquidated ? -1 : (p.equity - p.yearStartEquity) / Math.max(1, p.yearStartEquity);
-        const tagHtml = (p.isMe || state.role === "host")
-          ? ""
-          : (p.isGhost ? `<span class="npc-tag tag-real">真人</span>` : `<span class="npc-tag tag-ai">AI</span>`);
+        let tagHtml = "";
+        if (isOnlineRole()) {
+          const isRdy = Boolean(state.stepKey && p.readyStep === state.stepKey);
+          const isHostMark = (p.id === state.hostId) ? `<span class="npc-tag tag-diff-master">房主</span>` : "";
+          tagHtml = `${isHostMark}${isRdy ? `<span class="npc-tag tag-diff-normal">✓準備</span>` : ""}`;
+        } else if (!p.isMe && state.role !== "host") {
+          tagHtml = p.isGhost ? `<span class="npc-tag tag-real">真人</span>` : `<span class="npc-tag tag-ai">AI</span>`;
+        }
         const deadHtml = p.isLiquidated ? `<span class="dead-pill">斷頭</span>` : "";
 
         return `
@@ -9119,11 +10294,21 @@
       });
       syncScriptModeUI();
 
-      // 節奏選擇
+      // 難度節奏選擇（大廳與開房等待室同步）
       document.querySelectorAll(".pace-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.pace = btn.dataset.pace;
-          document.querySelectorAll(".pace-btn").forEach(b => b.classList.toggle("active", b === btn));
+          syncPaceBadgesUI();
+          if (state.screen === "host-lobby" && isHostAuthority()) pushHostStateNow();
+        });
+      });
+
+      // 線上對戰閱讀節奏切換（極速版 10s/5s vs. 寬裕版 15s/8s）
+      document.querySelectorAll(".read-speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.readSpeed = btn.dataset.readSpeed === "relax" ? "relax" : "fast";
+          syncReadSpeedUI();
+          if (state.screen === "host-lobby" && isHostAuthority()) pushHostStateNow();
         });
       });
 
@@ -9165,16 +10350,26 @@
 
       // 新手互動導覽「下一步」按鈕
       $("coach-next-btn").addEventListener("click", () => {
-        if (state.isPractice && state.practiceStep >= 1 && state.practiceStep <= 3) {
+        if (state.isPractice && state.practiceStep >= 1 && state.practiceStep <= 4) {
           setPracticeStep(state.practiceStep + 1);
         }
       });
 
-      // 大廳 -> 主持人開啟講座大螢幕
+      // 大廳 -> 現場對戰（主持人模式）
       $("open-host-btn").addEventListener("click", () => {
         BGM.setRemoteSilent(false);
         BGM.unlock({ playCurrent: false });
-        openHostLobby();
+        openHostLobby("host_live");
+      });
+
+      // 大廳 -> 建立線上對戰房（須先輸入暱稱，房主本人也下場參賽）
+      $("create-online-room-btn").addEventListener("click", () => {
+        const nick = requireValidNick();
+        if (!nick) return;
+        BGM.setRemoteSilent(false);
+        BGM.unlock({ playCurrent: false });
+        state.playerName = nick;
+        openHostLobby("online");
       });
 
       // 大廳雙頁籤切換（單人挑戰／多人連線）
@@ -9187,22 +10382,61 @@
         });
       });
 
-      const proceedJoinRoom = (rawCode) => {
+      const proceedJoinRoom = async (rawCode) => {
         const nick = requireValidNick();
         if (!nick) return;
         const code = String(rawCode || "").trim().toUpperCase();
         if (!code) {
-          showToast("請先輸入主持人提供的 4 碼房號");
+          showToast("請先輸入 4 碼房號");
           $("join-room-input").focus();
           return;
         }
-        BGM.setRemoteSilent(true);
+
+        // 先查詢房間狀態：自動辨識「線上對戰」或「現場對戰」，並嚴格阻擋開局後新玩家中途加入！
+        const rs = await NetSync.fetchRoomState(code);
+        if (!rs || !rs.phase) {
+          showToast(`找不到房間 ${code}，請確認 4 碼房號是否正確`);
+          return;
+        }
+
+        const existingPid = getExistingSessionPlayerId(code);
+        let existingSnap = null;
+        if (rs.phase !== "lobby") {
+          const isReturning = Boolean(
+            existingPid && (
+              (rs.ranks && rs.ranks[existingPid]) ||
+              (Array.isArray(rs.hostOrder) && rs.hostOrder.includes(existingPid))
+            )
+          );
+          if (!isReturning) {
+            showToast("🔒 本局對戰已開始，不允許新玩家中途加入！", 3000);
+            return;
+          }
+          existingSnap = await NetSync.fetchPlayer(code, existingPid);
+        }
+
+        const rMode = rs.roomMode === "online" ? "online" : "host_live";
         state.pendingJoinRoom = code;
+        state.pendingJoinMode = rMode;
         state.playerName = nick;
-        $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將進入房間 ${code}`;
-        $("tut-pace-badge").textContent = `房間 ${code}・手機遙控模式`;
-        $("start-game-btn").textContent = `進入房間 ${code} 📱`;
-        showScreen("tutorial");
+
+        if (rMode === "online") {
+          BGM.setRemoteSilent(false);
+          if (existingSnap && rs.phase !== "lobby") {
+            joinRoomAsOnlineGuest(code, nick, existingSnap);
+          } else {
+            $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將加入線上對戰房 ${code}`;
+            $("tut-pace-badge").textContent = `房間 ${code}・⚔️ 線上對戰`;
+            $("start-game-btn").textContent = `進入線上對戰房 ${code} ⚔️`;
+            showScreen("tutorial");
+          }
+        } else {
+          BGM.setRemoteSilent(true);
+          $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將進入現場對戰房 ${code}`;
+          $("tut-pace-badge").textContent = `房間 ${code}・現場對戰（主持人模式）`;
+          $("start-game-btn").textContent = `進入房間 ${code} 📱`;
+          showScreen("tutorial");
+        }
       };
 
       // 掃碼專屬報到卡 -> 立即加入房間 / 切換單人練習
@@ -9241,7 +10475,13 @@
         window.open(buildJoinUrl(state.roomId), "_blank");
       });
       $("host-back-lobby-btn").addEventListener("click", () => {
+        if (state.role === "online_guest" && state.roomId && state.myPlayerId) {
+          NetSync.removePlayer(state.roomId, state.myPlayerId);
+        }
         NetSync.stopAllListeners();
+        stopHostHeartbeat();
+        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        state.role = "solo";
         BGM.play("lobby");
         showScreen("lobby");
       });
@@ -9264,7 +10504,7 @@
           state.hostResetArmed = false;
           btn.textContent = "🔄 重設本局";
           if (state.rafId) cancelAnimationFrame(state.rafId);
-          openHostLobby();
+          openHostLobby(state.roomMode);
           showToast("已重設並開啟新房間");
         }
       });
@@ -9286,13 +10526,13 @@
         NetSync.setDbUrl(val);
         $("cloud-modal").classList.add("hidden");
         showToast("☁️ 已啟用 Firebase 雲端連線！");
-        if (state.screen === "host-lobby") openHostLobby();
+        if (state.screen === "host-lobby") openHostLobby(state.roomMode);
       });
       $("clear-cloud-btn").addEventListener("click", () => {
         NetSync.setDbUrl("");
         $("cloud-modal").classList.add("hidden");
         showToast("已切回本機模式");
-        if (state.screen === "host-lobby") openHostLobby();
+        if (state.screen === "host-lobby") openHostLobby(state.roomMode);
       });
 
       $("back-lobby-btn").addEventListener("click", () => {
@@ -9303,7 +10543,11 @@
       });
       $("start-game-btn").addEventListener("click", () => {
         if (state.pendingJoinRoom) {
-          joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
+          if (state.pendingJoinMode === "online") {
+            joinRoomAsOnlineGuest(state.pendingJoinRoom, state.playerName);
+          } else {
+            joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
+          }
         } else {
           initNewGame();
         }
@@ -9317,7 +10561,7 @@
         btn.addEventListener("click", () => handleRemoteOrderClick(btn.dataset.pos));
       });
 
-      $("rem-help-btn").addEventListener("click", () => $("help-modal").classList.remove("hidden"));
+      $("rem-help-btn").addEventListener("click", () => { const t = $("help-modal-title"); if (t) t.textContent = "📖 玩法速查（現場進行中）"; $("help-modal").classList.remove("hidden"); });
       $("rem-leave-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
         if (remote.cdTimer) clearInterval(remote.cdTimer);
@@ -9335,7 +10579,7 @@
 
       // 鍵盤快捷鍵（僅單人模式生效）
       window.addEventListener("keydown", e => {
-        if (state.screen !== "game" || state.role !== "solo" || state.helpPaused) return;
+        if (state.screen !== "game" || (state.role !== "solo" && !isOnlineRole()) || state.helpPaused) return;
         const key = e.key.toLowerCase();
         const map = {
           q: "long_5x", w: "long_2x", e: "long_1x",
@@ -9354,16 +10598,21 @@
         syncMobilePhaseLayout({ resetFold: false, scrollTop: false });
       });
 
-      // 盤中新聞繼續、年度結算下一步、單頁盤前早報進入盤前倒數
-      $("resume-game-btn").addEventListener("click", resumeFromNews);
+      // 盤中新聞繼續、年度結算下一步、盤前早報下一步（線上對戰改為「✓ 準備」同步機制）
+      $("resume-game-btn").addEventListener("click", () => {
+        if (isOnlineRole()) { markOnlineSelfReady(); return; }
+        resumeFromNews();
+      });
       $("to-aftermarket-btn").addEventListener("click", () => {
         if (state.isPractice) {
           completePracticeAndBeginRealGame();
           return;
         }
+        if (isOnlineRole()) { markOnlineSelfReady(); return; }
         proceedAfterSettle();
       });
       $("am-next-btn").addEventListener("click", () => {
+        if (isOnlineRole()) { markOnlineSelfReady(); return; }
         if (state.phase === "premarket_news") {
           const round = getCurrentRound();
           const spots = (round && round.preMarketSpotlights) ? round.preMarketSpotlights : [];
@@ -9376,11 +10625,15 @@
         }
       });
 
-      // 盤中 ? 玩法彈窗（單人時自動暫停 / 繼續，並降低背景音量）
+      // 盤中 ? 玩法彈窗（僅單人模式暫停；線上對戰與現場對戰絕不暫停盤面！）
       $("help-btn").addEventListener("click", () => {
+        const titleEl = $("help-modal-title");
         if (state.role === "solo") {
           state.helpPaused = true;
           BGM.setDucked(true);
+          if (titleEl) titleEl.textContent = "📖 玩法速查（已暫停）";
+        } else {
+          if (titleEl) titleEl.textContent = "📖 玩法速查（對戰進行中，盤面不暫停）";
         }
         $("help-modal").classList.remove("hidden");
       });
@@ -9409,9 +10662,22 @@
       });
       $("final-replay-btn").addEventListener("click", () => {
         NetSync.stopAllListeners();
+        stopHostHeartbeat();
+        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        state.role = "solo";
         BGM.setTradingIntense(false);
         BGM.play("lobby", { fadeInMs: 1500, fadeOutMs: 1000 });
         showScreen("lobby");
+      });
+
+      // 防雙房主衝突（Split-Brain）：若原房主自背景喚醒發現房間已移交給新房主，自動降級為同步 Guest
+      document.addEventListener("visibilitychange", async () => {
+        if (document.visibilityState === "visible" && state.role === "online_host" && state.roomId && state.phase !== "final") {
+          const rs = await NetSync.fetchRoomState(state.roomId);
+          if (rs && rs.hostEpoch && rs.hostEpoch > state.hostEpoch && rs.hostId && rs.hostId !== state.myPlayerId) {
+            demoteOnlineHostToGuest(rs);
+          }
+        }
       });
 
       // 視窗縮放重繪 Canvas
