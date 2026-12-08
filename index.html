@@ -5628,7 +5628,7 @@
       stopAllListeners() {
         this.activeStreams.forEach(s => { try { s.close(); } catch (e) {} });
         this.activeStreams = [];
-        this.pollTimers.forEach(t => clearInterval(t));
+        this.pollTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
         this.pollTimers = [];
         if (this.bc) this.bc.onmessage = null;
       },
@@ -5777,9 +5777,15 @@
           };
 
           if (typeof EventSource !== "undefined") {
+            let sseGotData = false;
             const es = new EventSource(url);
+            const watchdog = setTimeout(() => {
+              if (!sseGotData) startPoll();
+            }, 3000);
+            this.pollTimers.push(watchdog);
             const handle = (type, ev) => {
               try {
+                sseGotData = true;
                 const msg = JSON.parse(ev.data);
                 cache = applyFirebaseTreePatch(cache, type, msg.path, msg.data);
                 if (cache && Object.keys(cache).length > 0) onData(cache);
@@ -5835,12 +5841,18 @@
           };
 
           if (typeof EventSource !== "undefined") {
+            let sseGotData = false;
             const es = new EventSource(url);
+            const watchdog = setTimeout(() => {
+              if (!sseGotData) startPoll();
+            }, 3000);
+            this.pollTimers.push(watchdog);
             const handle = (type, ev) => {
               try {
+                sseGotData = true;
                 const msg = JSON.parse(ev.data);
                 cache = applyFirebaseTreePatch(cache, type, msg.path, msg.data);
-                onMapChange(cache || {});
+                onMapChange(cache && typeof cache === "object" ? { ...cache } : {});
               } catch (e) {}
             };
             es.addEventListener("put", ev => handle("put", ev));
@@ -6118,17 +6130,108 @@
       return state.role === "host" || state.role === "online_host";
     }
 
-    function getExistingSessionPlayerId(roomId) {
-      try { return sessionStorage.getItem(`mama_sess_${roomId}`) || ""; } catch (e) { return ""; }
+    // 同瀏覽器多分頁防撞號守門員（徹底解決 window.open / 複製分頁 繼承相同 sessionStorage 導致多人覆寫同一 ID 的問題）
+    let pidGuardBc = null;
+    function getActiveTabRoomAndPid() {
+      if ((state.role === "online_host" || state.role === "online_guest") && state.roomId && state.myPlayerId) {
+        if (state.screen === "host-lobby" || state.screen === "game" || state.screen === "final") {
+          return { roomId: state.roomId, pid: state.myPlayerId };
+        }
+      }
+      if (state.role === "remote" && typeof remote !== "undefined" && remote.roomId && remote.playerId && state.screen === "remote") {
+        return { roomId: remote.roomId, pid: remote.playerId };
+      }
+      return null;
+    }
+    if (typeof BroadcastChannel !== "undefined") {
+      try {
+        pidGuardBc = new BroadcastChannel("mama_tycoon_pid_guard_v1");
+        pidGuardBc.addEventListener("message", ev => {
+          const d = ev.data;
+          if (!d || d.type !== "pid_probe") return;
+          const cur = getActiveTabRoomAndPid();
+          if (cur && cur.roomId === d.roomId && cur.pid === d.pid) {
+            pidGuardBc.postMessage({ type: "pid_taken", nonce: d.nonce });
+          }
+        });
+      } catch (e) {
+        pidGuardBc = null;
+      }
     }
 
-    function getOrCreateSessionPlayerId(roomId) {
-      let pid = getExistingSessionPlayerId(roomId);
-      if (!pid) {
-        pid = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-        try { sessionStorage.setItem(`mama_sess_${roomId}`, pid); } catch (e) {}
+    function isPidActiveInAnotherTab(roomId, pid) {
+      if (!pid || !pidGuardBc) return Promise.resolve(false);
+      return new Promise(resolve => {
+        const nonce = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        let settled = false;
+        const onMsg = ev => {
+          if (ev.data && ev.data.type === "pid_taken" && ev.data.nonce === nonce) {
+            cleanup(true);
+          }
+        };
+        const timer = setTimeout(() => cleanup(false), 90);
+        const cleanup = (res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          pidGuardBc.removeEventListener("message", onMsg);
+          resolve(res);
+        };
+        pidGuardBc.addEventListener("message", onMsg);
+        try {
+          pidGuardBc.postMessage({ type: "pid_probe", roomId, pid, nonce });
+        } catch (e) {
+          cleanup(false);
+        }
+      });
+    }
+
+    function readSessionMeta(roomId) {
+      try {
+        const raw = sessionStorage.getItem(`mama_sess_${roomId}`) || "";
+        if (!raw) return { id: "", name: "", role: "" };
+        if (raw.startsWith("{")) {
+          const obj = JSON.parse(raw);
+          return { id: String(obj.id || ""), name: String(obj.name || ""), role: String(obj.role || "") };
+        }
+        return { id: raw, name: "", role: "" };
+      } catch (e) {
+        return { id: "", name: "", role: "" };
       }
+    }
+
+    function saveSessionMeta(roomId, id, name, role) {
+      try {
+        sessionStorage.setItem(`mama_sess_${roomId}`, JSON.stringify({ id, name: name || "", role: role || "" }));
+      } catch (e) {}
+    }
+
+    function mintFreshPlayerId(roomId, name = "", role = "") {
+      const pid = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      saveSessionMeta(roomId, pid, name, role);
       return pid;
+    }
+
+    // 判斷是否為「同分頁 F5 重整歸隊」，若為新開／複製分頁、不同暱稱或撞到房主 ID，一律配發全新 ID
+    async function resolveJoinPlayerSession(roomId, playerName, rs) {
+      const meta = readSessionMeta(roomId);
+      if (!meta.id) return { pid: "", isReturning: false };
+      if (meta.role === "online_host") return { pid: "", isReturning: false };
+      if (rs && rs.hostId && meta.id === rs.hostId) return { pid: "", isReturning: false };
+      if (meta.name && playerName && meta.name !== playerName) return { pid: "", isReturning: false };
+
+      const inRoom = Boolean(
+        rs && (
+          (rs.ranks && rs.ranks[meta.id]) ||
+          (Array.isArray(rs.hostOrder) && rs.hostOrder.includes(meta.id))
+        )
+      );
+      if (!inRoom) return { pid: "", isReturning: false };
+
+      const takenByOtherTab = await isPidActiveInAnotherTab(roomId, meta.id);
+      if (takenByOtherTab) return { pid: "", isReturning: false };
+
+      return { pid: meta.id, isReturning: true };
     }
 
     function stopHostHeartbeat() {
@@ -6649,7 +6752,9 @@
     function syncHostParticipantsFromMap(playersMap) {
       state.hostPlayersMap = playersMap || {};
       const localMe = state.role === "online_host" ? getMe() : null;
-      const rawEntries = Object.values(state.hostPlayersMap).filter(p => p && p.id && p.name);
+      const rawEntries = Object.entries(state.hostPlayersMap)
+        .filter(([, p]) => p && typeof p === "object" && p.name)
+        .map(([key, p]) => (p.id ? p : { ...p, id: key }));
 
       // 維護有序 hostOrder（依加入時間固定排序，確保房主自動移交具決定性不搶權）
       if (state.roomMode === "online") {
@@ -6804,7 +6909,7 @@
       state.hostOrder = [];
 
       if (state.roomMode === "online") {
-        state.myPlayerId = getOrCreateSessionPlayerId(state.roomId);
+        state.myPlayerId = mintFreshPlayerId(state.roomId, state.playerName, "online_host");
         state.myJoinedAt = Date.now();
         state.hostId = state.myPlayerId;
         state.hostOrder = [state.myPlayerId];
@@ -7042,14 +7147,19 @@
       }
     }
 
-    async function joinRoomAsOnlineGuest(roomId, playerName, existingSnap = null) {
+    async function joinRoomAsOnlineGuest(roomId, playerName, existingSnap = null, returningPid = "") {
       NetSync.stopAllListeners();
       stopHostHeartbeat();
       state.role = "online_guest";
       state.roomMode = "online";
       state.roomId = roomId;
       state.playerName = playerName;
-      state.myPlayerId = getOrCreateSessionPlayerId(roomId);
+      if (returningPid) {
+        state.myPlayerId = returningPid;
+        saveSessionMeta(roomId, returningPid, playerName, "online_guest");
+      } else {
+        state.myPlayerId = mintFreshPlayerId(roomId, playerName, "online_guest");
+      }
       state.myJoinedAt = existingSnap && existingSnap.joinedAt ? Number(existingSnap.joinedAt) : Date.now();
       state.isPractice = false;
       state.practiceStep = 0;
@@ -9862,18 +9972,18 @@
       NetSync.writePlayer(remote.roomId, remote.playerId, getRemotePlayerSnapshot());
     }
 
-    function joinRoomAsRemote(roomId, playerName) {
+    function joinRoomAsRemote(roomId, playerName, returningPid = "") {
       NetSync.stopAllListeners();
       state.role = "remote";
       BGM.setRemoteSilent(true);
       state.roomId = roomId;
 
-      const sessKey = `mama_sess_${roomId}`;
       let pid = "";
-      try { pid = sessionStorage.getItem(sessKey) || ""; } catch (e) {}
-      if (!pid) {
-        pid = `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-        try { sessionStorage.setItem(sessKey, pid); } catch (e) {}
+      if (returningPid) {
+        pid = returningPid;
+        saveSessionMeta(roomId, pid, playerName, "remote");
+      } else {
+        pid = mintFreshPlayerId(roomId, playerName, "remote");
       }
 
       Object.assign(remote, {
@@ -10410,8 +10520,8 @@
         });
       });
 
-      // 進房防呆守門員：同時檢查「房號是否存在」、「是否已開局」與「單房人數上限（線上 30 人／現場 80 人）」
-      const validateRoomJoinGate = async (code) => {
+      // 進房防呆守門員：同時檢查「房號是否存在」、「是否已開局」、「單房人數上限」與「同瀏覽器分頁防撞號」
+      const validateRoomJoinGate = async (code, playerName = "") => {
         const rs = await NetSync.fetchRoomState(code);
         if (!rs || !rs.phase) {
           showToast(`找不到房間 ${code}，請確認 4 碼房號是否正確`);
@@ -10420,13 +10530,9 @@
 
         const rMode = rs.roomMode === "online" ? "online" : "host_live";
         const maxPlayers = Number(rs.maxPlayers) || getRoomMaxPlayers(rMode);
-        const existingPid = getExistingSessionPlayerId(code);
-        const isReturning = Boolean(
-          existingPid && (
-            (rs.ranks && rs.ranks[existingPid]) ||
-            (Array.isArray(rs.hostOrder) && rs.hostOrder.includes(existingPid))
-          )
-        );
+        const resolved = await resolveJoinPlayerSession(code, playerName, rs);
+        const isReturning = resolved.isReturning;
+        const returningPid = resolved.pid;
 
         // 1. 開局鎖房檢查（不允許新玩家中途加入，已參賽者重整可無縫歸隊）
         if (rs.phase !== "lobby" && !isReturning) {
@@ -10444,11 +10550,11 @@
           return null;
         }
 
-        const existingSnap = (isReturning && rs.phase !== "lobby")
-          ? await NetSync.fetchPlayer(code, existingPid)
+        const existingSnap = (isReturning && returningPid && rs.phase !== "lobby")
+          ? await NetSync.fetchPlayer(code, returningPid)
           : null;
 
-        return { rs, rMode, maxPlayers, currentCount, isReturning, existingSnap };
+        return { rs, rMode, maxPlayers, currentCount, isReturning, returningPid, existingSnap };
       };
 
       const proceedJoinRoom = async (rawCode) => {
@@ -10461,10 +10567,10 @@
           return;
         }
 
-        const gate = await validateRoomJoinGate(code);
+        const gate = await validateRoomJoinGate(code, nick);
         if (!gate) return;
 
-        const { rs, rMode, maxPlayers, existingSnap } = gate;
+        const { rs, rMode, maxPlayers, returningPid, existingSnap } = gate;
         state.pendingJoinRoom = code;
         state.pendingJoinMode = rMode;
         state.playerName = nick;
@@ -10472,7 +10578,7 @@
         if (rMode === "online") {
           BGM.setRemoteSilent(false);
           if (existingSnap && rs.phase !== "lobby") {
-            joinRoomAsOnlineGuest(code, nick, existingSnap);
+            joinRoomAsOnlineGuest(code, nick, existingSnap, returningPid);
           } else {
             $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將加入線上對戰房 ${code}`;
             $("tut-pace-badge").textContent = `房間 ${code}・⚔️ 線上對戰（上限 ${maxPlayers} 人）`;
@@ -10521,7 +10627,7 @@
       $("copy-join-url-btn").addEventListener("click", () => copyTextToClipboard(buildJoinUrl(state.roomId)));
       $("host-copy-ingame-btn").addEventListener("click", () => copyTextToClipboard(buildJoinUrl(state.roomId)));
       $("open-demo-phone-btn").addEventListener("click", () => {
-        window.open(buildJoinUrl(state.roomId), "_blank");
+        window.open(buildJoinUrl(state.roomId), "_blank", "noopener,noreferrer");
       });
       $("host-back-lobby-btn").addEventListener("click", () => {
         if (state.role === "online_guest" && state.roomId && state.myPlayerId) {
@@ -10593,15 +10699,15 @@
       $("start-game-btn").addEventListener("click", async () => {
         if (state.pendingJoinRoom) {
           // 進房前二次即時複驗：防止閱讀玩法說明期間房間已客滿或已開局
-          const gate = await validateRoomJoinGate(state.pendingJoinRoom);
+          const gate = await validateRoomJoinGate(state.pendingJoinRoom, state.playerName);
           if (!gate) {
             showScreen("lobby");
             return;
           }
           if (gate.rMode === "online") {
-            joinRoomAsOnlineGuest(state.pendingJoinRoom, state.playerName, gate.existingSnap);
+            joinRoomAsOnlineGuest(state.pendingJoinRoom, state.playerName, gate.existingSnap, gate.returningPid);
           } else {
-            joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
+            joinRoomAsRemote(state.pendingJoinRoom, state.playerName, gate.returningPid);
           }
         } else {
           initNewGame();
