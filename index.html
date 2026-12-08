@@ -2650,7 +2650,7 @@
         <div id="lobby-panel-multi" class="hidden">
           <div class="multi-box">
             <button type="button" id="create-online-room-btn" class="btn btn-primary" style="width:100%;padding:13px 16px;font-size:1.04rem;">
-              ⚔️ 建立線上對戰房（自己也下場玩）
+              ⚔️ 建立線上對戰房（上限 30 人・房主也下場）
             </button>
             <div class="lobby-divider" style="margin:6px 0;">或加入現有房間</div>
             <div class="form-group" style="margin-bottom:2px;">
@@ -2663,7 +2663,7 @@
               </div>
             </div>
             <div class="multi-tip">
-              💡 <strong>線上對戰</strong>：全員看完整 K 線與新聞，限時閱讀並按「準備」同步推進；<strong>現場對戰</strong>：掃大螢幕 QR Code 用手機快速下單。
+              💡 <strong>線上對戰（上限 30 人）</strong>：全員看完整 K 線、新聞與排行榜，限時閱讀按「準備」推進；<strong>現場對戰（上限 80 人）</strong>：手機只看自己名次，前 10 名由主持人螢幕即時顯示。
             </div>
           </div>
         </div>
@@ -3088,7 +3088,7 @@
 
       <div class="final-card">
         <div class="final-card-title">
-          <span>🏆 最終資產總排行</span>
+          <span id="final-rank-title">🏆 最終資產總排行</span>
         </div>
         <div class="final-rank-grid" id="final-rank-grid"></div>
       </div>
@@ -5990,6 +5990,15 @@
     /* =========================================================================
        3. 全域遊戲狀態
        ========================================================================= */
+    const ROOM_CAPACITY = {
+      online: 30,     // 線上對戰單房上限 30 人（全員看完整榜且兼顧 Firebase 免費版流量與連線）
+      host_live: 80   // 現場對戰（主持人模式）單房上限 80 人（保留重連緩衝防衝破 100 同時連線）
+    };
+
+    function getRoomMaxPlayers(mode) {
+      return mode === "online" ? ROOM_CAPACITY.online : ROOM_CAPACITY.host_live;
+    }
+
     const ONLINE_READ_SPEEDS = {
       fast:  { id: "fast",  name: "極速版", badge: "⚡ 極速 10s/5s", boardSec: 10, spotSec: 5, intraNewsSec: 5, settleSec: 6 },
       relax: { id: "relax", name: "寬裕版", badge: "☕ 寬裕 15s/8s", boardSec: 15, spotSec: 8, intraNewsSec: 8, settleSec: 8 }
@@ -6610,6 +6619,7 @@
         }) : null,
         boardTop,
         totalPlayers: sorted.length,
+        maxPlayers: getRoomMaxPlayers(state.roomMode),
         ranks,
         updatedAt: Date.now()
       };
@@ -6756,8 +6766,8 @@
         ? "⚔️ 線上對戰・等待大廳"
         : "🖥️ 現場對戰（主持人模式）";
       $("host-lobby-sub").textContent = isOnline
-        ? (isGuest ? "已加入線上對戰房！等待房主設定完成並開始對戰（全員使用完整終端同步開戰）" : "分享左側房號或網址邀請好友加入，房主本人也會一起下場對戰！")
-        : "請現場來賓掃描左側 QR Code 輸入暱稱報到（手機為極簡下單遙控器）";
+        ? (isGuest ? "已加入線上對戰房！等待房主設定完成並開始對戰（全員看完整終端與排行榜）" : `分享左側房號或網址邀請好友加入（上限 ${ROOM_CAPACITY.online} 人・房主本人也一起下場對戰）`)
+        : `請現場來賓掃描左側 QR Code 輸入暱稱報到（單房上限 ${ROOM_CAPACITY.host_live} 人・大螢幕顯示前 10 名排行）`;
       $("online-read-speed-box").classList.toggle("hidden", !isOnline);
       $("host-read-badge").classList.toggle("hidden", !isOnline);
       $("host-settings-wrap").classList.toggle("hidden", isGuest);
@@ -6850,7 +6860,12 @@
 
     function renderHostLobbyRoster() {
       const count = state.participants.length;
-      $("host-player-count").textContent = `已報到 ${count} 人`;
+      const maxP = getRoomMaxPlayers(state.roomMode);
+      const countBadge = $("host-player-count");
+      const isFull = count >= maxP;
+      countBadge.textContent = isFull ? `已滿員 ${count} / ${maxP} 人` : `已報到 ${count} / ${maxP} 人`;
+      countBadge.style.borderColor = isFull ? "rgba(239, 68, 68, 0.7)" : "";
+      countBadge.style.color = isFull ? "#fca5a5" : "";
       const grid = $("host-roster-grid");
       if (count === 0) {
         grid.innerHTML = `<span style="color:var(--text-muted);font-size:0.96rem;">等待玩家掃碼加入中...（可點左側「模擬手機」先在瀏覽器實測）</span>`;
@@ -6912,7 +6927,7 @@
         $("solo-control-box").classList.add("hidden");
         $("host-control-box").classList.remove("hidden");
         $("host-live-room-badge").textContent = `房號 ${state.roomId}`;
-        $("rank-sub-label").textContent = "即時戰況";
+        $("rank-sub-label").textContent = "前 10 名即時戰況";
       }
 
       prepareActiveScript();
@@ -8401,7 +8416,14 @@
 
     function renderFinalRankList() {
       const sorted = [...state.participants].sort((a, b) => b.equity - a.equity);
-      $("final-rank-grid").innerHTML = sorted.map((p, idx) => {
+      const titleEl = $("final-rank-title");
+      const displayList = (state.role === "host") ? sorted.slice(0, 10) : sorted;
+      if (titleEl) {
+        titleEl.textContent = (state.role === "host")
+          ? `🏆 最終資產總排行（前 10 名／全場共 ${sorted.length} 人）`
+          : "🏆 最終資產總排行";
+      }
+      $("final-rank-grid").innerHTML = displayList.map((p, idx) => {
         const rank = idx + 1;
         const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
         const tot = (p.equity - GAME_DATA.config.initialCash) / GAME_DATA.config.initialCash;
@@ -9221,7 +9243,7 @@
     function updateHostControlPanel() {
       const total = state.participants.length;
       const dead = state.participants.filter(p => p.isLiquidated).length;
-      $("host-alive-stat").textContent = `線上 ${total} 人・斷頭 ${dead} 人`;
+      $("host-alive-stat").textContent = `線上 ${total}/${ROOM_CAPACITY.host_live} 人・斷頭 ${dead} 人`;
 
       let longCnt = 0, shortCnt = 0, cashCnt = 0;
       state.participants.forEach(p => {
@@ -9404,7 +9426,9 @@
         $("rank-list").innerHTML = `<div style="color:var(--text-muted);font-size:0.92rem;padding:10px;">尚無玩家連線</div>`;
         return;
       }
-      $("rank-list").innerHTML = sorted.slice(0, 30).map((p, idx) => {
+      const maxShow = state.role === "host" ? 10 : 30;
+      const shownList = sorted.slice(0, maxShow);
+      const rowsHtml = shownList.map((p, idx) => {
         const rank = idx + 1;
         const rClass = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
         const dotClass = p.leverage > 0 ? "dot-long" : p.leverage < 0 ? "dot-short" : "dot-cash";
@@ -9434,6 +9458,10 @@
           </div>
         `;
       }).join("");
+      const footHtml = (state.role === "host" && sorted.length > 10)
+        ? `<div style="text-align:center;font-size:0.8rem;color:var(--text-muted);padding:6px 4px;">僅顯示前 10 名（全場共 ${sorted.length} 人，各玩家手機可查自己名次）</div>`
+        : "";
+      $("rank-list").innerHTML = rowsHtml + footHtml;
     }
 
     /* =========================================================================
@@ -10382,6 +10410,47 @@
         });
       });
 
+      // 進房防呆守門員：同時檢查「房號是否存在」、「是否已開局」與「單房人數上限（線上 30 人／現場 80 人）」
+      const validateRoomJoinGate = async (code) => {
+        const rs = await NetSync.fetchRoomState(code);
+        if (!rs || !rs.phase) {
+          showToast(`找不到房間 ${code}，請確認 4 碼房號是否正確`);
+          return null;
+        }
+
+        const rMode = rs.roomMode === "online" ? "online" : "host_live";
+        const maxPlayers = Number(rs.maxPlayers) || getRoomMaxPlayers(rMode);
+        const existingPid = getExistingSessionPlayerId(code);
+        const isReturning = Boolean(
+          existingPid && (
+            (rs.ranks && rs.ranks[existingPid]) ||
+            (Array.isArray(rs.hostOrder) && rs.hostOrder.includes(existingPid))
+          )
+        );
+
+        // 1. 開局鎖房檢查（不允許新玩家中途加入，已參賽者重整可無縫歸隊）
+        if (rs.phase !== "lobby" && !isReturning) {
+          showToast("🔒 本局對戰已開始，不允許新玩家中途加入！", 3000);
+          return null;
+        }
+
+        // 2. 房間人數上限防呆檢查（線上對戰 30 人／現場對戰 80 人）
+        const currentCount = Number(
+          rs.totalPlayers ?? (rs.ranks ? Object.keys(rs.ranks).length : 0)
+        );
+        if (!isReturning && currentCount >= maxPlayers) {
+          const modeLabel = rMode === "online" ? "線上對戰" : "現場對戰";
+          showToast(`🚫 房間 ${code} 已客滿（${modeLabel}上限 ${maxPlayers} 人），無法加入！`, 3400);
+          return null;
+        }
+
+        const existingSnap = (isReturning && rs.phase !== "lobby")
+          ? await NetSync.fetchPlayer(code, existingPid)
+          : null;
+
+        return { rs, rMode, maxPlayers, currentCount, isReturning, existingSnap };
+      };
+
       const proceedJoinRoom = async (rawCode) => {
         const nick = requireValidNick();
         if (!nick) return;
@@ -10392,30 +10461,10 @@
           return;
         }
 
-        // 先查詢房間狀態：自動辨識「線上對戰」或「現場對戰」，並嚴格阻擋開局後新玩家中途加入！
-        const rs = await NetSync.fetchRoomState(code);
-        if (!rs || !rs.phase) {
-          showToast(`找不到房間 ${code}，請確認 4 碼房號是否正確`);
-          return;
-        }
+        const gate = await validateRoomJoinGate(code);
+        if (!gate) return;
 
-        const existingPid = getExistingSessionPlayerId(code);
-        let existingSnap = null;
-        if (rs.phase !== "lobby") {
-          const isReturning = Boolean(
-            existingPid && (
-              (rs.ranks && rs.ranks[existingPid]) ||
-              (Array.isArray(rs.hostOrder) && rs.hostOrder.includes(existingPid))
-            )
-          );
-          if (!isReturning) {
-            showToast("🔒 本局對戰已開始，不允許新玩家中途加入！", 3000);
-            return;
-          }
-          existingSnap = await NetSync.fetchPlayer(code, existingPid);
-        }
-
-        const rMode = rs.roomMode === "online" ? "online" : "host_live";
+        const { rs, rMode, maxPlayers, existingSnap } = gate;
         state.pendingJoinRoom = code;
         state.pendingJoinMode = rMode;
         state.playerName = nick;
@@ -10426,14 +10475,14 @@
             joinRoomAsOnlineGuest(code, nick, existingSnap);
           } else {
             $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將加入線上對戰房 ${code}`;
-            $("tut-pace-badge").textContent = `房間 ${code}・⚔️ 線上對戰`;
+            $("tut-pace-badge").textContent = `房間 ${code}・⚔️ 線上對戰（上限 ${maxPlayers} 人）`;
             $("start-game-btn").textContent = `進入線上對戰房 ${code} ⚔️`;
             showScreen("tutorial");
           }
         } else {
           BGM.setRemoteSilent(true);
           $("tut-welcome-text").textContent = `歡迎「${state.playerName}」，即將進入現場對戰房 ${code}`;
-          $("tut-pace-badge").textContent = `房間 ${code}・現場對戰（主持人模式）`;
+          $("tut-pace-badge").textContent = `房間 ${code}・現場對戰（上限 ${maxPlayers} 人）`;
           $("start-game-btn").textContent = `進入房間 ${code} 📱`;
           showScreen("tutorial");
         }
@@ -10541,10 +10590,16 @@
         }
         showScreen("lobby");
       });
-      $("start-game-btn").addEventListener("click", () => {
+      $("start-game-btn").addEventListener("click", async () => {
         if (state.pendingJoinRoom) {
-          if (state.pendingJoinMode === "online") {
-            joinRoomAsOnlineGuest(state.pendingJoinRoom, state.playerName);
+          // 進房前二次即時複驗：防止閱讀玩法說明期間房間已客滿或已開局
+          const gate = await validateRoomJoinGate(state.pendingJoinRoom);
+          if (!gate) {
+            showScreen("lobby");
+            return;
+          }
+          if (gate.rMode === "online") {
+            joinRoomAsOnlineGuest(state.pendingJoinRoom, state.playerName, gate.existingSnap);
           } else {
             joinRoomAsRemote(state.pendingJoinRoom, state.playerName);
           }
