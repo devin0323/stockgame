@@ -2433,6 +2433,19 @@
       color: #ffffff !important;
       opacity: 0.92 !important;
     }
+    .host-skip-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold-soft);
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+    }
+    .host-skip-btn:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold-soft);
+    }
     .online-wait-pill {
       display: inline-flex;
       align-items: center;
@@ -2940,6 +2953,7 @@
                 💡 可在操盤區<strong>預約下單</strong>，按下繼續立即成交！
               </div>
               <button id="resume-game-btn" class="btn btn-primary" style="width:100%;">▶ 繼續遊戲</button>
+              <button id="intra-host-skip-btn" type="button" class="btn btn-subtle host-skip-btn hidden">⏭️ 房主直接跳過（強制繼續盤面）</button>
             </div>
           </div>
 
@@ -2962,6 +2976,7 @@
               </div>
               <p style="font-size:1rem;color:var(--text-sub);margin-bottom:16px;" id="settle-summary-text"></p>
               <button id="to-aftermarket-btn" class="btn btn-primary" style="width:100%;">查看下一年盤前早報 →</button>
+              <button id="settle-host-skip-btn" type="button" class="btn btn-subtle host-skip-btn hidden">⏭️ 房主直接跳過（強制進入下一步）</button>
             </div>
           </div>
 
@@ -2982,6 +2997,7 @@
               </div>
               <div class="briefing-list" id="briefing-list"></div>
               <button id="am-next-btn" class="btn btn-primary" style="width:100%;">進入第 1 年盤前倒數 →</button>
+              <button id="am-host-skip-btn" type="button" class="btn btn-subtle host-skip-btn hidden">⏭️ 房主直接跳過（強制進入下一步）</button>
             </div>
           </div>
         </div>
@@ -6612,6 +6628,26 @@
       return path[i0] + (path[i1] - path[i0]) * frac;
     }
 
+    // 依已走過的進度還原整段確定性走勢的即時價、最高與最低（確保線上 Guest 切入或校正時上下引線不漏畫）
+    function sampleTickRange(path, progress) {
+      if (!path || path.length === 0) {
+        return { price: state.livePrice, high: state.liveHigh, low: state.liveLow };
+      }
+      const clamped = Math.max(0, Math.min(1, progress));
+      const idxF = clamped * (path.length - 1);
+      const i0 = Math.floor(idxF);
+      const i1 = Math.min(path.length - 1, i0 + 1);
+      const frac = idxF - i0;
+      const price = path[i0] + (path[i1] - path[i0]) * frac;
+      let high = price;
+      let low = price;
+      for (let i = 0; i <= i0; i++) {
+        if (path[i] > high) high = path[i];
+        if (path[i] < low) low = path[i];
+      }
+      return { price, high, low };
+    }
+
     function resetLiveCandle(candle) {
       state.livePrice = candle.o;
       state.liveHigh = candle.o;
@@ -7210,6 +7246,16 @@
         btn.disabled = isMyReady;
         btn.classList.toggle("btn-ready-done", isMyReady);
       }
+
+      // 僅線上對戰房主顯示「直接跳過」按鈕（避免有中離或掛網玩家卡住進度）
+      const isOnlineHost = (state.role === "online_host");
+      const amSkip = $("am-host-skip-btn");
+      const intraSkip = $("intra-host-skip-btn");
+      const settleSkip = $("settle-host-skip-btn");
+      if (amSkip) amSkip.classList.toggle("hidden", !(isOnlineHost && phase === "premarket_news"));
+      if (intraSkip) intraSkip.classList.toggle("hidden", !(isOnlineHost && phase === "paused_news"));
+      if (settleSkip) settleSkip.classList.toggle("hidden", !(isOnlineHost && phase === "settle"));
+
       $("top-timer").textContent = `${Math.max(0, state.phaseTimeLeft || 0).toFixed(1)}s`;
     }
 
@@ -7221,6 +7267,17 @@
           b.classList.remove("btn-ready-done");
         }
       });
+      ["am-host-skip-btn", "intra-host-skip-btn", "settle-host-skip-btn"].forEach(id => {
+        const s = $(id);
+        if (s) s.classList.add("hidden");
+      });
+    }
+
+    function hostForceSkipOnlineStep() {
+      if (state.role !== "online_host") return;
+      if (state.phase !== "premarket_news" && state.phase !== "paused_news" && state.phase !== "settle") return;
+      showToast("⚡ 房主已快速跳過，全員同步進入下一步");
+      advanceOnlineStep();
     }
 
     function markOnlineSelfReady() {
@@ -7464,7 +7521,10 @@
 
       state.roundIdx = Number(rs.roundIdx || 0);
       state.briefingStep = Number(rs.briefingStep || 0);
-      state.phaseTimeLeft = Number(rs.phaseTimeLeft || 0);
+      const hostTimeLeft = Number(rs.phaseTimeLeft || 0);
+      if (rs.phase !== "intraday" || prevPhase !== "intraday" || Math.abs(hostTimeLeft - state.phaseTimeLeft) > 0.55) {
+        state.phaseTimeLeft = hostTimeLeft;
+      }
       state.triggeredMonths = new Set(rs.triggeredMonths || []);
       state.pendingNews = rs.pendingNews || null;
       const round = getCurrentRound();
@@ -7576,18 +7636,45 @@
         showScreen("game");
       }
 
-      // 同步即時價與當根 K 線
-      state.candleIdx = Number(rs.candleIdx || 0);
-      state.candleProgress = Number(rs.candleProgress || 0);
-      state.livePrice = Number(rs.livePrice ?? (round ? round.candles[state.candleIdx].o : 100));
-      if (round && round.candles[state.candleIdx]) {
-        const curC = round.candles[state.candleIdx];
-        if (prevCandleIdx !== state.candleIdx || prevRoundIdx !== state.roundIdx || prevPhase !== "intraday") {
+      // 同步即時價與當根 K 線（搭配本機 60fps 確定性走勢預測，消除 450ms 卡頓並做柔和防漂移校正）
+      const nextCandleIdx = Number(rs.candleIdx || 0);
+      const hostProg = clampNum(Number(rs.candleProgress || 0), 0, 0.995);
+      const isNewBar = (prevCandleIdx !== nextCandleIdx || prevRoundIdx !== state.roundIdx || prevPhase !== rs.phase);
+      state.candleIdx = nextCandleIdx;
+
+      if (rs.phase === "intraday" && round && round.candles[nextCandleIdx]) {
+        const curC = round.candles[nextCandleIdx];
+        if (isNewBar || !state.tickPath || state.tickPath.length === 0) {
+          state.tickPath = buildCandleTickPath(curC);
+          state.candleProgress = hostProg;
+          const rng = sampleTickRange(state.tickPath, state.candleProgress);
+          state.livePrice = rng.price;
+          state.liveHigh = rng.high;
+          state.liveLow = rng.low;
+        } else {
+          // 同一根 K 棒內：僅在落差過大時平滑微調，絕不硬拉倒退造成頓挫
+          const drift = hostProg - state.candleProgress;
+          if (Math.abs(drift) > 0.28) {
+            state.candleProgress = hostProg;
+            const rng = sampleTickRange(state.tickPath, state.candleProgress);
+            state.livePrice = rng.price;
+            state.liveHigh = Math.max(state.liveHigh, rng.high);
+            state.liveLow = Math.min(state.liveLow, rng.low);
+          } else if (Math.abs(drift) > 0.08) {
+            state.candleProgress = clampNum(state.candleProgress + drift * 0.35, 0, 0.995);
+            const rng = sampleTickRange(state.tickPath, state.candleProgress);
+            state.livePrice = rng.price;
+            state.liveHigh = Math.max(state.liveHigh, rng.high);
+            state.liveLow = Math.min(state.liveLow, rng.low);
+          }
+        }
+      } else {
+        state.candleProgress = hostProg;
+        state.livePrice = Number(rs.livePrice ?? (round && round.candles[nextCandleIdx] ? round.candles[nextCandleIdx].o : 100));
+        if (round && round.candles[nextCandleIdx]) {
+          const curC = round.candles[nextCandleIdx];
           state.liveHigh = Math.max(curC.o, state.livePrice);
           state.liveLow = Math.min(curC.o, state.livePrice);
-        } else {
-          state.liveHigh = Math.max(state.liveHigh, state.livePrice);
-          state.liveLow = Math.min(state.liveLow, state.livePrice);
         }
       }
 
@@ -7728,6 +7815,7 @@
 
       NetSync.subscribePlayers(state.roomId, map => syncHostParticipantsFromMap(map));
       startHostHeartbeat();
+      updateOnlineReadyUI();
       pushOnlineSelfSnapshot();
       pushHostStateNow();
       showToast("🔄 原房主暫無回應，已自動由你接管主持！", 3200);
@@ -9363,6 +9451,38 @@
                 updateOnlineReadyUI();
               }
             }
+          } else if (state.phase === "intraday") {
+            // 線上 Guest 端本機 60fps 預測插值：沿同一條確定性走勢平滑推進，完全消除 450ms 卡頓！
+            const round = getCurrentRound();
+            if (round && round.candles[state.candleIdx]) {
+              const curC = round.candles[state.candleIdx];
+              if (!state.tickPath || state.tickPath.length === 0) {
+                state.tickPath = buildCandleTickPath(curC);
+              }
+              const totalBars = round.candles.length;
+              const candleDur = getTiming().intraSec / totalBars;
+              state.candleProgress = Math.min(0.995, state.candleProgress + dt / candleDur);
+              state.phaseTimeLeft = Math.max(0, (totalBars - state.candleIdx - state.candleProgress) * candleDur);
+
+              const pNow = sampleTickPrice(state.tickPath, state.candleProgress);
+              state.livePrice = pNow;
+              if (pNow > state.liveHigh) state.liveHigh = pNow;
+              if (pNow < state.liveLow) state.liveLow = pNow;
+
+              const me = getMe();
+              if (me && !me.isLiquidated) {
+                me.equity = calcEquity(me, state.livePrice);
+              }
+
+              $("top-timer").textContent = `${state.phaseTimeLeft.toFixed(1)}s`;
+              BGM.setTradingIntense(state.pace === "expert" || state.phaseTimeLeft <= BGM_CONFIG.intenseThresholdSec);
+              updateHUD();
+              if (now - state.lastRankDrawTs >= 150) {
+                state.lastRankDrawTs = now;
+                renderLeaderboard();
+              }
+              drawKlineChart();
+            }
           }
           // 房主移交監控：對戰進行中連續 6 秒無房主心跳，依決定性順序自動移交房主權限
           if (state.phase !== "lobby" && state.phase !== "final" && state.hostOrder && state.hostOrder.length > 1) {
@@ -9771,30 +9891,39 @@
         visibleCount = totalBars;
       }
 
-      // 動態計算 Y 軸上下界：嚴格只看「已完成 K 棒＋當根已走出區間」，絕不偷看未來高低
+      // 動態計算 Y 軸上下界：嚴格只看「已完成 K 棒＋當根已走出區間」，並保證長紅／長黑絕不突出上下緣
       const openBase = candles[0].o;
-      let targetMin = openBase * 0.94;
-      let targetMax = openBase * 1.06;
+      let rawMin = openBase * 0.94;
+      let rawMax = openBase * 1.06;
 
       for (let i = 0; i < visibleCount; i++) {
         const c = candles[i];
         const isCurrent = (i === state.candleIdx && state.phase === "intraday");
-        const hi = isCurrent ? state.liveHigh : c.h;
-        const lo = isCurrent ? state.liveLow : c.l;
-        if (lo < targetMin) targetMin = lo;
-        if (hi > targetMax) targetMax = hi;
+        const hi = isCurrent ? Math.max(c.o, state.livePrice, state.liveHigh) : c.h;
+        const lo = isCurrent ? Math.min(c.o, state.livePrice, state.liveLow) : c.l;
+        if (lo < rawMin) rawMin = lo;
+        if (hi > rawMax) rawMax = hi;
       }
 
-      const margin = Math.max(4, (targetMax - targetMin) * 0.14);
-      targetMin -= margin;
-      targetMax += margin;
+      const rawSpan = Math.max(6, rawMax - rawMin);
+      const margin = Math.max(5, rawSpan * 0.18);
+      const targetMin = rawMin - margin;
+      const targetMax = rawMax + margin;
 
       if (state.yMinSmooth === null || state.yMaxSmooth === null) {
         state.yMinSmooth = targetMin;
         state.yMaxSmooth = targetMax;
       } else {
-        state.yMinSmooth += (targetMin - state.yMinSmooth) * 0.22;
-        state.yMaxSmooth += (targetMax - state.yMaxSmooth) * 0.22;
+        // 非對稱阻尼：價格突破向外擴張極快（0.45），向內收斂平緩（0.14）
+        const minAlpha = targetMin < state.yMinSmooth ? 0.45 : 0.14;
+        const maxAlpha = targetMax > state.yMaxSmooth ? 0.45 : 0.14;
+        state.yMinSmooth += (targetMin - state.yMinSmooth) * minAlpha;
+        state.yMaxSmooth += (targetMax - state.yMaxSmooth) * maxAlpha;
+
+        // 硬安全包絡線：就算單根暴衝 +18%／急殺 -16%，上下仍強制保留至少 8% 緩衝空間，絕不頂出畫布！
+        const hardGap = Math.max(3, rawSpan * 0.08);
+        if (state.yMaxSmooth < rawMax + hardGap) state.yMaxSmooth = rawMax + hardGap;
+        if (state.yMinSmooth > rawMin - hardGap) state.yMinSmooth = rawMin - hardGap;
       }
 
       const minP = state.yMinSmooth;
@@ -9875,12 +10004,13 @@
           ctx.stroke();
           ctx.restore();
 
+          const tagY = Math.max(pad.top + 10, Math.min(h - pad.bottom - 10, curY));
           ctx.fillStyle = color;
-          ctx.fillRect(w - pad.right + 2, curY - 10, 52, 20);
+          ctx.fillRect(w - pad.right + 2, tagY - 10, 52, 20);
           ctx.fillStyle = "#ffffff";
           ctx.textAlign = "left";
           ctx.font = "bold 12px Inter, sans-serif";
-          ctx.fillText(Math.round(curC), w - pad.right + 7, curY + 4);
+          ctx.fillText(Math.round(curC), w - pad.right + 7, tagY + 4);
           ctx.textAlign = "center";
           ctx.font = "bold 13px Inter, sans-serif";
         }
@@ -10963,6 +11093,10 @@
             startRound(state.roundIdx);
           }
         }
+      });
+      ["am-host-skip-btn", "intra-host-skip-btn", "settle-host-skip-btn"].forEach(id => {
+        const skipEl = $(id);
+        if (skipEl) skipEl.addEventListener("click", () => hostForceSkipOnlineStep());
       });
 
       // 盤中 ? 玩法彈窗（僅單人模式暫停；線上對戰與現場對戰絕不暫停盤面！）
