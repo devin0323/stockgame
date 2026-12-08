@@ -2516,6 +2516,62 @@
       font-size: 1.06rem;
     }
 
+    /* 多人對戰開局 3 秒全員同步倒數遮罩 */
+    .start-countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.22), rgba(7, 11, 18, 0.94) 68%);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .start-countdown-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 23, 38, 0.92);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 20px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(245, 158, 11, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .start-cd-num {
+      font-size: 6.4rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold-soft);
+      text-shadow: 0 0 32px rgba(251, 191, 36, 0.55);
+      margin: 8px 0;
+    }
+    .start-cd-num.is-pop {
+      animation: startCdPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes startCdPop {
+      0%   { transform: scale(1.42); opacity: 0.35; }
+      100% { transform: scale(1);    opacity: 1; }
+    }
+    .start-cd-sub {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .start-cd-meta {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    @media (max-width: 520px) {
+      .start-cd-num { font-size: 5rem; }
+      .start-countdown-card { padding: 26px 20px; }
+    }
+
     /* 非阻斷提示條 Toast */
     .app-toast {
       position: fixed;
@@ -2708,7 +2764,7 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="round-badge" id="host-script-badge">🎲 挑戰劇本</span>
             <span class="round-badge" id="host-pace-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">一般模式 45s</span>
-            <span class="online-mode-tag hidden" id="host-read-badge">⚡ 極速 10s/5s</span>
+            <span class="online-mode-tag hidden" id="host-read-badge">⚡ 急速 30s/15s</span>
             <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
           </div>
         </div>
@@ -2743,12 +2799,12 @@
               <div class="form-label-row" style="margin-bottom:5px;font-size:0.84rem;"><span>新聞閱讀節奏（全員準備即跳過）</span></div>
               <div class="read-speed-grid">
                 <button type="button" class="read-speed-btn active" data-read-speed="fast">
-                  <span class="read-speed-name">⚡ 極速版</span>
-                  <span class="read-speed-meta">早報 10s・焦點/盤中 5s</span>
+                  <span class="read-speed-name">⚡ 急速版</span>
+                  <span class="read-speed-meta">早報 30s・焦點/盤中 15s</span>
                 </button>
                 <button type="button" class="read-speed-btn" data-read-speed="relax">
-                  <span class="read-speed-name">☕ 寬裕版</span>
-                  <span class="read-speed-meta">早報 15s・焦點/盤中 8s</span>
+                  <span class="read-speed-name">☕ 寬鬆版</span>
+                  <span class="read-speed-meta">早報 60s・焦點/盤中 30s</span>
                 </button>
               </div>
             </div>
@@ -3242,6 +3298,16 @@
           <p><strong>Q / W / E</strong>：5X / 2X / 1X 多<br><strong>A / S / D</strong>：5X / 2X / 1X 空<br><strong>Space / 0</strong>：空手</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 多人對戰開局 3 秒全員同步倒數遮罩 -->
+  <div id="multi-start-countdown-overlay" class="start-countdown-overlay hidden">
+    <div class="start-countdown-card">
+      <span class="round-badge" id="start-cd-badge">⚔️ 線上對戰即將開始</span>
+      <div class="start-cd-num tabular" id="start-cd-num">3</div>
+      <div class="start-cd-sub" id="start-cd-sub">全員同步就緒，即將進入第 1 年盤前早報！</div>
+      <div class="start-cd-meta" id="start-cd-meta"></div>
     </div>
   </div>
 
@@ -6012,15 +6078,15 @@
     }
 
     const ONLINE_READ_SPEEDS = {
-      fast:  { id: "fast",  name: "極速版", badge: "⚡ 極速 10s/5s", boardSec: 10, spotSec: 5, intraNewsSec: 5, settleSec: 6 },
-      relax: { id: "relax", name: "寬裕版", badge: "☕ 寬裕 15s/8s", boardSec: 15, spotSec: 8, intraNewsSec: 8, settleSec: 8 }
+      fast:  { id: "fast",  name: "急速版", badge: "⚡ 急速 30s/15s", boardSec: 30, spotSec: 15, intraNewsSec: 15, settleSec: 10 },
+      relax: { id: "relax", name: "寬鬆版", badge: "☕ 寬鬆 60s/30s", boardSec: 60, spotSec: 30, intraNewsSec: 30, settleSec: 15 }
     };
 
     const state = {
       screen: "lobby",          // lobby | host-lobby | tutorial | game | final | remote
       role: "solo",             // solo | host | remote | online_host | online_guest
       roomMode: "host_live",    // host_live (現場對戰主持人模式) | online (線上對戰)
-      readSpeed: "fast",        // fast (10s/5s) | relax (15s/8s)
+      readSpeed: "fast",        // fast (30s/15s) | relax (60s/30s)
       roomId: "",
       myPlayerId: "",
       myJoinedAt: 0,
@@ -6278,6 +6344,9 @@
 
     function showScreen(name) {
       state.screen = name;
+      if (name === "lobby" || name === "game" || name === "final") {
+        hideMultiStartCountdown();
+      }
       ["lobby", "host-lobby", "tutorial", "game", "final", "remote"].forEach(s => {
         const el = $(`${s}-screen`);
         if (el) el.classList.toggle("hidden", s !== name);
@@ -6293,6 +6362,42 @@
       ["overlay-premarket", "overlay-intraday-news", "overlay-settle", "overlay-aftermarket"].forEach(id => {
         $(id).classList.add("hidden");
       });
+    }
+
+    let lastStartCdDigit = null;
+    function showMultiStartCountdown(secLeft, mode = "online", metaOverride = null) {
+      const ov = $("multi-start-countdown-overlay");
+      if (!ov) return;
+      const isOnline = (mode === "online");
+      const digit = Math.max(1, Math.min(3, Math.ceil(Number(secLeft || 3))));
+      $("start-cd-badge").textContent = isOnline ? "⚔️ 線上對戰即將開始" : "🖥️ 現場對戰即將開始";
+      $("start-cd-sub").textContent = isOnline
+        ? "全員同步就緒，即將進入第 1 年盤前早報！"
+        : "主持人已開啟對戰，請準備好下單！";
+      if (metaOverride !== null) {
+        $("start-cd-meta").textContent = metaOverride;
+      } else {
+        const scriptTxt = state.scriptMode === "challenge" ? "🎲 挑戰劇本（5 年）" : "📘 經典劇本（7 年）";
+        const paceTxt = `${getTiming().name} ${getTiming().intraSec}s`;
+        $("start-cd-meta").textContent = isOnline
+          ? `${scriptTxt}・${paceTxt}・${getReadSpeedCfg().badge}`
+          : `${scriptTxt}・${paceTxt}`;
+      }
+      const numEl = $("start-cd-num");
+      if (lastStartCdDigit !== digit || ov.classList.contains("hidden")) {
+        lastStartCdDigit = digit;
+        numEl.textContent = String(digit);
+        numEl.classList.remove("is-pop");
+        void numEl.offsetWidth;
+        numEl.classList.add("is-pop");
+      }
+      ov.classList.remove("hidden");
+    }
+
+    function hideMultiStartCountdown() {
+      const ov = $("multi-start-countdown-overlay");
+      if (ov) ov.classList.add("hidden");
+      lastStartCdDigit = null;
     }
 
     function updateMobileToggleBar() {
@@ -6877,6 +6982,7 @@
       $("host-read-badge").classList.toggle("hidden", !isOnline);
       $("host-settings-wrap").classList.toggle("hidden", isGuest);
       $("host-start-game-btn").classList.toggle("hidden", isGuest);
+      $("host-start-game-btn").disabled = (state.phase === "starting");
       $("host-start-game-btn").textContent = isOnline ? "🚀 開始線上對戰" : "🚀 開始現場對戰";
       $("online-guest-wait-pill").classList.toggle("hidden", !isGuest);
       $("open-demo-phone-btn").classList.toggle("hidden", isGuest);
@@ -6890,6 +6996,7 @@
     function openHostLobby(mode = "host_live") {
       NetSync.stopAllListeners();
       stopHostHeartbeat();
+      hideMultiStartCountdown();
       state.roomMode = (mode === "online") ? "online" : "host_live";
       state.role = (state.roomMode === "online") ? "online_host" : "host";
       BGM.setRemoteSilent(false);
@@ -7000,7 +7107,14 @@
     }
 
     async function startHostGame() {
+      if (state.phase === "starting") return;
       const isOnline = (state.roomMode === "online");
+      const startBtn = $("host-start-game-btn");
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.textContent = "⏳ 同步開局中...";
+      }
+
       state.role = isOnline ? "online_host" : "host";
       BGM.setRemoteSilent(false);
       state.isPractice = false;
@@ -7037,17 +7151,27 @@
 
       prepareActiveScript();
       if (isOnline) {
-        // 線上對戰：開局一次性寫入整局劇本，所有 Guest 只需下載 1 次
+        // 線上對戰：開局一次性寫入整局劇本，所有 Guest 在 3 秒倒數期間就會預先下載完成
         await NetSync.writeRoomScript(state.roomId, state.activeRounds);
         startHostHeartbeat();
       }
 
-      showScreen("game");
-      openPremarketBriefing(0);
+      // 全員同步 3 秒開局倒數（所有玩家畫面同步彈出 3→2→1 倒數）
+      state.phase = "starting";
+      state.phaseTimeLeft = 3.0;
+      state.stepKey = "";
+      showMultiStartCountdown(state.phaseTimeLeft, state.roomMode);
+      pushHostStateNow();
 
       if (state.rafId) cancelAnimationFrame(state.rafId);
       state.lastFrameTs = performance.now();
       state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function finishHostStartCountdown() {
+      hideMultiStartCountdown();
+      showScreen("game");
+      openPremarketBriefing(0);
     }
 
     // -------------------------------------------------------------------------
@@ -7305,11 +7429,25 @@
       // 等待大廳同步
       if (rs.phase === "lobby") {
         state.phase = "lobby";
+        hideMultiStartCountdown();
         configureHostLobbyUI();
         renderHostLobbyRoster();
         if (state.screen !== "host-lobby") showScreen("host-lobby");
         return;
       }
+
+      // 開局 3 秒全員同步倒數（同時於背景預載 script.json，倒數歸零瞬間零延遲進入遊戲！）
+      if (rs.phase === "starting") {
+        state.phase = "starting";
+        state.phaseTimeLeft = Number(rs.phaseTimeLeft ?? 3);
+        if (state.guestScriptLoadedRoom !== state.roomId || state.activeRounds.length === 0) {
+          ensureGuestScriptLoaded(state.roomId);
+        }
+        showMultiStartCountdown(state.phaseTimeLeft, "online");
+        return;
+      }
+
+      hideMultiStartCountdown();
 
       // 開局後先一次性載入整局 script.json
       if (state.guestScriptLoadedRoom !== state.roomId || state.activeRounds.length === 0) {
@@ -9204,6 +9342,10 @@
 
       // 線上對戰 Guest 端：專責 60fps 冷卻條、倒數平滑顯示與自動房主移交監控
       if (state.role === "online_guest") {
+        if (state.phase === "starting") {
+          state.phaseTimeLeft = Math.max(0, state.phaseTimeLeft - dt);
+          showMultiStartCountdown(state.phaseTimeLeft, "online");
+        }
         if (state.screen === "game") {
           if (state.cdRemainingMs > 0) {
             state.cdRemainingMs = Math.max(0, state.cdRemainingMs - dtMs);
@@ -9238,6 +9380,20 @@
         if (state.screen === "game" || state.screen === "host-lobby") {
           state.rafId = requestAnimationFrame(gameLoop);
         }
+        return;
+      }
+
+      // 多人對戰房主開局 3 秒全員倒數（於等待大廳疊加倒數，歸零即同步開戰）
+      if (isHostAuthority() && state.phase === "starting") {
+        state.phaseTimeLeft -= dt;
+        showMultiStartCountdown(state.phaseTimeLeft, state.roomMode);
+        if (now - state.lastNetPushTs >= 400) {
+          pushHostStateNow();
+        }
+        if (state.phaseTimeLeft <= 0) {
+          finishHostStartCountdown();
+        }
+        state.rafId = requestAnimationFrame(gameLoop);
         return;
       }
 
@@ -9342,7 +9498,7 @@
         }
       }
 
-      if (state.screen === "game") {
+      if (state.screen === "game" || (isHostAuthority() && state.phase === "starting")) {
         state.rafId = requestAnimationFrame(gameLoop);
       }
     }
@@ -10009,7 +10165,8 @@
         yearHistory: [],
         myTimeline: [],
         roomState: null,
-        savedGhost: false
+        savedGhost: false,
+        startingTimeLeft: 0
       });
 
       $("rem-room-tag").textContent = `房號 ${roomId}`;
@@ -10028,6 +10185,13 @@
           updateRemoteCooldownUI();
           if (remote.cdRemainingMs === 0) renderRemoteOrderButtons();
         }
+        if (remote.roomState && remote.roomState.phase === "starting" && remote.startingTimeLeft > 0) {
+          remote.startingTimeLeft = Math.max(0, remote.startingTimeLeft - 0.05);
+          const rs = remote.roomState;
+          const sTxt = rs.scriptMode === "classic" ? "📘 經典劇本（7 年）" : "🎲 挑戰劇本（5 年）";
+          const pInfo = getPaceInfo(rs.pace);
+          showMultiStartCountdown(remote.startingTimeLeft, "host_live", `${sTxt}・${pInfo.name} ${pInfo.intraSec}s`);
+        }
       }, 50);
 
       showScreen("remote");
@@ -10039,6 +10203,16 @@
       if (!rs || !rs.phase) return;
       remote.roomState = rs;
       let dirty = false;
+
+      if (rs.phase === "starting") {
+        remote.startingTimeLeft = Number(rs.phaseTimeLeft ?? 3);
+        const sTxt = rs.scriptMode === "classic" ? "📘 經典劇本（7 年）" : "🎲 挑戰劇本（5 年）";
+        const pInfo = getPaceInfo(rs.pace);
+        showMultiStartCountdown(remote.startingTimeLeft, "host_live", `${sTxt}・${pInfo.name} ${pInfo.intraSec}s`);
+      } else {
+        remote.startingTimeLeft = 0;
+        hideMultiStartCountdown();
+      }
 
       // 1. 新回合盤前啟動（自動發放斷頭紓困金／保留跨回合留倉）
       if (rs.roundStartSeq && rs.roundStartSeq > remote.lastRoundStartSeq) {
@@ -10303,9 +10477,11 @@
       $("remote-final-body").classList.add("hidden");
 
       const phase = rs ? rs.phase : "lobby";
-      $("rem-round-badge").textContent = phase === "premarket_news"
-        ? `第 ${rs.roundNum} 年早報`
-        : (rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤");
+      $("rem-round-badge").textContent = phase === "starting"
+        ? "即將開戰"
+        : (phase === "premarket_news"
+          ? `第 ${rs.roundNum} 年早報`
+          : (rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤"));
       $("rem-price").textContent = Number(liveP).toFixed(1).replace(/\.0$/, "");
 
       const posRoi = calcPositionRoi(remote, liveP);
@@ -10330,6 +10506,9 @@
       if (phase === "lobby") {
         bTitle.textContent = "⏳ 等待主持人開始遊戲";
         bDesc.textContent = "報到成功！請看大螢幕，開盤前 5 秒開放下單。";
+      } else if (phase === "starting") {
+        bTitle.textContent = `🚀 對戰即將開始（${Math.max(1, Math.ceil(remote.startingTimeLeft || rs.phaseTimeLeft || 3))}s）`;
+        bDesc.textContent = "全員同步倒數中，馬上進入第 1 年！";
       } else if (phase === "premarket_news") {
         bTitle.textContent = `📰 第 ${rs.roundNum} 年盤前早報`;
         bDesc.textContent = rs.afterMarketHeadline
@@ -10441,7 +10620,7 @@
         });
       });
 
-      // 線上對戰閱讀節奏切換（極速版 10s/5s vs. 寬裕版 15s/8s）
+      // 線上對戰閱讀節奏切換（急速版 30s/15s vs. 寬鬆版 60s/30s）
       document.querySelectorAll(".read-speed-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.readSpeed = btn.dataset.readSpeed === "relax" ? "relax" : "fast";
