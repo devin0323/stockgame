@@ -4144,31 +4144,33 @@
     ];
 
     /* =========================================================================
-       1.5 雙劇本 v7 13 角色統一洗牌袋 ＋ 短線(1~3根)／長線(6~24根) ＋ 半年盤整引爆引擎
-           ● 三大長線支柱：📺 皓哥（總經隨機梗庫）、🦈 孟公（直白優缺點）、🌟 元神（長線主力）
-           ● 全 13 位角色統一洗牌袋（看板／焦點／盤中全員參與，低重複率、零角色神隱）
-           ● 短線影響縮為 1~3 根；挑戰劇本隨機安排 1~2 年「前 6 月盤整 → 第 6 月新聞引爆突破」
-           ● 全數新聞內文 100% 入戲零破梗，解析留待終局真相揭曉
+       1.5 雙劇本 v8 13 角色統一洗牌袋 ＋ 盤中限定 FED 鮑爾跳空 ＋ 走勢對齊引擎
+           ● 盤前長線支柱：🦈 孟公（直白優缺點）、🌟 元神（長線主力）、🏛️ 外資／法人
+           ● 盤中限定重磅：🏛️ FED 主席・鮑爾（僅兩種台詞：Good afternoon 向下跳空 ≥5%／Hello everyone 向上跳空 ≥5%）
+           ● 全數盤中新聞先算當下真實走勢再依多空順勢／反轉池抽文案，徹底杜絕「大漲卻喊跌很久」
+           ● 反轉年先走 1~2 根原趨勢慣性再轉折，並截斷跨年反向長線餘波
        ========================================================================= */
     const NEWS_ROLES = {
-      company:     { id: "company",     cat: "公司",   name: "公司公告",   badge: "🏢 公司公告",       color: "#f59e0b", bg: "rgba(245, 158, 11, 0.18)", text: "#fcd34d" },
-      institution: { id: "institution", cat: "法人",   name: "外資／法人", badge: "🏛️ 外資／法人",     color: "#38bdf8", bg: "rgba(56, 189, 248, 0.18)", text: "#7dd3fc" },
-      media:       { id: "media",       cat: "媒體",   name: "財經媒體",   badge: "📰 財經媒體",       color: "#ec4899", bg: "rgba(236, 72, 153, 0.20)", text: "#fbcfe8" },
-      haoge:       { id: "haoge",       cat: "主播",   name: "皓哥",       badge: "📺 主播・皓哥",     color: "#eab308", bg: "rgba(234, 179, 8, 0.20)",  text: "#fef08a" },
-      menggong:    { id: "menggong",    cat: "大戶",   name: "孟公",       badge: "🦈 大戶・孟公",     color: "#06b6d4", bg: "rgba(6, 182, 212, 0.20)",  text: "#a5f3fc" },
-      yuanshen:    { id: "yuanshen",    cat: "網紅",   name: "元神",       badge: "🌟 網紅・元神",     color: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fed7aa" },
-      ziyouren:    { id: "ziyouren",    cat: "操盤手", name: "自由人",     badge: "⚔️ 操盤手・自由人", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.22)", text: "#bfdbfe" },
-      qieyun:      { id: "qieyun",      cat: "投顧",   name: "且雲",       badge: "🎙️ 投顧・且雲",     color: "#fb7185", bg: "rgba(251, 113, 133, 0.22)", text: "#fecdd3" },
-      laosan:      { id: "laosan",      cat: "投顧",   name: "老三",       badge: "🎙️ 投顧・老三",     color: "#6366f1", bg: "rgba(99, 102, 241, 0.22)", text: "#c7d2fe" },
-      chaichai:    { id: "chaichai",    cat: "投顧",   name: "拆拆",       badge: "🎙️ 投顧・拆拆",     color: "#ef4444", bg: "rgba(239, 68, 68, 0.22)",  text: "#fecaca" },
-      weijia:      { id: "weijia",      cat: "投顧",   name: "偉嘉",       badge: "🎙️ 投顧・偉嘉",     color: "#22c55e", bg: "rgba(34, 197, 94, 0.22)",  text: "#bbf7d0" },
-      ba00:        { id: "ba00",        cat: "網紅",   name: "巴00",       badge: "🌟 網紅・巴00",     color: "#a855f7", bg: "rgba(168, 85, 247, 0.22)", text: "#e9d5ff" },
-      kaisi:       { id: "kaisi",       cat: "網紅",   name: "開斯",       badge: "🌟 網紅・開斯",     color: "#14b8a6", bg: "rgba(20, 184, 166, 0.22)", text: "#99f6e4" }
+      company:     { id: "company",     cat: "公司",   name: "公司公告",     badge: "🏢 公司公告",       color: "#f59e0b", bg: "rgba(245, 158, 11, 0.18)", text: "#fcd34d" },
+      institution: { id: "institution", cat: "法人",   name: "外資／法人",   badge: "🏛️ 外資／法人",     color: "#38bdf8", bg: "rgba(56, 189, 248, 0.18)", text: "#7dd3fc" },
+      media:       { id: "media",       cat: "媒體",   name: "財經媒體",     badge: "📰 財經媒體",       color: "#ec4899", bg: "rgba(236, 72, 153, 0.20)", text: "#fbcfe8" },
+      powell:      { id: "powell",      cat: "聯準會", name: "FED 主席鮑爾", badge: "🏛️ FED 主席・鮑爾", color: "#eab308", bg: "rgba(234, 179, 8, 0.22)",  text: "#fef08a", intradayOnly: true },
+      menggong:    { id: "menggong",    cat: "大戶",   name: "孟公",         badge: "🦈 大戶・孟公",     color: "#06b6d4", bg: "rgba(6, 182, 212, 0.20)",  text: "#a5f3fc" },
+      yuanshen:    { id: "yuanshen",    cat: "網紅",   name: "元神",         badge: "🌟 網紅・元神",     color: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fed7aa" },
+      ziyouren:    { id: "ziyouren",    cat: "操盤手", name: "自由人",       badge: "⚔️ 操盤手・自由人", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.22)", text: "#bfdbfe" },
+      qieyun:      { id: "qieyun",      cat: "投顧",   name: "且雲",         badge: "🎙️ 投顧・且雲",     color: "#fb7185", bg: "rgba(251, 113, 133, 0.22)", text: "#fecdd3" },
+      laosan:      { id: "laosan",      cat: "投顧",   name: "老三",         badge: "🎙️ 投顧・老三",     color: "#6366f1", bg: "rgba(99, 102, 241, 0.22)", text: "#c7d2fe" },
+      chaichai:    { id: "chaichai",    cat: "投顧",   name: "拆拆",         badge: "🎙️ 投顧・拆拆",     color: "#ef4444", bg: "rgba(239, 68, 68, 0.22)",  text: "#fecaca" },
+      weijia:      { id: "weijia",      cat: "投顧",   name: "偉嘉",         badge: "🎙️ 投顧・偉嘉",     color: "#22c55e", bg: "rgba(34, 197, 94, 0.22)",  text: "#bbf7d0" },
+      ba00:        { id: "ba00",        cat: "網紅",   name: "巴00",         badge: "🌟 網紅・巴00",     color: "#a855f7", bg: "rgba(168, 85, 247, 0.22)", text: "#e9d5ff" },
+      kaisi:       { id: "kaisi",       cat: "網紅",   name: "開斯",         badge: "🌟 網紅・開斯",     color: "#14b8a6", bg: "rgba(20, 184, 166, 0.22)", text: "#99f6e4" }
     };
 
     const ALL_ROLE_IDS = Object.keys(NEWS_ROLES);
-    const LONG_PILLAR_IDS = ["haoge", "menggong", "yuanshen", "institution"];
-    const NOISE_ELIGIBLE_ROLES = ALL_ROLE_IDS.filter(id => id !== "company" && id !== "haoge");
+    const PREMARKET_ROLE_IDS = ALL_ROLE_IDS.filter(id => id !== "company" && id !== "powell");
+    const SPOTLIGHT_ROLE_IDS = ALL_ROLE_IDS.filter(id => id !== "powell");
+    const LONG_PILLAR_IDS = ["menggong", "yuanshen", "institution"];
+    const NOISE_ELIGIBLE_ROLES = ALL_ROLE_IDS.filter(id => id !== "company" && id !== "powell");
 
     const OTHER_INDUSTRIES = [
       { name: "遠洋航運", stock: "紅海航運", bullTitle: "運價連飆！遠洋航運艙位爆滿、獲利上修", bullBody: "塞港與繞道推升貨櫃報價，航運股吸金熱度攀升。", bearTitle: "運價雪崩！遠洋航運新船過剩、利潤急縮", bearBody: "新船集中下水壓低運價，法人下修航運評等。" },
@@ -4300,77 +4302,34 @@
       ]
     };
 
-    // ★ 皓哥動態隨機組句引擎（18 組不重複冷面梗 × 12 組總經指標，單局零重複！）
-    const HAOGE_JOKES = {
-      bull: [
-        { id: "h_peach",  lead: "別把出廠記憶當陪產——『初極狹，復行數十步，豁然開朗』！", tail: "視角切回長線總經，這波正要豁然開朗！" },
-        { id: "h_doc",    lead: "記得中世紀老醫生的手會抖嗎？眼睛可以亂瞄、手別亂砍單！", tail: "總經順風車都發動了，別手一抖就把好部位賣飛！" },
-        { id: "h_car",    lead: "各位都要開盤了先繫好安全帶，這班總經順風車要加速了！", tail: "基本面跟資金面一起點火，別在路邊看人超車！" },
-        { id: "h_photo",  lead: "相親別只看精修照，總經數據素顏就很能打！", tail: "真實經濟數字站穩腳步，這波多頭可不是濾鏡修出來的！" },
-        { id: "h_buffet", lead: "吃 buffet 專挑炒飯裝飽最虧，真正的主菜現在才上桌！", tail: "低檔滿手現金看著行情起飛，回頭只會越想越餓！" },
-        { id: "h_pill",   lead: "大家搶著在低檔追空，小心像神燈『長高丸』一樣事與願違！", tail: "當市場預期跟總經拐點背道而馳，耐心站在對的一邊就贏！" },
-        { id: "h_pastor", lead: "別傻傻幫朋友拖住牧師一小時，結果牧師根本沒娶老婆！", tail: "別套用市場片面悲觀劇本，總經數據已經悄悄轉向了！" },
-        { id: "h_gamble", lead: "黃賭毒三樣我們潔身自愛，我黃某與賭毒不共戴天！", tail: "順著總經資金大潮穩穩配置，不用豪賭也能躺著看風景！" },
-        { id: "h_gym",    lead: "別像辦了健身房年卡卻從來沒踏進去一樣，光看不行動！", tail: "總經體質已經練壯了，該進場跟上景氣節奏的時候別猶豫！" }
-      ],
-      bear: [
-        { id: "h_boss",   lead: "泡沫總不會被一根老二戳破吧？但管不住槓桿它可就變你老大！", tail: "資金面正在收傘，高檔失控硬扛風險只會反被市場教訓！" },
-        { id: "h_onsen",  lead: "泡溫泉水太燙還硬撐裝沒事，最後只會自己暈在池子裡！", tail: "總經環境已經過熱轉緊，該起身降溫時千萬別死撐！" },
-        { id: "h_red",    lead: "體檢報告整排紅字還直接跳過只看身高體重，哪有這種事？", tail: "忽略利率與流動性警訊，高檔開槓桿跟央行對賭壓力會很大！" },
-        { id: "h_pastor2",lead: "別幫朋友拖住牧師一小時，最後發現牧師根本沒娶老婆！", tail: "只看單一樂觀標題卻沒看總經逆風，小心走進別人的劇本！" },
-        { id: "h_gamble2",lead: "我黃某與賭毒不共戴天！高檔開 5X 硬拚央行就是純豪賭！", tail: "總經資金收緊週期裡，先活下來比什麼都重要！" },
-        { id: "h_doc2",   lead: "老醫生的手會抖——眼睛可以亂瞄，手真的不要亂摸亂接刀！", tail: "總經還沒回魂前手一抖亂抄底，下錯單壓力可就大了！" },
-        { id: "h_pants",  lead: "減肥不忌口只買大一號褲子，數字不會自己變好看！", tail: "通膨與高利率還沒真正消退前，別拿假象安慰自己！" },
-        { id: "h_peach2", lead: "算命說你今年走桃花，結果仔細一看全是爛桃花！", tail: "表面看似熱鬧的行情背後其實總經逆風陣陣，別被沖昏頭！" },
-        { id: "h_mask",   lead: "熬夜通宵還敷面膜裝精神好，身體終究還是會抗議的！", tail: "高利率抽走市場活水，企業資本支出遲早要面對現實！" }
-      ]
-    };
-
-    const HAOGE_MACROS = {
-      bull: [
-        { id: "m_pmi",   txt: "ISM 製造業 PMI 連兩月站回擴張區、新訂單指數翻揚" },
-        { id: "m_cpi",   txt: "核心 CPI 通膨連三降，央行降息循環正式倒數計時" },
-        { id: "m_liq",   txt: "央行放水搭 M2 貨幣供給回升，全球熱錢重新回流科技股" },
-        { id: "m_job",   txt: "非農就業穩健且薪資通膨受控，經濟軟著陸機率大幅攀升" },
-        { id: "m_capex", txt: "全球雲端與企業資本支出同步上修，景氣領先指標全面轉暖" },
-        { id: "m_yield", txt: "10 年期美債殖利率自高點明顯回落，科技股估值壓力大減" }
-      ],
-      bear: [
-        { id: "m_hike",  txt: "核心通膨反彈迫使央行轉鷹，利率高檔鎖喉資金成本飆升" },
-        { id: "m_bond",  txt: "10 年期美債殖利率急飆破關鍵壓力，高估值科技股首當其衝" },
-        { id: "m_qt",    txt: "聯準會加速縮表搭配強勢美元抽離流動性，市場活水驟減" },
-        { id: "m_pmi_d", txt: "全球製造業 PMI 跌破榮枯線、終端消費信心指數連月下滑" },
-        { id: "m_tar",   txt: "跨境關稅政策升溫推高進口物價，企業資本支出全面轉趨保守" },
-        { id: "m_cred",  txt: "企業融資利差擴大且消費動能降溫，總經領先指標正式翻空" }
-      ]
-    };
-
-    function buildHaogeDynamicNews(pos, trend, scriptCtx, isIntraday = false) {
-      const key = `${pos}-${trend}`;
-      const isBull = ["多頭-趨勢開始前", "多頭-趨勢中", "中繼-趨勢開始前", "中繼-趨勢中", "空頭-趨勢反轉"].includes(key);
-      const dirKey = isBull ? "bull" : "bear";
-      const usedJokes = (scriptCtx && scriptCtx.usedHaogeJokes) || new Set();
-      const usedMacros = (scriptCtx && scriptCtx.usedHaogeMacros) || new Set();
-
-      const jokePool = HAOGE_JOKES[dirKey].filter(j => !usedJokes.has(j.id));
-      const macroPool = HAOGE_MACROS[dirKey].filter(m => !usedMacros.has(m.id));
-      const joke = pickOne(jokePool.length > 0 ? jokePool : HAOGE_JOKES[dirKey]);
-      const macro = pickOne(macroPool.length > 0 ? macroPool : HAOGE_MACROS[dirKey]);
-      usedJokes.add(joke.id);
-      usedMacros.add(macro.id);
-
-      const prefix = isIntraday ? "皓哥快報" : "皓哥開講";
-      const cS = isBull ? (key === "空頭-趨勢反轉" || key === "多頭-趨勢中" ? 1.3 : 1.2) : (key === "空頭-趨勢開始前" ? -1.3 : -1.2);
-      const rS = isBull ? 0.2 : -0.2;
+    // ★ FED 主席鮑爾（盤中限定角色：僅有兩種台詞，分別觸發下個月開盤向下／向上跳空至少 5%）
+    function buildPowellIntradayNews(afterMonth, targetDir) {
+      const isDovish = targetDir > 0;
+      const role = NEWS_ROLES.powell;
+      if (isDovish) {
+        return attachHorizonScores({
+          afterMonth,
+          roleId: "powell", roleCat: role.cat, roleName: role.name, category: role.badge,
+          industryTag: "總經（利率決議）", isSameIndustry: true, topicLabel: "FED 利率會議",
+          title: "FED 主席鮑爾：「Hello everyone.」",
+          content: "聯準會利率會議釋出明確降息與寬鬆訊號，市場流動性預期大幅升溫！",
+          effect: "多", contentScore: 1.5, roleScore: 0.3,
+          effectType: "powell_gap", noEffect: false,
+          gapDir: 1, gapMinPct: 0.05,
+          truthTag: "鮑爾「Hello everyone」偏鴿降息（次月向上跳空 ≥ 5%）"
+        }, 0.55, 0.45);
+      }
       return attachHorizonScores({
-        roleId: "haoge", roleCat: "主播", roleName: NEWS_ROLES.haoge.name, category: NEWS_ROLES.haoge.badge,
-        industryTag: "總經（全市場）", isSameIndustry: true, topicLabel: "總經趨勢",
-        title: `${prefix}：「${joke.lead}」`,
-        content: `「${macro.txt}，${joke.tail}」`,
-        effect: isBull ? "多" : "空", contentScore: cS, roleScore: rS,
-        effectType: "long_steady", noEffect: false,
-        truthTag: isBull ? "皓哥總經偏多（長線 80%）" : "皓哥總經偏空（長線 80%）"
-      }, 0.20, 0.80);
+        afterMonth,
+        roleId: "powell", roleCat: role.cat, roleName: role.name, category: role.badge,
+        industryTag: "總經（利率決議）", isSameIndustry: true, topicLabel: "FED 利率會議",
+        title: "FED 主席鮑爾：「Good afternoon.」",
+        content: "聯準會利率會議立場偏鷹、暗示升息並維持限制性高利率，資金緊縮衝擊全市場！",
+        effect: "空", contentScore: -1.5, roleScore: -0.3,
+        effectType: "powell_gap", noEffect: false,
+        gapDir: -1, gapMinPct: 0.05,
+        truthTag: "鮑爾「Good afternoon」偏鷹升息（次月向下跳空 ≥ 5%）"
+      }, 0.55, 0.45);
     }
 
     // ★ 孟公（直白大戶：不嗆人，直接說出優缺點＋操作思維邏輯，短 30% / 長 70%）
@@ -4465,14 +4424,13 @@
     function createScriptContext() {
       return {
         ltPillarBag: createShuffleBag(LONG_PILLAR_IDS),
-        globalRoleBag: createShuffleBag(ALL_ROLE_IDS.filter(id => id !== "company")),
-        spotlightBag: createShuffleBag(ALL_ROLE_IDS),
-        intradayBag: createShuffleBag(ALL_ROLE_IDS),
+        globalRoleBag: createShuffleBag(PREMARKET_ROLE_IDS),
+        spotlightBag: createShuffleBag(SPOTLIGHT_ROLE_IDS),
+        intradayBag: createShuffleBag(ALL_ROLE_IDS.filter(id => id !== "powell")),
         noiseBag: createShuffleBag(NOISE_ELIGIBLE_ROLES),
-        usedHaogeJokes: new Set(),
-        usedHaogeMacros: new Set(),
         usedIntradayTitles: new Set(),
-        lastPillar: null
+        lastPillar: null,
+        powellGameCount: 0
       };
     }
 
@@ -4490,38 +4448,39 @@
 
     function makeCrossIndustryNews(roleId, isIntraday = false) {
       const ind = pickOne(OTHER_INDUSTRIES);
-      const role = NEWS_ROLES[roleId] || NEWS_ROLES.institution;
+      const safeRoleId = (roleId === "powell" || !NEWS_ROLES[roleId]) ? "institution" : roleId;
+      const role = NEWS_ROLES[safeRoleId] || NEWS_ROLES.institution;
       const isBull = Math.random() < 0.52;
       let title = isBull ? ind.bullTitle : ind.bearTitle;
       let body = isBull ? ind.bullBody : ind.bearBody;
 
-      if (roleId === "media") {
+      if (safeRoleId === "media") {
         title = isBull ? `【頭版熱議】${ind.name}大爆發！${ind.stock}掀搶買潮！` : `【震撼頭條】${ind.name}警報大響！${ind.stock}獲利拉警報！`;
-      } else if (roleId === "qieyun") {
+      } else if (safeRoleId === "qieyun") {
         title = `且雲：「保護大家的心❤️ ${ind.name}大家庭不要怕，${ind.stock}多軍集合！」`;
         body = `「我一直滿水位看好${ind.name}，跟著且雲安心出遊、明天數錢🥰」`;
-      } else if (roleId === "menggong") {
+      } else if (safeRoleId === "menggong") {
         title = `孟公筆記：「${ind.stock}（${ind.name}）${isBull ? "優點是需求強勁，缺點是短線漲多震盪大" : "優點是殖利率高，缺點是產業庫存過高"}。」`;
         body = `大戶直白拆解${ind.name}優缺點與操作取捨。`;
-      } else if (roleId === "ziyouren") {
+      } else if (safeRoleId === "ziyouren") {
         title = `自由人筆記：「${ind.stock}（${ind.name}）${isBull ? "帶量突破箱體，短線試多" : "爆量破短均，短線翻空"}。」`;
         body = `專職操盤手分享${ind.name}短線 1~3 根操作紀律。`;
-      } else if (roleId === "chaichai") {
+      } else if (safeRoleId === "chaichai") {
         title = `拆拆：「${ind.name}賺翻了，${ind.stock}現在不買更待何時！」`;
         body = `「看看${ind.name}這波營收動能，買進${ind.stock}抱緊就對了！」`;
-      } else if (roleId === "weijia") {
+      } else if (safeRoleId === "weijia") {
         title = `偉嘉：「${ind.name}泡沫快破了，${ind.stock}準備崩盤！」`;
         body = `「${ind.name}高檔滿手籌碼，等著看${ind.stock}一路往下摔！」`;
-      } else if (roleId === "laosan") {
+      } else if (safeRoleId === "laosan") {
         title = `老三：「${ind.stock}（${ind.name}）均線${isBull ? "帶量突破" : "跌破支撐"}，短線留意！」`;
         body = `技術派點名${ind.name}線型轉折，操作以短打為主。`;
-      } else if (roleId === "yuanshen") {
+      } else if (safeRoleId === "yuanshen") {
         title = `元神分享：「長線主力資金正往${ind.name}龍頭集中」`;
         body = `盤後拆解${ind.name}供需循環，引發粉絲討論${ind.stock}機會。`;
-      } else if (roleId === "ba00") {
+      } else if (safeRoleId === "ba00") {
         title = `巴00 高調曬單：「${isBull ? "歐印做多" : "重倉放空"}${ind.stock}（${ind.name}）！」`;
         body = `人氣網紅直播貼出${ind.name}對帳單，聊天室刷滿留言。`;
-      } else if (roleId === "kaisi") {
+      } else if (safeRoleId === "kaisi") {
         title = `開斯分享：「${ind.stock}（${ind.name}）空單進場，先賺一波回檔！」`;
         body = `網紅貼出${ind.name}放空單，看短線漲多修正。`;
       } else if (isIntraday) {
@@ -4540,13 +4499,13 @@
       };
     }
 
-    // 依 (pos, trend) 生成「有效」新聞（v7：全 13 位角色＋短線 1~3 根／長線 6~24 根＋100% 無破梗）
+    // 依 (pos, trend) 生成「盤前有效」新聞（鮑爾僅限盤中，絕不出現在盤前）
     function createSameIndustryNews(roleId, pos, trend, options = {}) {
-      const role = NEWS_ROLES[roleId] || NEWS_ROLES.company;
+      const safeId = (roleId === "powell" || !NEWS_ROLES[roleId]) ? "institution" : roleId;
+      const role = NEWS_ROLES[safeId] || NEWS_ROLES.company;
       const key = `${pos}-${trend}`;
       const usedTopics = options.usedTopics || null;
       const custom = options.companyCustom || null;
-      const scriptCtx = options.scriptCtx || null;
       const fundPool = V3_FUNDAMENTALS[key] || V3_FUNDAMENTALS["多頭-趨勢中"];
 
       const pickFund = (pool) => {
@@ -4557,20 +4516,23 @@
         return chosen;
       };
 
-      if (roleId === "company") {
+      if (safeId === "company") {
         const it = pickFund(fundPool);
+        const cScoreVal = (custom && custom.cScore !== undefined) ? custom.cScore : it.cScore;
+        const effVal = (custom && custom.effect) ? custom.effect : it.effect;
+        const truthVal = (custom && custom.truthTag) ? custom.truthTag : `長線基本面｜${it.truthTag}`;
         return attachHorizonScores({
           roleId: "company", roleCat: "公司", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: (custom && custom.topic) || it.topic,
           title: (custom && custom.title) || it.title,
           content: (custom && custom.body) || it.body,
-          effect: it.effect, contentScore: it.cScore, roleScore: 0.0,
+          effect: effVal, contentScore: cScoreVal, roleScore: 0.0,
           effectType: "steady", noEffect: false,
-          truthTag: `長線基本面｜${it.truthTag}`
+          truthTag: truthVal
         }, 0.30, 0.70);
       }
 
-      if (roleId === "institution") {
+      if (safeId === "institution") {
         if (key === "多頭-趨勢開始前" && Math.random() < 0.65) {
           return attachHorizonScores({
             roleId: "institution", roleCat: "法人", roleName: role.name, category: role.badge,
@@ -4607,7 +4569,7 @@
         }, 0.35, 0.65);
       }
 
-      if (roleId === "media") {
+      if (safeId === "media") {
         const mPool = V3_MEDIA_NEWS[key] || V3_MEDIA_NEWS["多頭-趨勢反轉"];
         const it = pickOne(mPool);
         return attachHorizonScores({
@@ -4620,11 +4582,7 @@
         }, 0.65, 0.35);
       }
 
-      if (roleId === "haoge") {
-        return buildHaogeDynamicNews(pos, trend, scriptCtx, false);
-      }
-
-      if (roleId === "menggong") {
+      if (safeId === "menggong") {
         const it = V6_MENGGONG[key] || V6_MENGGONG["多頭-趨勢中"];
         return attachHorizonScores({
           roleId: "menggong", roleCat: "大戶", roleName: role.name, category: role.badge,
@@ -4636,7 +4594,7 @@
         }, 0.30, 0.70);
       }
 
-      if (roleId === "yuanshen") {
+      if (safeId === "yuanshen") {
         const it = V7_YUANSHEN[key] || V7_YUANSHEN["多頭-趨勢中"];
         return attachHorizonScores({
           roleId: "yuanshen", roleCat: "網紅", roleName: role.name, category: role.badge,
@@ -4648,7 +4606,7 @@
         }, 0.25, 0.75);
       }
 
-      if (roleId === "ziyouren") {
+      if (safeId === "ziyouren") {
         const it = V6_ZIYOUREN[key] || V6_ZIYOUREN["多頭-趨勢中"];
         return attachHorizonScores({
           roleId: "ziyouren", roleCat: "操盤手", roleName: role.name, category: role.badge,
@@ -4660,7 +4618,7 @@
         }, 0.85, 0.15);
       }
 
-      if (roleId === "qieyun") {
+      if (safeId === "qieyun") {
         const it = V6_QIEYUN[key] || V6_QIEYUN["多頭-趨勢中"];
         return attachHorizonScores({
           roleId: "qieyun", roleCat: "投顧", roleName: role.name, category: role.badge,
@@ -4674,13 +4632,21 @@
 
       const isBull = ["多頭-趨勢開始前", "多頭-趨勢中", "中繼-趨勢開始前", "中繼-趨勢中", "空頭-趨勢反轉"].includes(key);
 
-      if (roleId === "laosan") {
+      if (safeId === "laosan") {
+        let laosanTitle;
+        if (isBull) {
+          laosanTitle = (key === "空頭-趨勢反轉")
+            ? "老三：「急跌後月 K 站回短均，短線 1~3 個月留意止跌翻多！」"
+            : pickOne(["老三：「月 K 站回頸線，短線 1~3 個月偏多觀察！」", "老三：「均線轉強表態，短打順勢守支撐！」"]);
+        } else {
+          laosanTitle = (key === "空頭-趨勢中")
+            ? pickOne(["老三：「均線空頭排列未扭轉，短線反彈仍先偏空看待！」", "老三：「跌破前波低點支撐，短線先避險為上！」"])
+            : pickOne(["老三：「高檔跌破月線支撐，短線先避險！」", "老三：「正乖離過大遇壓，留意短線回測！」"]);
+        }
         return attachHorizonScores({
           roleId: "laosan", roleCat: "投顧", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "技術面分析",
-          title: isBull
-            ? pickOne(["老三：「月 K 站回頸線，短線 1~3 個月偏多觀察！」", "老三：「均線轉強表態，短打順勢守支撐！」"])
-            : pickOne(["老三：「高檔跌破月線支撐，短線先避險！」", "老三：「正乖離過大遇壓，留意短線回測！」"]),
+          title: laosanTitle,
           content: isBull ? "技術面短線輔助確認，建議搭配產業基本面操作。" : "技術派提醒線型轉弱，短線嚴控部位。",
           effect: isBull ? "多" : "空", contentScore: isBull ? 0.3 : -0.3, roleScore: isBull ? 0.2 : -0.2,
           effectType: "first_3m", noEffect: false,
@@ -4688,14 +4654,17 @@
         }, 0.90, 0.10);
       }
 
-      if (roleId === "chaichai") {
+      if (safeId === "chaichai") {
         const isBear = !isBull;
+        const chaiTitle = isBear
+          ? (key === "空頭-趨勢中"
+            ? "拆拆：「跌這麼深就是老天送錢！直接歐印抄底做多！」"
+            : pickOne(["拆拆：「去年賺翻還怕跌？直接歐印做多！」", "拆拆：「拉回就是送錢！滿倉買到退休！」"]))
+          : "拆拆：「行情要起飛了！趁現在追多別等回檔！」";
         return attachHorizonScores({
           roleId: "chaichai", roleCat: "投顧", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "市場觀點",
-          title: isBear
-            ? pickOne(["拆拆：「去年賺翻還怕跌？直接歐印做多！」", "拆拆：「拉回就是送錢！滿倉買到退休！」"])
-            : "拆拆：「行情要起飛了！趁現在追多別等回檔！」",
+          title: chaiTitle,
           content: "死多頭投顧激情喊盤，力勸無視雜音直接買進。",
           effect: isBear ? "空" : "中性", contentScore: isBear ? -0.2 : 0.0, roleScore: isBear ? -0.3 : -0.2,
           effectType: "reversal", noEffect: false,
@@ -4703,13 +4672,16 @@
         }, 0.75, 0.25);
       }
 
-      if (roleId === "weijia") {
+      if (safeId === "weijia") {
+        const weiTitle = isBull
+          ? ((key === "空頭-趨勢反轉" || key === "多頭-趨勢開始前")
+            ? "偉嘉：「反彈都是逃命波！空軍加碼放空！」"
+            : pickOne(["偉嘉：「反彈都是逃命波！空軍加碼放空！」", "偉嘉：「漲這麼多還敢買？準備崩給你看！」"]))
+          : "偉嘉：「大空頭才剛開始！腰斬只是基本繼續空！」";
         return attachHorizonScores({
           roleId: "weijia", roleCat: "投顧", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "市場觀點",
-          title: isBull
-            ? pickOne(["偉嘉：「反彈都是逃命波！空軍加碼放空！」", "偉嘉：「漲這麼多還敢買？準備崩給你看！」"])
-            : "偉嘉：「大空頭才剛開始！腰斬只是基本繼續空！」",
+          title: weiTitle,
           content: "空軍投顧火力全開看衰後市，高喊全面放空晶片股。",
           effect: isBull ? "多" : "中性", contentScore: isBull ? 0.2 : 0.0, roleScore: isBull ? 0.3 : 0.1,
           effectType: "reversal", noEffect: false,
@@ -4717,13 +4689,18 @@
         }, 0.75, 0.25);
       }
 
-      if (roleId === "ba00") {
+      if (safeId === "ba00") {
+        const baTitle = isBull
+          ? (pos === "空頭"
+            ? "巴00 曬單：「看衰後市！決定進場放空 mama！」"
+            : "巴00 曬單：「覺得太貴了！決定進場放空 mama！」")
+          : (key === "空頭-趨勢中"
+            ? "巴00 曬單：「跌夠深了！剛滿倉抄底買進 mama！」"
+            : "巴00 曬單：「信心爆棚！剛滿倉追多 mama！」");
         return attachHorizonScores({
           roleId: "ba00", roleCat: "網紅", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "社群動向",
-          title: isBull
-            ? "巴00 曬單：「覺得太貴了！決定進場放空 mama！」"
-            : "巴00 曬單：「信心爆棚！剛滿倉追多 mama！」",
+          title: baTitle,
           content: "高人氣網紅在社群貼出對帳單，引爆網友跟風熱議。",
           effect: isBull ? "多" : "空", contentScore: 0.0, roleScore: isBull ? 0.5 : -0.5,
           effectType: "instant_reverse", noEffect: false,
@@ -4743,7 +4720,7 @@
       }, 0.95, 0.05);
     }
 
-    // 每年盤前 3 步驟（5 則早報看板 ＋ 2 則焦點新聞）：全 13 角色統一洗牌袋，7 則皆不同角色！
+    // 每年盤前 3 步驟（5 則早報看板 ＋ 2 則焦點新聞）：統一洗牌袋（鮑爾僅限盤中，不納入盤前）
     function generatePremarketBriefing(pos, trend, options = {}) {
       const isReversal = (trend === "趨勢反轉");
       const isConsol = Boolean(options.isConsolidation);
@@ -4753,17 +4730,24 @@
 
       // ---- 1. 早報看板（5 則）----
       const board = [];
-      // 第 1 則：固定公司公告（盤整年給出多空拉鋸觀望基本面）
+      // 第 1 則：固定公司公告（盤整年給出真正 0 分中性觀望基本面）
       const compItem = createSameIndustryNews("company", pos, trend, {
         usedTopics,
         scriptCtx,
         companyCustom: isConsol
-          ? { topic: "營運現況", title: "mama 法說：本季接單與庫存大致持平，靜待新產品定案", body: "目前舊品出貨穩健、新平台仍在驗證期，市場正觀望上半年後續變化。" }
+          ? {
+              topic: "營運現況",
+              title: "mama 法說：本季接單與庫存大致持平，靜待新產品定案",
+              body: "目前舊品出貨穩健、新平台仍在驗證期，市場正觀望上半年後續變化。",
+              cScore: 0.0,
+              effect: "中性",
+              truthTag: "盤整年公司中性觀望（0 分）"
+            }
           : options.companyCustom
       });
       board.push({ ...compItem, isSpotlight: false });
 
-      // 第 2 則：長線支柱輪替（皓哥／孟公／元神／外資法人，連兩年不重複）
+      // 第 2 則：長線支柱輪替（孟公／元神／外資法人，連兩年不重複）
       const pillarExcl = new Set(usedRoundRoles);
       if (scriptCtx.lastPillar) pillarExcl.add(scriptCtx.lastPillar);
       const pillarRole = scriptCtx.ltPillarBag.draw(pillarExcl);
@@ -4771,16 +4755,16 @@
       usedRoundRoles.add(pillarRole);
       board.push({ ...createSameIndustryNews(pillarRole, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
 
-      // 第 3~4 則：從全體角色統一洗牌袋抽取 2 位不重複角色
+      // 第 3~4 則：從盤前角色統一洗牌袋抽取 2 位不重複角色
       const r3 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r3);
       board.push({ ...createSameIndustryNews(r3, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
 
       const r4 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r4);
-      // 盤整年讓第 4 則偏向對向觀點，營造多空拉鋸的盤整氛圍
-      const r4Pos = isConsol ? (pos === "空頭" ? "多頭" : "空頭") : pos;
-      const r4Trend = isConsol ? "趨勢中" : trend;
+      // 盤整年採「中繼-趨勢開始前 vs. 中繼-趨勢反轉」營造箱體多空拉鋸（絕不拉入空頭大跌文案！）
+      const r4Pos = isConsol ? "中繼" : pos;
+      const r4Trend = isConsol ? "趨勢反轉" : trend;
       board.push({ ...createSameIndustryNews(r4, r4Pos, r4Trend, { usedTopics, scriptCtx }), isSpotlight: false });
 
       // 第 5 則：依本回合配額決定是否放「唯一 1 則」跨產業干擾；否則續從統一洗牌袋抽
@@ -4795,13 +4779,12 @@
         board.push({ ...createSameIndustryNews(r5, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
       }
 
-      // ---- 2. 盤前焦點新聞（2 則）：全 13 位角色統一洗牌袋抽取（嚴格避開早報 5 位角色）----
+      // ---- 2. 盤前焦點新聞（2 則）：從盤前焦點洗牌袋抽取（嚴格避開早報 5 位角色與鮑爾）----
       const spotRoles = [];
-      // 若處於趨勢反轉且媒體尚未在早報登場，給媒體 55% 溫和加權進入焦點 1，其餘完全交由統一洗牌袋
       if (isReversal && !usedRoundRoles.has("media") && Math.random() < 0.55) {
         spotRoles.push("media");
         usedRoundRoles.add("media");
-      } else if (options.preferredChar && !usedRoundRoles.has(options.preferredChar) && NEWS_ROLES[options.preferredChar]) {
+      } else if (options.preferredChar && options.preferredChar !== "powell" && !usedRoundRoles.has(options.preferredChar) && NEWS_ROLES[options.preferredChar]) {
         spotRoles.push(options.preferredChar);
         usedRoundRoles.add(options.preferredChar);
       }
@@ -4813,11 +4796,11 @@
       if (Math.random() < 0.5) spotRoles.reverse();
 
       const spotlights = spotRoles.map((rid, idx) => {
-        // 盤整年 2 則焦點一多一空，營造真正的上半年拉鋸感
+        // 盤整年 2 則焦點用「中繼-趨勢開始前」與「中繼-趨勢反轉」一多一空平衡拉鋸
         let sPos = pos, sTrend = trend;
         if (isConsol) {
-          sPos = idx === 0 ? "多頭" : "空頭";
-          sTrend = "趨勢中";
+          sPos = "中繼";
+          sTrend = idx === 0 ? "趨勢開始前" : "趨勢反轉";
         }
         const item = createSameIndustryNews(rid, sPos, sTrend, { usedTopics, scriptCtx });
         return {
@@ -4864,87 +4847,122 @@
       };
     }
 
-    // 全 13 位角色完整盤中快報池（100% 無破梗、透過統一洗牌袋抽取並防同局重複）
+    // 盤中快報池（依當下真實 K 線走勢 chartTrend: "up" | "down" | "flat" 分流順勢池／反轉池，徹底杜絕大漲卻喊跌很久！）
     function makeEffectiveIntradayEvent(afterMonth, targetDir, pos, trend, options = {}) {
       const scriptCtx = options.scriptCtx || null;
       const avoidRoles = options.avoidRoles || new Set();
       const forceCatalyst = Boolean(options.forceCatalyst);
+      const chartTrend = options.chartTrend || "flat"; // "up" | "down" | "flat"
 
       const bullByRole = {
         company: [
-          { topic: "下游與供應鏈", ind: "晶片通路", cS: 1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "mama 盤中重訊：下游組裝廠急單湧現，提前追加拉貨！", body: "客戶庫存見底並加速補貨，本季高階晶片出貨量看增。", truth: "供應鏈急單補貨（長線強多）" },
-          { topic: "市佔率", ind: "晶片通路", cS: 1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "long_steady", title: "mama 重訊：奪國際大廠次世代算力晶片主力代理權！", body: "高毛利新平台市佔大躍進，訂單能見度直達明年。", truth: "奪大廠市佔（長線強多）" }
+          { ctx: "down", topic: "下游與供應鏈", ind: "晶片通路", cS: 1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "mama 盤中重訊：下游組裝廠急單湧現，提前追加拉貨！", body: "客戶庫存見底並加速補貨，本季高階晶片出貨量看增。", truth: "供應鏈急單補貨（長線強多）" },
+          { ctx: "up",   topic: "市佔率",       ind: "晶片通路", cS: 1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "long_steady", title: "mama 重訊：奪國際大廠次世代算力晶片主力代理權！", body: "高毛利新平台市佔大躍進，訂單能見度直達明年。", truth: "奪大廠市佔（順勢強多）" },
+          { ctx: "flat", topic: "未來展望",     ind: "晶片通路", cS: 1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "long_steady", title: "mama 盤中重訊：新世代晶片正式放量，上修全年出貨目標！", body: "品牌大廠拍板定案並追加配額，打破先前觀望格局。", truth: "上修展望引爆突破（強多）" }
         ],
         institution: [
-          { topic: "競爭對手", ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資快報：主要競爭對手突傳交貨延宕，轉單湧入 mama", body: "供應鏈查訪顯示品牌大廠正緊急將配額轉移至 mama。", truth: "對手出包轉單（法人驗證多）" }
+          { ctx: "any",  topic: "競爭對手",     ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資快報：主要競爭對手突傳交貨延宕，轉單湧入 mama", body: "供應鏈查訪顯示品牌大廠正緊急將配額轉移至 mama。", truth: "對手出包轉單（法人驗證多）" },
+          { ctx: "up",   topic: "未來展望",     ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.35, ltR: 0.65, type: "long_steady", title: "外資上調目標價：高階算力晶片供不應求，mama 獲利看升", body: "最新供應鏈調查顯示毛利率持續上修，外資同步調升評等。", truth: "法人順勢調升目標價（強多）" }
         ],
         media: [
-          { topic: "過去式營收、獲利", ind: "晶片通路", cS: 1.3, rS: 0.3, stR: 0.65, ltR: 0.35, type: "reversal", title: "【末日快訊】晶片通路徹底完蛋？媒體狂報去年虧損創低！", body: "外電直指消費電子買氣陷入長期寒冬，市場恐慌情緒迅速蔓延！", truth: "媒體極端恐慌＝利空出盡（多）" }
+          { ctx: "down", topic: "過去式營收、獲利", ind: "晶片通路", cS: 1.3, rS: 0.3, stR: 0.65, ltR: 0.35, type: "reversal", title: "【末日快訊】晶片通路徹底完蛋？媒體狂報去年虧損創低！", body: "外電直指消費電子買氣陷入長期寒冬，市場恐慌情緒迅速蔓延！", truth: "媒體急跌末日恐慌＝利空出盡（多）" },
+          { ctx: "up",   topic: "新話題題材",       ind: "晶片通路", cS: 0.7, rS: 0.2, stR: 0.65, ltR: 0.35, type: "steady",   title: "【熱門快訊】AI 晶片熱潮席捲全球，mama 成盤面人氣焦點！", body: "科技版面聚焦算力供應鏈狂潮，看好龍頭持續吸引資金青睞。", truth: "主升段媒體加溫（順勢多）" },
+          { ctx: "flat", topic: "下游與供應鏈",     ind: "晶片通路", cS: 0.8, rS: 0.2, stR: 0.60, ltR: 0.40, type: "steady",   title: "【產業焦點】雲端大廠啟動新年度備貨，晶片通路重獲關注！", body: "財經專題追蹤供應鏈動向，點名龍頭通路商即將迎來拉貨潮。", truth: "整理區媒體點火（偏多）" }
         ],
         menggong: [
-          { topic: "產業優缺點", ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「缺點是盤中震盪大，但優點是對手缺貨、轉單正集中 mama。」", body: "大戶直白列出轉單紅利與毛利優勢，指出中長線盈虧比轉佳。", truth: "孟公產業驗證多（長線 70%）" }
+          { ctx: "down", topic: "產業優缺點", ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「缺點是盤中急殺嚇人，但優點是對手缺貨、轉單正集中 mama。」", body: "大戶直白列出轉單紅利與毛利優勢，指出急殺後中長線盈虧比轉佳。", truth: "孟公急跌產業驗證多（長線 70%）" },
+          { ctx: "up",   topic: "產業優缺點", ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「缺點是漲多震盪變大，但優點是高階報價續漲、大廠追單沒停。」", body: "大戶直白拆解供需現況，指出基本面未轉弱前宜抱緊核心部位。", truth: "孟公順勢長多確認（長線 70%）" },
+          { ctx: "flat", topic: "產業優缺點", ind: "晶片通路", cS: 1.3, rS: 0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「缺點是盤整磨人，但優點是新平台訂單已敲定、毛利穩守高檔。」", body: "大戶點出整理末段的實質成長動能，操作邏輯偏向順勢佈局。", truth: "孟公盤整驗證突破（長線 70%）" }
         ],
         yuanshen: [
-          { topic: "主力籌碼", ind: "晶片通路", cS: 1.0, rS: 0.3, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「供應鏈關鍵買點浮現，長線主力部位正式加碼！」", body: "中長線主力罕見於盤中表態進場承接，看好波段行情啟動。", truth: "元神主力盤中加碼（長線 75%）" }
+          { ctx: "down", topic: "主力籌碼", ind: "晶片通路", cS: 1.0, rS: 0.3, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「急跌後關鍵買點浮現，長線主力部位正式進場承接！」", body: "中長線主力罕見於回檔中表態進場接籌碼，看好波段反攻啟動。", truth: "元神低檔主力進場（長線 75%）" },
+          { ctx: "up",   topic: "主力籌碼", ind: "晶片通路", cS: 1.0, rS: 0.3, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「高階供需與市佔結構持續擴張，長線主力核心部位續抱加碼！」", body: "中長線主力盤中表態加碼，對波段主升行情展現高度信心。", truth: "元神順勢主力加碼（長線 75%）" },
+          { ctx: "flat", topic: "主力籌碼", ind: "晶片通路", cS: 1.0, rS: 0.3, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「籌碼沉澱完畢、浮額洗淨，長線主力正式發動建倉！」", body: "長線大戶打破觀望進場鎖定籌碼，預期將引動新一波波段走勢。", truth: "元神盤整建倉點火（長線 75%）" }
         ],
         ziyouren: [
-          { topic: "短線交易", ind: "晶片通路", cS: 0.8, rS: 0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「急殺爆量收長下影站回短均，空單全數回補、短多進場！」", body: "專職操盤手鎖定 1~3 根短線反彈契機，設好停損搶攻第一波。", truth: "自由人短線搶多（短線 85%）" }
+          { ctx: "down", topic: "短線交易", ind: "晶片通路", cS: 0.8, rS: 0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「急殺爆量收長下影站回短均，空單全數回補、短多進場！」", body: "專職操盤手鎖定 1~3 根短線反彈契機，設好停損搶攻第一波。", truth: "自由人急跌搶短多（短線 85%）" },
+          { ctx: "up",   topic: "短線交易", ind: "晶片通路", cS: 0.8, rS: 0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「量價齊揚沿短均強勢推進，順勢加碼短多並上移停利！」", body: "專職操盤手順著強勢動能操作，聚焦接下來 1~3 根續攻段。", truth: "自由人順勢短多（短線 85%）" },
+          { ctx: "flat", topic: "短線交易", ind: "晶片通路", cS: 0.8, rS: 0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「箱體收斂末端帶量突破上緣，短線順勢試多、破線停損！」", body: "專職操盤手鎖定突破表態瞬間，搶攻 1~3 根短波段行情。", truth: "自由人突破短多（短線 85%）" }
         ],
         qieyun: [
-          { topic: "多軍喊盤", ind: "晶片通路", cS: 0.4, rS: 0.3, stR: 0.60, ltR: 0.40, type: "steady", title: "且雲快訊：「多軍集合！外資回頭買了，我一直滿水位，明天數錢🙌🏻」", body: "「不要怕，跟著且雲大家庭安心抱緊，週末準備開心出遊🥰」", truth: "且雲順勢暖心偏多" }
+          { ctx: "any",  topic: "多軍喊盤", ind: "晶片通路", cS: 0.4, rS: 0.3, stR: 0.60, ltR: 0.40, type: "steady", title: "且雲快訊：「多軍集合！外資回頭買了，我一直滿水位，明天數錢🙌🏻」", body: "「不要怕，跟著且雲大家庭安心抱緊，週末準備開心出遊🥰」", truth: "且雲順勢暖心偏多" }
         ],
         laosan: [
-          { topic: "技術面分析", ind: "晶片通路", cS: 0.3, rS: 0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「帶量長紅突破盤整區，短線 1~3 個月多頭表態！」", body: "技術派點出均線黃金交叉訊號，建議短線順勢偏多操作。", truth: "老三短線技術多（1~3 根）" }
+          { ctx: "up",   topic: "技術面分析", ind: "晶片通路", cS: 0.3, rS: 0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「均線多頭排列發散，短線 1~3 個月順勢偏多觀察！」", body: "技術派點出均線強勢支撐訊號，建議短線順勢偏多操作。", truth: "老三順勢技術多（1~3 根）" },
+          { ctx: "down", topic: "技術面分析", ind: "晶片通路", cS: 0.3, rS: 0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「急跌後帶量站回短均，短線 1~3 個月浮現止跌訊號！」", body: "技術派觀察到止跌打底跡象，短線可留意反彈契機。", truth: "老三止跌技術多（1~3 根）" },
+          { ctx: "flat", topic: "技術面分析", ind: "晶片通路", cS: 0.3, rS: 0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「帶量長紅突破盤整區，短線 1~3 個月多頭表態！」", body: "技術派點出均線黃金交叉訊號，建議短線順勢偏多操作。", truth: "老三突破技術多（1~3 根）" }
         ],
         weijia: [
-          { topic: "市場觀點", ind: "晶片通路", cS: 0.2, rS: 0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "偉嘉盤中開嗆：「反彈都是逃命波！空軍全體加碼放空 mama！」", body: "空軍投顧火力全開唱衰晶片股，呼籲投資人把握高點放空。", truth: "點綴｜偉嘉喊空助燃軋空" }
+          { ctx: "up",   topic: "市場觀點", ind: "晶片通路", cS: 0.2, rS: 0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "偉嘉盤中開嗆：「漲這麼多還敢追？空軍全體加碼放空 mama！」", body: "空軍投顧火力全開唱衰高檔晶片股，呼籲投資人把握高點放空。", truth: "點綴｜偉嘉高檔喊空助燃軋空" },
+          { ctx: "down", topic: "市場觀點", ind: "晶片通路", cS: 0.2, rS: 0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "偉嘉盤中開嗆：「反彈都是逃命波！空軍全體加碼放空 mama！」", body: "空軍投顧火力全開唱衰晶片股，高喊趁機繼續加碼放空。", truth: "點綴｜偉嘉低檔喊空助燃反彈" },
+          { ctx: "flat", topic: "市場觀點", ind: "晶片通路", cS: 0.2, rS: 0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "偉嘉盤中開嗆：「盤這麼久一定往下崩！空軍全體進場放空！」", body: "空軍投顧篤定整理必破底，號召全面做空晶片股。", truth: "點綴｜偉嘉喊空助燃向上突破" }
         ],
         ba00: [
-          { topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: 0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中急喊：「剛進場放空 mama 準備收割！」", body: "人氣網紅直播貼出放空對帳單，聊天室瞬間熱議。", truth: "點綴彩蛋｜巴00 做空短線反彈" }
+          { ctx: "up",   topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: 0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中急喊：「覺得太貴了！剛進場放空 mama 準備收割！」", body: "人氣網紅直播貼出放空對帳單，聊天室瞬間熱議。", truth: "點綴彩蛋｜巴00 做空短線續漲" },
+          { ctx: "down", topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: 0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中急喊：「看衰到底！剛進場追空 mama 準備收割！」", body: "人氣網紅直播貼出追空對帳單，聊天室瞬間熱議。", truth: "點綴彩蛋｜巴00 追空短線反彈" },
+          { ctx: "flat", topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: 0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中急喊：「等不及了！剛進場放空 mama！」", body: "人氣網紅直播貼出放空對帳單，聊天室瞬間熱議。", truth: "點綴彩蛋｜巴00 放空短線反衝" }
         ],
         kaisi: [
-          { topic: "空單分享", ind: "晶片通路", cS: 0.0, rS: 0.4, stR: 0.95, ltR: 0.05, type: "kaisi_trap", title: "開斯盤中貼單：「mama 短線轉弱，空單先吃一段！」", body: "空頭網紅公開放空倉位，看短線漲多拉回。", truth: "點綴彩蛋｜開斯先跌1根再短軋" }
+          { ctx: "any",  topic: "空單分享", ind: "晶片通路", cS: 0.0, rS: 0.4, stR: 0.95, ltR: 0.05, type: "kaisi_trap", title: "開斯盤中貼單：「mama 短線籌碼鬆動，空單先吃一段！」", body: "空頭網紅公開放空倉位，看短線籌碼面拉回。", truth: "點綴彩蛋｜開斯先跌1根再短軋" }
         ]
       };
 
       const bearByRole = {
         company: [
-          { topic: "下游與供應鏈", ind: "晶片通路", cS: -1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "mama 盤中重訊：終端買氣鈍化，下游大廠通知延後拉貨！", body: "客戶開始盤點過剩庫存，公司同步下修本季出貨展望。", truth: "下游砍單延後拉貨（長線強空）" },
-          { topic: "上游動態", ind: "晶片通路", cS: -1.4, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "【黑天鵝】跨國關稅與上游長約成本雙夾擊，毛利承壓！", body: "上游進貨底價墊高且跨境調度受阻，通路獲利面臨壓縮。", truth: "上游與關稅雙利空（長線強空）" }
+          { ctx: "up",   topic: "下游與供應鏈", ind: "晶片通路", cS: -1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "mama 盤中重訊：終端買氣鈍化，下游大廠通知延後拉貨！", body: "客戶開始盤點過剩庫存，公司同步下修本季出貨展望。", truth: "下游延後拉貨（長線強空）" },
+          { ctx: "down", topic: "下游與供應鏈", ind: "晶片通路", cS: -1.5, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "mama 盤中重訊：倉庫庫存去化不如預期，再度下修本季出貨預估！", body: "終端消費電子買氣持續疲軟，代理庫存水位壓力未解。", truth: "庫存再下修（順勢強空）" },
+          { ctx: "any",  topic: "上游動態",     ind: "晶片通路", cS: -1.4, rS: 0.0, stR: 0.30, ltR: 0.70, type: "reversal", title: "【黑天鵝】跨國關稅與上游長約成本雙夾擊，毛利承壓！", body: "上游進貨底價墊高且跨境調度受阻，通路獲利面臨壓縮。", truth: "上游與關稅雙利空（長線強空）" }
         ],
         institution: [
-          { topic: "市佔率", ind: "晶片通路", cS: -1.4, rS: -0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資急降評：核心大客戶導入第二通路商，mama 市佔承壓", body: "機構下修未來兩季毛利與市佔預估，調降目標價。", truth: "大客戶導入二供（法人驗證空）" }
+          { ctx: "up",   topic: "市佔率",   ind: "晶片通路", cS: -1.4, rS: -0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資急降評：核心大客戶導入第二通路商，mama 高檔市佔承壓", body: "機構下修未來兩季毛利與市佔預估，調降目標價。", truth: "大客戶導入二供（法人高檔降評）" },
+          { ctx: "down", topic: "競爭對手", ind: "晶片通路", cS: -1.4, rS: -0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資再降目標價：同業流血殺價清倉，mama 毛利率恐續探低", body: "供應鏈價格戰白熱化，機構保守看待未來兩季獲利。", truth: "法人空頭再降評（順勢空）" },
+          { ctx: "flat", topic: "未來展望", ind: "晶片通路", cS: -1.4, rS: -0.2, stR: 0.35, ltR: 0.65, type: "reversal", title: "外資急降評：新平台需求遞延，下修 mama 下半年營收預估", body: "供應鏈驗證進度落後，法人轉趨保守並下調目標價。", truth: "法人下修打破盤整（強空）" }
         ],
         media: [
-          { topic: "過去式營收、獲利", ind: "晶片通路", cS: -1.3, rS: -0.3, stR: 0.65, ltR: 0.35, type: "reversal", title: "【頭版狂賀】mama 去年獲利史詩級爆表！社群狂喊上看千元！", body: "各大版面盛讚去年創紀錄財報與高殖利率，散戶搶買熱度爆棚！", truth: "媒體高檔狂吹＝利多出盡（空）" }
+          { ctx: "up",   topic: "過去式營收、獲利", ind: "晶片通路", cS: -1.3, rS: -0.3, stR: 0.65, ltR: 0.35, type: "reversal", title: "【頭版狂賀】mama 去年獲利史詩級爆表！社群狂喊上看千元！", body: "各大版面盛讚去年創紀錄財報與高殖利率，散戶搶買熱度爆棚！", truth: "媒體高檔狂吹＝利多出盡（空）" },
+          { ctx: "down", topic: "下游與供應鏈",     ind: "晶片通路", cS: -0.7, rS: -0.2, stR: 0.65, ltR: 0.35, type: "steady",   title: "【直擊】消費電子買氣依舊冷清，晶片通路庫存警報未解！", body: "現場走訪供應鏈反映終端拉貨平淡，短期銷售動能難見起色。", truth: "空頭中段媒體順勢承壓（空）" },
+          { ctx: "flat", topic: "過去式營收、獲利", ind: "晶片通路", cS: -1.0, rS: -0.2, stR: 0.65, ltR: 0.35, type: "reversal", title: "【熱議】mama 過去財報無敵！盤整就是老天送錢快上車！", body: "財經頭條盛讚過去高息紀錄，號召散戶把握整理期進場卡位。", truth: "盤整期媒體誘多破底（空）" }
         ],
         menggong: [
-          { topic: "產業優缺點", ind: "晶片通路", cS: -1.3, rS: -0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「優點是過去獲利亮眼，但缺點明確：同業價格戰已開打。」", body: "大戶直白點出代理毛利受壓，操作思維建議先降槓桿、逢高分批減碼。", truth: "孟公高檔點破缺點（長線 70%）" }
+          { ctx: "up",   topic: "產業優缺點", ind: "晶片通路", cS: -1.3, rS: -0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「優點是過去獲利亮眼，但缺點明確：同業價格戰已開打。」", body: "大戶直白點出代理毛利受壓，操作思維建議先降槓桿、逢高分批減碼。", truth: "孟公高檔點破缺點（長線 70%）" },
+          { ctx: "down", topic: "產業優缺點", ind: "晶片通路", cS: -1.3, rS: -0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「優點是偶爾有跌深反彈，但缺點是庫存未降、基本面尚未止血。」", body: "大戶直白提醒空頭中段搶反彈風險高，操作上宜持續嚴控部位。", truth: "孟公空頭續守紀律（長線 70%）" },
+          { ctx: "flat", topic: "產業優缺點", ind: "晶片通路", cS: -1.3, rS: -0.2, stR: 0.30, ltR: 0.70, type: "long_steady", title: "孟公快評：「優點是帳面現金足，但缺點是上游漲底價、下游拉貨降溫。」", body: "大戶點出毛利遭上下游夾擊，操作思維應先防守退場。", truth: "孟公盤整轉弱警訊（長線 70%）" }
         ],
         yuanshen: [
-          { topic: "主力籌碼", ind: "晶片通路", cS: -0.2, rS: -0.2, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「高檔風險報酬比轉差，核心多單已獲利了結退場！」", body: "長線主力罕見宣布清空多單、轉持現金觀望，靜待下次產業拐點。", truth: "元神主力盤中退場警訊" }
+          { ctx: "up",   topic: "主力籌碼", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「高檔風險報酬比轉差，核心多單已獲利了結退場！」", body: "長線主力罕見宣布清空多單、轉持現金觀望，靜待下次產業拐點。", truth: "元神高檔退場警訊" },
+          { ctx: "down", topic: "主力籌碼", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「產業鏈尚未完成去化，長線主力維持空手絕不提早接刀！」", body: "長線主力拒絕進場護盤，保留資金實力靜待真正大底。", truth: "元神空頭續觀望警訊" },
+          { ctx: "flat", topic: "主力籌碼", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.25, ltR: 0.75, type: "long_steady", title: "元神盤中發文：「整理遲遲無法帶量表態，長線主力先抽回資金觀望！」", body: "中長線主力選擇先撤出觀望，市場失去核心買盤支撐。", truth: "元神整理撤資警訊" }
         ],
         ziyouren: [
-          { topic: "短線交易", ind: "晶片通路", cS: -0.8, rS: -0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「高檔爆量收長上影跌破短均，多單獲利了結、反手短空！」", body: "專職操盤手見轉弱立刻翻空，主攻接下來 1~3 根短線急殺修正。", truth: "自由人高檔短空（短線 85%）" }
+          { ctx: "up",   topic: "短線交易", ind: "晶片通路", cS: -0.8, rS: -0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「高檔爆量收長上影跌破短均，多單獲利了結、反手短空！」", body: "專職操盤手見轉弱立刻翻空，主攻接下來 1~3 根高檔急殺修正。", truth: "自由人高檔翻空（短線 85%）" },
+          { ctx: "down", topic: "短線交易", ind: "晶片通路", cS: -0.8, rS: -0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「反彈無力再度破低、均線空頭排列，空單順勢加碼短打！」", body: "專職操盤手嚴守順勢放空紀律，鎖定下一段 1~3 根下殺波。", truth: "自由人順勢短空（短線 85%）" },
+          { ctx: "flat", topic: "短線交易", ind: "晶片通路", cS: -0.8, rS: -0.3, stR: 0.85, ltR: 0.15, type: "short_pro", title: "自由人快訊：「假突破後帶量跌破箱體下緣，短線轉弱果斷翻空！」", body: "整理破底瞬間反手偏空操作，聚焦 1~3 根修正波。", truth: "自由人破底短空（短線 85%）" }
         ],
         qieyun: [
-          { topic: "多軍喊盤", ind: "晶片通路", cS: -0.5, rS: -0.4, stR: 0.40, ltR: 0.60, type: "reversal", title: "且雲快訊：「保護大家的心❤️ 壞消息我都知道但不會發，多軍集合！」", body: "「身為多頭大將軍就是負責給大家信心，我一直都是滿水位，不要怕🥰」", truth: "且雲報喜不報憂＝高檔套牢陷阱" }
+          { ctx: "up",   topic: "多軍喊盤", ind: "晶片通路", cS: -0.5, rS: -0.4, stR: 0.40, ltR: 0.60, type: "reversal", title: "且雲快訊：「保護大家的心❤️ 壞消息我都知道但不會發，多軍集合！」", body: "「身為多頭大將軍就是負責給大家信心，我一直都是滿水位，不要怕🥰」", truth: "且雲高檔報喜不報憂＝套牢陷阱" },
+          { ctx: "down", topic: "多軍喊盤", ind: "晶片通路", cS: -0.4, rS: -0.3, stR: 0.50, ltR: 0.50, type: "reversal", title: "且雲快訊：「大跌不要怕❤️ 我依然滿水位不離不棄，且雲海峽讓大家停泊！」", body: "「壞消息看了只會心慌，跟著且雲一起撐過去，多軍集合🥰」", truth: "且雲空頭安撫套牢（續承壓）" },
+          { ctx: "flat", topic: "多軍喊盤", ind: "晶片通路", cS: -0.4, rS: -0.4, stR: 0.45, ltR: 0.55, type: "reversal", title: "且雲快訊：「有沒有基本面沒關係，只要相信、多軍集合❤️」", body: "「不管外面風風雨雨，我一直都是滿水位做多，不要擔心🥰」", truth: "且雲無視基本面＝轉弱陷阱" }
         ],
         laosan: [
-          { topic: "技術面分析", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「爆量跌破頸線支撐，短線 1~3 個月先避險為上！」", body: "技術派發出破線警告，建議嚴控部位、不盲目攤平。", truth: "老三短線技術空（1~3 根）" }
+          { ctx: "up",   topic: "技術面分析", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「高檔爆量跌破頸線支撐，短線 1~3 個月先避險為上！」", body: "技術派發出高檔破線警告，建議嚴控部位、不盲目攤平。", truth: "老三高檔破線空（1~3 根）" },
+          { ctx: "down", topic: "技術面分析", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「均線空頭排列未扭轉，短線反彈遇壓仍先偏空看待！」", body: "技術派提醒弱勢格局未改，操作切忌提早摸底。", truth: "老三空頭技術空（1~3 根）" },
+          { ctx: "flat", topic: "技術面分析", ind: "晶片通路", cS: -0.3, rS: -0.2, stR: 0.90, ltR: 0.10, type: "first_3m", title: "老三快評：「帶量跌破盤整區間下緣，短線 1~3 個月先避險為上！」", body: "技術派確認整理失守，短線轉為防禦操作。", truth: "老三破區間技術空（1~3 根）" }
         ],
         chaichai: [
-          { topic: "市場觀點", ind: "晶片通路", cS: -0.2, rS: -0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "拆拆盤中狂喊：「別怕！拉回就是買點快開槓桿加碼！」", body: "死多頭投顧激情呼籲滿倉買進，直呼現在不買會後悔。", truth: "點綴反指標｜拆拆喊多洗盤" }
+          { ctx: "up",   topic: "市場觀點", ind: "晶片通路", cS: -0.2, rS: -0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "拆拆盤中狂喊：「別怕！高檔拉回就是買點快開槓桿加碼！」", body: "死多頭投顧激情呼籲滿倉追進，直呼現在不買會後悔。", truth: "點綴反指標｜拆拆高檔喊多洗盤" },
+          { ctx: "down", topic: "市場觀點", ind: "晶片通路", cS: -0.2, rS: -0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "拆拆盤中狂喊：「跌這麼深就是老天送錢！快開槓桿歐印抄底！」", body: "死多頭投顧無視下跌趨勢，力勸滿倉攤平做多。", truth: "點綴反指標｜拆拆空頭喊抄底" },
+          { ctx: "flat", topic: "市場觀點", ind: "晶片通路", cS: -0.2, rS: -0.3, stR: 0.75, ltR: 0.25, type: "reversal", title: "拆拆盤中狂喊：「整理這麼久一定大噴出！滿倉買就對了！」", body: "死多頭投顧激情喊盤，力勸直接歐印做多。", truth: "點綴反指標｜拆拆盤整喊多洗盤" }
         ],
         ba00: [
-          { topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: -0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中曬單：「衝啊！剛歐印追多 mama！」", body: "網紅直播追高買進並曬出對帳單，社群刷滿火箭貼圖。", truth: "點綴彩蛋｜巴00 追多短線拉回" }
+          { ctx: "up",   topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: -0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中曬單：「衝啊！剛歐印追多 mama！」", body: "網紅直播追高買進並曬出對帳單，社群刷滿火箭貼圖。", truth: "點綴彩蛋｜巴00 追多短線拉回" },
+          { ctx: "down", topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: -0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中曬單：「覺得跌夠多了！剛歐印抄底做多 mama！」", body: "網紅直播抄底買進並曬出對帳單，聊天室刷滿留言。", truth: "點綴彩蛋｜巴00 抄底短線續跌" },
+          { ctx: "flat", topic: "社群動向", ind: "晶片通路", cS: 0.0, rS: -0.5, stR: 0.90, ltR: 0.10, type: "instant_reverse", title: "巴00 盤中曬單：「等不及了！剛歐印搶進 mama！」", body: "網紅直播進場買進並曬出對帳單，社群刷滿火箭貼圖。", truth: "點綴彩蛋｜巴00 搶多短線拉回" }
         ]
       };
 
-      // 若是「盤整突破年」第 6 月催化劑，限定高影響核心角色引爆大方向；否則從全角色統一洗牌袋抽取！
-      const catalystIds = new Set(["company", "institution", "haoge", "menggong", "yuanshen", "media"]);
+      const catalystIds = new Set(["company", "institution", "menggong", "yuanshen", "media"]);
       const poolMap = targetDir > 0 ? bullByRole : bearByRole;
-      const validIds = new Set([...Object.keys(poolMap), "haoge"]);
+      const validIds = new Set(Object.keys(poolMap));
 
       let roleId;
       if (scriptCtx) {
@@ -4961,14 +4979,10 @@
         roleId = pickOne(Array.from(forceCatalyst ? catalystIds : validIds));
       }
 
-      if (roleId === "haoge") {
-        const hPos = targetDir > 0 ? "多頭" : "空頭";
-        const hEv = buildHaogeDynamicNews(hPos, "趨勢中", scriptCtx, true);
-        hEv.afterMonth = afterMonth;
-        return hEv;
-      }
-
-      const candidates = poolMap[roleId] || poolMap.company;
+      const rawCands = poolMap[roleId] || poolMap.company;
+      // 嚴格依當下真實 K 線走勢（up / down / flat）篩選對應情境文案，絕不出戲！
+      const ctxMatched = rawCands.filter(c => c.ctx === chartTrend || c.ctx === "any");
+      const candidates = ctxMatched.length > 0 ? ctxMatched : rawCands;
       const usedTitles = scriptCtx ? scriptCtx.usedIntradayTitles : null;
       const fresh = usedTitles ? candidates.filter(c => !usedTitles.has(c.title)) : candidates;
       const chosen = pickOne(fresh.length > 0 ? fresh : candidates);
@@ -4993,7 +5007,7 @@
     const FIB_NODES = new Set([2, 3, 5, 8, 13]);
 
     // -------------------------------------------------------------------------
-    // 1.5A 挑戰劇本產生器（v7：5 回合・短線 1~3 根 ＋ 長線 6~24 根 ＋ 半年盤整引爆 ＋ 統一洗牌袋）
+    // 1.5A 挑戰劇本產生器（v8：位階與跨年餘波對齊 ＋ 逐月真實走勢觸發盤中新聞 ＋ 反轉年慣性 ＋ 鮑爾跳空 ≥5%）
     // -------------------------------------------------------------------------
     function buildChallengeScript() {
       const CHALLENGE_ROUNDS = 5;
@@ -5001,6 +5015,7 @@
       const scriptCtx = createScriptContext();
       const rounds = [];
       let curPrice = 100;
+      let peakPrice = 100;
       const startRoll = Math.random();
       let curPos = startRoll < 0.45 ? "多頭" : (startRoll < 0.80 ? "中繼" : "空頭");
       let curTrend = "趨勢開始前";
@@ -5015,29 +5030,29 @@
       const stBuf = Array(TOTAL_BARS + 16).fill(0);
       const ltBuf = Array(TOTAL_BARS + 30).fill(0);
 
-      const injectNewsIntoBuffers = (n, startG) => {
+      const injectNewsIntoBuffers = (n, startG, scaleOpts = {}) => {
         if (!n || !n.isSameIndustry || n.noEffect) return;
-        const stVal = Number(n.stScore || 0);
-        const ltVal = Number(n.ltScore || 0);
+        const stScale = scaleOpts.stScale ?? 1.0;
+        const ltScale = scaleOpts.ltScale ?? 1.0;
+        const stVal = Number(n.stScore || 0) * stScale;
+        const ltVal = Number(n.ltScore || 0) * ltScale;
 
         // 1. 短線層（嚴格 1 ~ 3 根月 K 棒）
         if (Math.abs(stVal) >= 0.05) {
           if (n.effectType === "kaisi_trap") {
-            // 開斯：第 1 根先小跌誘空，第 2~3 根迅速軋回
-            stBuf[startG] += -0.038;
-            const reb = Math.max(0.032, Math.abs(stVal) * 0.055);
+            stBuf[startG] += -0.036;
+            const reb = Math.max(0.030, Math.abs(stVal) * 0.052);
             stBuf[startG + 1] += reb;
-            stBuf[startG + 2] += reb * 0.72;
+            stBuf[startG + 2] += reb * 0.70;
           } else if (n.effectType === "first_bar_inverse") {
-            // 法人慣性反指標：第 1~2 根直接反向洗盤
-            const per = stVal * 0.044;
+            const per = stVal * 0.042;
             stBuf[startG] += per;
             stBuf[startG + 1] += per * 0.65;
           } else {
             const stLen = (n.roleId === "ziyouren" || n.roleId === "laosan")
-              ? (2 + Math.floor(Math.random() * 2)) // 2~3 根
-              : (1 + Math.floor(Math.random() * 3)); // 1~3 根
-            const basePer = clampNum(stVal * 0.036, -0.068, 0.068);
+              ? (2 + Math.floor(Math.random() * 2))
+              : (1 + Math.floor(Math.random() * 3));
+            const basePer = clampNum(stVal * 0.035, -0.065, 0.065);
             for (let k = 0; k < stLen; k++) {
               const decay = 1 - (k / Math.max(1, stLen)) * 0.45;
               stBuf[startG + k] += basePer * decay;
@@ -5045,17 +5060,15 @@
           }
         }
 
-        // 2. 長線層（6 ~ 24 根月 K 棒，跨年延續影響）
+        // 2. 長線層（6 ~ 18 根月 K 棒，跨年延續影響）
         if (Math.abs(ltVal) >= 0.05) {
           let ltLen;
-          if (n.roleId === "haoge") {
-            ltLen = 12 + Math.floor(Math.random() * 13); // 12~24 根
-          } else if (["company", "menggong", "yuanshen", "institution"].includes(n.roleId)) {
-            ltLen = 8 + Math.floor(Math.random() * 11);  // 8~18 根
+          if (["company", "menggong", "yuanshen", "institution", "powell"].includes(n.roleId)) {
+            ltLen = 8 + Math.floor(Math.random() * 10);  // 8~17 根
           } else {
-            ltLen = 6 + Math.floor(Math.random() * 7);   // 6~12 根
+            ltLen = 6 + Math.floor(Math.random() * 6);   // 6~11 根
           }
-          const basePer = clampNum(ltVal * 0.0115, -0.026, 0.026);
+          const basePer = clampNum(ltVal * 0.0115, -0.025, 0.025);
           for (let k = 0; k < ltLen; k++) {
             const ramp = k < 2 ? 0.75 + k * 0.15 : (1 - ((k - 2) / Math.max(1, ltLen - 2)) * 0.55);
             ltBuf[startG + k] += basePer * ramp;
@@ -5085,8 +5098,13 @@
 
         const roundPos = isConsolYear ? "中繼" : curPos;
         const roundTrend = isConsolYear ? "趨勢開始前" : curTrend;
+        const regimeKey = `${roundPos}-${roundTrend}`;
+        const isBullRegime = ["多頭-趨勢開始前", "多頭-趨勢中", "中繼-趨勢開始前", "中繼-趨勢中", "空頭-趨勢反轉"].includes(regimeKey);
+        const yearBias = isConsolYear ? 0 : (isBullRegime ? 1 : -1);
+        const isBottomReversal = (!isConsolYear && regimeKey === "空頭-趨勢反轉");
+        const isTopReversal = (!isConsolYear && regimeKey === "多頭-趨勢反轉");
 
-        // 1. 生成盤前 3 步驟情報（統一洗牌袋，7 則皆不同角色）
+        // 1. 生成盤前 3 步驟情報（無反指標數量限制，鮑爾絕不出現在盤前）
         const prePack = generatePremarketBriefing(roundPos, roundTrend, {
           includeNoise: preNoise,
           isConsolidation: isConsolYear,
@@ -5094,98 +5112,98 @@
         });
         const preNews = prePack.all;
         const preWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? n.weight : 0), 0);
-        const preStWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? (n.stScore || 0) : 0), 0);
-        const preLtWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? (n.ltScore || 0) : 0), 0);
         const hasRevAlert = preNews.some(n => n.isSameIndustry && (n.roleId === "media" || n.roleId === "qieyun") && n.effectType === "reversal");
 
+        // Fix #1：跨年反向長線餘波截斷（確保空頭年不會被去年多頭餘波硬推大漲，多頭年同理）
         if (!isConsolYear) {
-          preNews.forEach(n => injectNewsIntoBuffers(n, yearStartG));
+          for (let m = 0; m < 12; m++) {
+            const g = yearStartG + m;
+            stBuf[g] = 0;
+            if (yearBias > 0 && ltBuf[g] < 0) ltBuf[g] *= 0.10;
+            if (yearBias < 0 && ltBuf[g] > 0) ltBuf[g] *= 0.10;
+          }
+          if (isBottomReversal || isTopReversal) {
+            // Fix #4：反轉年前 2 個月先走原趨勢慣性（底部測試／高檔最後衝高），第 3 個月起再正式發動反轉！
+            const inertiaDir = isBottomReversal ? -1 : 1;
+            ltBuf[yearStartG] = 0;
+            ltBuf[yearStartG + 1] = 0;
+            stBuf[yearStartG] = inertiaDir * (0.026 + Math.random() * 0.018);
+            stBuf[yearStartG + 1] = inertiaDir * (0.010 + Math.random() * 0.014);
+            preNews.forEach(n => injectNewsIntoBuffers(n, yearStartG + 2));
+          } else {
+            preNews.forEach(n => injectNewsIntoBuffers(n, yearStartG));
+          }
+        } else {
+          for (let m = 0; m < 12; m++) {
+            stBuf[yearStartG + m] = 0;
+            ltBuf[yearStartG + m] = 0;
+          }
         }
 
-        // 2. 生成盤中突發新聞（盤整年強制第 6 月引爆方向突破！）
-        const intradayEvents = [];
+        // 2. 預先排定本回合盤中快報觸發月份（但文案與方向留待該月 K 棒生成後依真實走勢即時決定！）
         let breakoutDir = 0;
-
+        const scheduleMap = new Map(); // afterMonth -> { type: "noise" | "catalyst" | "event" }
         if (isConsolYear) {
-          // 可選於第 2~4 月插 1 則無害干擾（若配額允許），重頭戲必在第 6 月引爆！
+          breakoutDir = Math.random() < 0.54 ? 1 : -1;
           if (intraNoiseAllowed && roundNoiseUsed < 1) {
             roundNoiseUsed++;
-            intradayEvents.push(makeNoEffectIntradayEvent(pickOne([2, 3, 4]), scriptCtx));
+            scheduleMap.set(pickOne([2, 3, 4]), { type: "noise" });
           }
-          breakoutDir = Math.random() < 0.54 ? 1 : -1;
-          const catEv = makeEffectiveIntradayEvent(6, breakoutDir, breakoutDir > 0 ? "多頭" : "空頭", "趨勢開始前", {
-            scriptCtx,
-            avoidRoles: prePack.usedRoles,
-            forceCatalyst: true
-          });
-          intradayEvents.push(catEv);
-
-          // 清空前 6 月對後 6 月的雜訊，從第 7 根起注入強力突破波段（1.6x 爆發力）
-          for (let m = 6; m < 12; m++) {
-            stBuf[yearStartG + m] = 0;
-            ltBuf[yearStartG + m] *= 0.25;
-          }
-          const boostedCat = {
-            ...catEv,
-            stScore: round2(breakoutDir * Math.max(1.35, Math.abs(catEv.stScore || 0) * 1.6)),
-            ltScore: round2(breakoutDir * Math.max(1.45, Math.abs(catEv.ltScore || 0) * 1.45))
-          };
-          injectNewsIntoBuffers(boostedCat, yearStartG + 6);
+          scheduleMap.set(6, { type: "catalyst" });
         } else {
           const intraCount = Math.random() < 0.65 ? 2 : 1;
+          const firstCandidates = (isBottomReversal || isTopReversal) ? [3, 4, 5] : [2, 3, 4, 5];
           const triggerMonths = intraCount === 2
-            ? [pickOne([2, 3, 4, 5]), pickOne([7, 8, 9, 10])]
+            ? [pickOne(firstCandidates), pickOne([7, 8, 9, 10])]
             : [pickOne([3, 4, 5, 6, 7, 8])];
           const intraNoiseSlot = (intraNoiseAllowed && roundNoiseUsed === 0)
             ? Math.floor(Math.random() * triggerMonths.length)
             : -1;
-
-          let runningBias = (preStWeight + preLtWeight) >= 0 ? 1 : -1;
-          const roundIntraRoles = new Set(prePack.usedRoles);
-
-          triggerMonths.forEach((afterM, evIdx) => {
-            if (evIdx === intraNoiseSlot && roundNoiseUsed < 1) {
+          triggerMonths.forEach((mVal, idx) => {
+            if (idx === intraNoiseSlot && roundNoiseUsed < 1) {
               roundNoiseUsed++;
-              intradayEvents.push(makeNoEffectIntradayEvent(afterM, scriptCtx));
-              return;
+              scheduleMap.set(mVal, { type: "noise" });
+            } else {
+              scheduleMap.set(mVal, { type: "event" });
             }
-            const doFlip = Math.random() < 0.58;
-            const evDir = doFlip ? -runningBias : runningBias;
-            runningBias = evDir;
-
-            const ev = makeEffectiveIntradayEvent(afterM, evDir, roundPos, roundTrend, {
-              scriptCtx,
-              avoidRoles: roundIntraRoles
-            });
-            roundIntraRoles.add(ev.roleId);
-            intradayEvents.push(ev);
-
-            const boostedEv = {
-              ...ev,
-              stScore: round2((ev.stScore || 0) * 1.32),
-              ltScore: round2((ev.ltScore || 0) * 1.15)
-            };
-            injectNewsIntoBuffers(boostedEv, yearStartG + afterM);
           });
         }
 
-        intradayEvents.sort((a, b) => a.afterMonth - b.afterMonth);
-
-        // 3. 逐根合成 12 根月 K 棒：盤整年鎖定前 6 根狹幅箱體 → 第 7 根帶量突破表態！
+        // 3. 逐月合成 12 根月 K 棒 ＋ 即時依前段真實走勢觸發盤中新聞（含鮑爾次月開盤跳空 ≥ 5%！）
         const candles = [];
         const fibReversals = [];
-        let pOpen = Math.round(curPrice);
-        const yearOpen = pOpen;
+        const intradayEvents = [];
+        const roundIntraRoles = new Set(prePack.usedRoles);
+        let prevClose = Math.round(curPrice);
+        const yearOpen = prevClose;
         const consolLo = Math.max(18, Math.round(yearOpen * 0.945));
         const consolHi = Math.min(999, Math.round(yearOpen * 1.055));
+        let pendingPowellGap = 0;
+        let powellUsedThisYear = false;
+        let hadCounterWave = false;
 
         for (let m = 0; m < 12; m++) {
           const g = yearStartG + m;
-          let pClose;
+          let pOpen = prevClose;
+          let powellGapApplied = 0;
           let fibTag = "";
 
+          // 若上個月由 FED 主席鮑爾發表利率談話，本月開盤強制跳空至少 5%！
+          if (pendingPowellGap !== 0) {
+            const gapMag = 0.055 + Math.random() * 0.03; // 5.5% ~ 8.5%
+            if (pendingPowellGap < 0) {
+              pOpen = Math.max(15, Math.min(Math.floor(prevClose * 0.95), Math.round(prevClose * (1 - gapMag))));
+            } else {
+              pOpen = Math.min(999, Math.max(Math.ceil(prevClose * 1.05), Math.round(prevClose * (1 + gapMag))));
+            }
+            powellGapApplied = pendingPowellGap;
+            pendingPowellGap = 0;
+            fibTag = powellGapApplied > 0 ? "鮑爾跳空向上" : "鮑爾跳空向下";
+          }
+
+          let pClose;
           if (isConsolYear && m < 6) {
-            // 前 6 個月嚴格走狹幅盤整區間（±5.5% 內上下洗盤，累積費氏盤整變盤能量）
+            // 前 6 個月嚴格走狹幅盤整區間（±5.5% 內上下洗盤）
             const targetFrac = 0.22 + Math.random() * 0.56;
             const rawTarget = consolLo + (consolHi - consolLo) * targetFrac;
             const stepMove = (rawTarget - pOpen) * (0.65 + Math.random() * 0.35);
@@ -5194,14 +5212,20 @@
           } else {
             const stPull = clampNum(stBuf[g], -0.105, 0.105);
             const ltPull = clampNum(ltBuf[g], -0.068, 0.068);
-            let ret = stPull + ltPull + (Math.random() - 0.5) * 0.026;
+            let ret = stPull + ltPull + (Math.random() - 0.5) * 0.024;
             let forceRangeBox = false;
 
-            if (isConsolYear && m === 6) {
+            if (powellGapApplied !== 0) {
+              // 鮑爾跳空當月：順勢延續小幅至中幅走勢，讓跳空衝擊與趨勢感明確到位
+              ret = powellGapApplied * (0.025 + Math.random() * 0.055);
+            } else if (isConsolYear && m === 6) {
               // 第 7 根月 K 棒：新聞引爆瞬間直接表態長紅／長黑突破箱體！
               ret = breakoutDir * (0.095 + Math.random() * 0.055);
               fibTag = breakoutDir > 0 ? "盤整向上引爆" : "盤整向下引爆";
               fibReversals.push({ m: 7, from: "半年盤整", streak: 6, to: breakoutDir > 0 ? "向上引爆" : "向下引爆" });
+            } else if ((isBottomReversal || isTopReversal) && m < 2) {
+              // 反轉年前 2 根原趨勢慣性不受費氏干擾
+              ret = stPull + (Math.random() - 0.5) * 0.014;
             } else if (fibState.trendType && fibState.streak >= 1) {
               const netBias = (stPull + ltPull) >= 0 ? 1 : -1;
               const hasHorizonDivergence = (stPull * ltPull < -0.0002);
@@ -5217,7 +5241,7 @@
               if (Math.random() < revProb) {
                 if (fibState.trendType === "up") {
                   if (Math.random() < 0.55) {
-                    ret = -(0.032 + Math.random() * 0.052);
+                    ret = -(0.028 + Math.random() * 0.045);
                     if (FIB_NODES.has(s)) fibReversals.push({ m: m + 1, from: "漲勢", streak: s, to: "拉回" });
                   } else {
                     forceRangeBox = true;
@@ -5225,7 +5249,7 @@
                   }
                 } else if (fibState.trendType === "down") {
                   if (Math.random() < 0.55) {
-                    ret = 0.032 + Math.random() * 0.052;
+                    ret = 0.028 + Math.random() * 0.045;
                     if (FIB_NODES.has(s)) fibReversals.push({ m: m + 1, from: "跌勢", streak: s, to: "反彈" });
                   } else {
                     forceRangeBox = true;
@@ -5233,7 +5257,7 @@
                   }
                 } else if (fibState.trendType === "flat") {
                   const breakD = netBias !== 0 ? netBias : (Math.random() < 0.5 ? 1 : -1);
-                  ret = breakD * (0.058 + Math.random() * 0.052);
+                  ret = breakD * (0.055 + Math.random() * 0.050);
                   if (FIB_NODES.has(s)) fibReversals.push({ m: m + 1, from: "盤整", streak: s, to: breakD > 0 ? "向上突破" : "向下破底" });
                 }
                 if (FIB_NODES.has(s)) fibTag = `費氏${s}變盤`;
@@ -5244,11 +5268,11 @@
             if (forceRangeBox) {
               const midLo = Math.max(18, Math.min(fibState.prevLow, pOpen));
               const midHi = Math.min(999, Math.max(fibState.prevHigh, pOpen));
-              pClose = Math.round(clampNum(midLo + (midHi - midLo) * (0.25 + Math.random() * 0.5), 20, 999));
+              pClose = Math.round(clampNum(midLo + (midHi - midLo) * (0.25 + Math.random() * 0.5), 16, 999));
             } else {
-              pClose = Math.round(clampNum(pOpen * (1 + ret), 20, 999));
+              pClose = Math.round(clampNum(pOpen * (1 + ret), 16, 999));
               if (pClose === pOpen && Math.abs(ret) > 0.015) {
-                pClose = clampNum(pOpen + (ret > 0 ? 1 : -1), 20, 999);
+                pClose = clampNum(pOpen + (ret > 0 ? 1 : -1), 16, 999);
               }
             }
           }
@@ -5259,8 +5283,10 @@
             ? Math.max(1, Math.round(pOpen * (0.012 + Math.random() * 0.015)))
             : Math.max(2, Math.round(pOpen * (0.02 + Math.random() * 0.032)));
           const pHigh = Math.min(999, bodyHi + Math.round(vol * (0.35 + Math.random() * 0.8)));
-          const pLow  = Math.max(15,  bodyLo - Math.round(vol * (0.35 + Math.random() * 0.8)));
-          candles.push({ m: m + 1, o: pOpen, h: pHigh, l: pLow, c: pClose, fibTag });
+          const pLow  = Math.max(14,  bodyLo - Math.round(vol * (0.35 + Math.random() * 0.8)));
+          candles.push({ m: m + 1, o: pOpen, h: pHigh, l: pLow, c: pClose, fibTag, powellGap: powellGapApplied });
+
+          if (pHigh > peakPrice) peakPrice = pHigh;
 
           // 更新跨年費氏三態狀態機
           if (isConsolYear && m < 6) {
@@ -5285,8 +5311,84 @@
           fibState.prevClose = pClose;
           fibState.prevHigh = pHigh;
           fibState.prevLow = pLow;
-          pOpen = pClose;
+          prevClose = pClose;
+
+          // Fix #2：在完成本月 K 棒後，依據「實際已走出來的走勢」即時生成盤中快報！
+          const sched = scheduleMap.get(m + 1);
+          if (sched && m < 11) {
+            if (sched.type === "noise") {
+              intradayEvents.push(makeNoEffectIntradayEvent(m + 1, scriptCtx));
+            } else {
+              // 計算截至本月的真實走勢方向（近 1~3 根 ＋ 本年累計）
+              const ytdRet = (candles[m].c - candles[0].o) / Math.max(1, candles[0].o);
+              const recentSlice = candles.slice(Math.max(0, m - 2), m + 1);
+              const recentRet = (recentSlice[recentSlice.length - 1].c - recentSlice[0].o) / Math.max(1, recentSlice[0].o);
+              let chartTrend = "flat";
+              if (isConsolYear && m < 6) {
+                chartTrend = "flat";
+              } else if (recentRet >= 0.03 || (ytdRet >= 0.05 && recentRet >= 0)) {
+                chartTrend = "up";
+              } else if (recentRet <= -0.03 || (ytdRet <= -0.05 && recentRet <= 0)) {
+                chartTrend = "down";
+              }
+
+              let evDir;
+              let isCounterWave = false;
+              if (sched.type === "catalyst") {
+                evDir = breakoutDir;
+              } else {
+                const followProb = hadCounterWave ? 0.78 : 0.70;
+                const followYear = Math.random() < followProb;
+                evDir = followYear ? yearBias : -yearBias;
+                isCounterWave = !followYear;
+                if (isCounterWave) hadCounterWave = true;
+              }
+
+              // 決定是否由盤中限定角色「FED 主席鮑爾」登場（單局最多 2 次，單年最多 1 次）
+              const powellChance = (sched.type === "catalyst") ? 0.30 : (isCounterWave ? 0.14 : 0.22);
+              const usePowell = !powellUsedThisYear && scriptCtx.powellGameCount < 2 && Math.random() < powellChance;
+
+              let ev;
+              if (usePowell) {
+                ev = buildPowellIntradayNews(m + 1, evDir);
+                powellUsedThisYear = true;
+                scriptCtx.powellGameCount++;
+                pendingPowellGap = ev.gapDir;
+              } else {
+                ev = makeEffectiveIntradayEvent(m + 1, evDir, roundPos, roundTrend, {
+                  scriptCtx,
+                  avoidRoles: roundIntraRoles,
+                  forceCatalyst: sched.type === "catalyst",
+                  chartTrend
+                });
+                roundIntraRoles.add(ev.roleId);
+              }
+              intradayEvents.push(ev);
+
+              // 將盤中快報動能寫入下個月起之佇列（逆勢小波段壓低長線權重，避免蓋過全年主趨勢）
+              if (sched.type === "catalyst") {
+                for (let k = m + 1; k < 12; k++) {
+                  stBuf[yearStartG + k] = 0;
+                  ltBuf[yearStartG + k] *= 0.20;
+                }
+                const boostedCat = {
+                  ...ev,
+                  stScore: round2(breakoutDir * Math.max(1.30, Math.abs(ev.stScore || 0) * 1.5)),
+                  ltScore: round2(breakoutDir * Math.max(1.40, Math.abs(ev.ltScore || 0) * 1.4))
+                };
+                injectNewsIntoBuffers(boostedCat, yearStartG + m + 1);
+              } else if (usePowell) {
+                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.25, ltScale: isCounterWave ? 0.55 : 1.15 });
+              } else if (isCounterWave) {
+                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.15, ltScale: 0.22 });
+              } else {
+                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.25, ltScale: 1.10 });
+              }
+            }
+          }
         }
+
+        intradayEvents.sort((a, b) => a.afterMonth - b.afterMonth);
 
         const yearRoi = (candles[11].c - candles[0].o) / candles[0].o;
         curPrice = candles[11].c;
@@ -5294,11 +5396,30 @@
         const totalSt = [...preNews, ...intradayEvents].reduce((s, n) => s + (n.isSameIndustry ? (n.stScore || 0) : 0), 0);
         const totalLt = [...preNews, ...intradayEvents].reduce((s, n) => s + (n.isSameIndustry ? (n.ltScore || 0) : 0), 0);
 
+        // Fix #1：終局解密與位階顯示標籤清楚區分「空翻多・底部反轉」與「多翻空・高檔反轉」
+        let displayPos = roundPos;
+        let displayTrend = roundTrend;
+        if (isConsolYear) {
+          displayPos = "盤整突破";
+          displayTrend = breakoutDir > 0 ? "半年盤整→6月向上引爆" : "半年盤整→6月向下引爆";
+        } else if (isBottomReversal) {
+          displayPos = "空翻多";
+          displayTrend = "底部反轉";
+        } else if (isTopReversal) {
+          displayPos = "多翻空";
+          displayTrend = "高檔反轉";
+        } else if (regimeKey === "中繼-趨勢反轉") {
+          displayPos = "中繼轉空";
+          displayTrend = "整理破底";
+        }
+
         rounds.push({
           round: rIdx + 1,
           hiddenYear: 0,
-          phasePos: isConsolYear ? "盤整突破" : roundPos,
-          phaseTrend: isConsolYear ? (breakoutDir > 0 ? "半年盤整→6月向上引爆" : "半年盤整→6月向下引爆") : roundTrend,
+          phasePos: displayPos,
+          phaseTrend: displayTrend,
+          rawRegimeKey: regimeKey,
+          yearBias,
           isConsolidationYear: isConsolYear,
           preWeight: Number(preWeight.toFixed(1)),
           intraWeight: Number(intraWeight.toFixed(1)),
@@ -5313,24 +5434,26 @@
           candles
         });
 
-        // 4. 依本年收盤結果推進下一年牛熊位階
+        // 4. 依本年實際收盤結果與歷史高點回撤，嚴謹推進下一年位階（未曾真正大跌絕不切入空翻多！）
+        const drawdownFromPeak = (peakPrice - curPrice) / Math.max(1, peakPrice);
         if (yearRoi >= 0.14) {
           bullStreak++; bearStreak = 0;
-          if (curPrice >= 260 || bullStreak >= 2) {
+          if (curPrice >= 220 || bullStreak >= 2) {
             curPos = Math.random() < 0.55 ? "多頭" : "空頭";
             curTrend = curPos === "多頭" ? "趨勢反轉" : "趨勢開始前";
           } else {
-            curPos = Math.random() < 0.60 ? "多頭" : "中繼";
+            curPos = Math.random() < 0.65 ? "多頭" : "中繼";
             curTrend = "趨勢中";
           }
         } else if (yearRoi <= -0.12) {
           bearStreak++; bullStreak = 0;
-          if (curPrice <= 65 || bearStreak >= 2) {
+          const genuineBearDrop = (yearRoi <= -0.18 || drawdownFromPeak >= 0.20 || curPrice <= 68 || bearStreak >= 2);
+          if (genuineBearDrop) {
             curPos = Math.random() < 0.60 ? "空頭" : "多頭";
             curTrend = curPos === "空頭" ? "趨勢反轉" : "趨勢開始前";
           } else {
-            curPos = "空頭";
-            curTrend = Math.random() < 0.60 ? "趨勢中" : "趨勢反轉";
+            curPos = Math.random() < 0.80 ? "空頭" : "多頭";
+            curTrend = curPos === "空頭" ? "趨勢中" : "趨勢開始前";
           }
         } else {
           bullStreak = 0; bearStreak = 0;
@@ -5342,14 +5465,14 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1.5B 經典劇本建構器（7 年真實台股 K 棒，同步套用 v7 統一洗牌袋＋無破梗文案＋短線 1~3 根）
+    // 1.5B 經典劇本建構器（7 年真實台股 K 棒，同步納入盤中限定 FED 鮑爾跳空事件）
     // -------------------------------------------------------------------------
     function buildClassicScript() {
       const scriptCtx = createScriptContext();
       const classicProfiles = [
-        // Year 1 (2020): 100 -> 3月急殺71 -> V轉123 (+23%)
+        // Year 1 (2020): 100 -> 3月急殺71 -> 4月 FED 零利率跳空 V 轉 123 (+23%)
         {
-          pos: "多頭", trend: "趨勢開始前",
+          pos: "多頭", trend: "趨勢開始前", displayPos: "多頭", displayTrend: "趨勢開始前",
           companyCustom: { topic: "下游與供應鏈", title: "mama 現況：筆電手機晶片庫存健康，低利展開新年度", body: "下游組裝廠備貨平穩、倉庫舊庫存已清，期待科技升級帶動拉貨。" },
           anchorIntra: {
             afterMonth: 2, roleId: "company", topicLabel: "下游與供應鏈",
@@ -5359,18 +5482,12 @@
             truthTag: "供應鏈封城急殺（3 月殺至 71 元，隨即零利率 V 轉）"
           },
           optionalIntra: [
-            {
-              afterMonth: 3, roleId: "haoge", topicLabel: "總經趨勢", ind: "總經（全市場）",
-              title: "皓哥快報：「別把出廠記憶當陪產——『復行數十步，豁然開朗』！央行零利率放水來了！」",
-              content: "「聯準會把利率砍到底大撒幣，資金活水正式回流，眼睛可亂瞄、手別在谷底抖著亂空！」",
-              effect: "多", contentScore: 1.3, roleScore: 0.2, stR: 0.20, ltR: 0.80, effectType: "long_steady", noEffect: false,
-              truthTag: "皓哥零利率總經大浪（4 月起深 V 連漲至 123）"
-            }
+            buildPowellIntradayNews(3, 1)
           ]
         },
         // Year 2 (2021): 123 -> 5月dip 126/142 -> 151 (+22.8%)
         {
-          pos: "多頭", trend: "趨勢中",
+          pos: "多頭", trend: "趨勢中", displayPos: "多頭", displayTrend: "趨勢中",
           companyCustom: { topic: "上游動態", title: "mama 法說：上游晶圓大缺貨、遠距搶芯潮延續至下半年！", body: "上游產能吃緊推升晶片報價與毛利率，下游組裝廠積極追單。" },
           anchorIntra: {
             afterMonth: 5, roleId: "menggong", topicLabel: "產業優缺點",
@@ -5391,7 +5508,7 @@
         },
         // Year 3 (2022): 151 -> 崩盤至 108 -> 收 118 (-21.9%)
         {
-          pos: "空頭", trend: "趨勢開始前",
+          pos: "空頭", trend: "趨勢開始前", displayPos: "空頭", displayTrend: "趨勢開始前",
           companyCustom: { topic: "過去式營收、獲利", title: "mama 財報：去年營收獲利破紀錄！宣布高額現金股利", body: "受惠前期缺貨潮，過去一年帳面獲利與股利雙創歷史新高。" },
           anchorIntra: {
             afterMonth: 2, roleId: "institution", topicLabel: "下游與供應鏈",
@@ -5412,7 +5529,7 @@
         },
         // Year 4 (2023): 118 -> 5月AI起漲 -> 8~10月小回 -> 149 (+26.3%)
         {
-          pos: "空頭", trend: "趨勢反轉",
+          pos: "空頭", trend: "趨勢反轉", displayPos: "空翻多", displayTrend: "底部反轉",
           companyCustom: { topic: "下游與供應鏈", title: "mama 盤前：最壞財報落地、下游庫存見底，大廠洽詢新晶片", body: "舊庫存提列完畢、升息近尾聲，營運正式步出谷底。" },
           anchorIntra: {
             afterMonth: 4, roleId: "yuanshen", topicLabel: "主力籌碼",
@@ -5440,7 +5557,7 @@
         },
         // Year 5 (2024): 149 -> 7月飆196 -> 8月日圓套利殺164/176 -> 收192 (+28.9%)
         {
-          pos: "中繼", trend: "趨勢中",
+          pos: "中繼", trend: "趨勢中", displayPos: "中繼", displayTrend: "趨勢中",
           companyCustom: { topic: "新話題題材", title: "mama 法說：AI 算力晶片放量出貨，高毛利比重持續攀升", body: "科技製造業重返擴張，雲端大廠追單動能強勁。" },
           anchorIntra: {
             afterMonth: 7, roleId: "company", topicLabel: "上游動態",
@@ -5461,7 +5578,7 @@
         },
         // Year 6 (2025): 192 -> 4月關稅跳水144/155 -> 5~12月狂飆241 (+25.5%)
         {
-          pos: "中繼", trend: "趨勢開始前",
+          pos: "中繼", trend: "趨勢開始前", displayPos: "中繼", displayTrend: "趨勢開始前",
           companyCustom: { topic: "過去式營收、獲利", title: "mama 財報：去年營收再創紀錄，惟海外高關稅陰影籠罩", body: "過去一年獲利豐厚，但跨國晶片調度面臨貿易政策亂流。" },
           anchorIntra: {
             afterMonth: 3, roleId: "company", topicLabel: "下游與供應鏈",
@@ -5480,9 +5597,9 @@
             }
           ]
         },
-        // Year 7 (2026): 241 -> 10月飆416 -> 11月崩300/323 -> 收341 (+41.5%)
+        // Year 7 (2026): 241 -> 10月飆416 -> 11月鮑爾偏鷹跳空重挫至 323 -> 收341 (+41.5%)
         {
-          pos: "多頭", trend: "趨勢中",
+          pos: "多頭", trend: "趨勢中", displayPos: "多頭", displayTrend: "趨勢中",
           companyCustom: { topic: "上游動態", title: "mama 法說：關稅烏雲散！高階算力與記憶體「供不應求」", body: "上游產能滿載、報價齊揚，訂單已排至年底、毛利看創新高！" },
           anchorIntra: {
             afterMonth: 4, roleId: "institution", topicLabel: "市場傳聞",
@@ -5491,13 +5608,7 @@
             effect: "中性", contentScore: 0.0, roleScore: 0.0, stR: 0, ltR: 0, effectType: "none", noEffect: true,
             truthTag: "未證實高檔雜訊（後面一路飆上 416 元）"
           },
-          forceSecondIntra: {
-            afterMonth: 10, roleId: "haoge", topicLabel: "總經趨勢", ind: "總經（全市場）",
-            title: "皓哥快報：「AI 泡沫總不可能被一根老二戳破吧？上游巨頭爆風波＋高檔失控它就變老大！」",
-            content: "「上游龍頭驚爆震撼彈疊加高估值壓力，我黃某與賭毒不共戴天，高檔別硬扛槓桿！」",
-            effect: "空", contentScore: -1.5, roleScore: -0.3, stR: 0.55, ltR: 0.45, effectType: "reversal", noEffect: false,
-            truthTag: "皓哥高檔神預言＋上游震撼彈（11 月崩至 300/323）"
-          }
+          forceSecondIntra: buildPowellIntradayNews(10, -1)
         }
       ];
 
@@ -5513,6 +5624,7 @@
         const preNews = prePack.all;
 
         const wrapIntra = (evObj) => {
+          if (evObj.roleId === "powell") return { ...evObj };
           const r = NEWS_ROLES[evObj.roleId] || NEWS_ROLES.company;
           return attachHorizonScores({
             ...evObj,
@@ -5532,6 +5644,29 @@
         }
 
         intradayEvents.sort((a, b) => a.afterMonth - b.afterMonth);
+        const candles = baseRound.candles.map(c => ({ ...c }));
+
+        // 若經典劇本該年度有鮑爾登場，同步套用次月開盤至少 5% 跳空（保留每月真實收盤價不變！）
+        intradayEvents.forEach(ev => {
+          if (ev.roleId === "powell" && ev.gapDir && ev.afterMonth >= 1 && ev.afterMonth < 12) {
+            const prevC = candles[ev.afterMonth - 1];
+            const nextC = candles[ev.afterMonth];
+            if (ev.gapDir > 0) {
+              const gOpen = Math.ceil(prevC.c * 1.055);
+              nextC.o = gOpen;
+              if (nextC.h < gOpen) nextC.h = gOpen;
+              if (nextC.l > gOpen) nextC.l = gOpen;
+              nextC.powellGap = 1;
+            } else {
+              const gOpen = Math.floor(prevC.c * 0.945);
+              nextC.o = gOpen;
+              if (nextC.h < gOpen) nextC.h = gOpen;
+              if (nextC.l > gOpen) nextC.l = gOpen;
+              nextC.powellGap = -1;
+            }
+          }
+        });
+
         const preWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? n.weight : 0), 0);
         const intraWeight = intradayEvents.reduce((s, n) => s + (n.isSameIndustry ? n.weight : 0), 0);
         const totalSt = [...preNews, ...intradayEvents].reduce((s, n) => s + (n.isSameIndustry ? (n.stScore || 0) : 0), 0);
@@ -5540,8 +5675,8 @@
         return {
           round: baseRound.round,
           hiddenYear: baseRound.hiddenYear,
-          phasePos: prof.pos,
-          phaseTrend: prof.trend,
+          phasePos: prof.displayPos || prof.pos,
+          phaseTrend: prof.displayTrend || prof.trend,
           preWeight: Number(preWeight.toFixed(1)),
           intraWeight: Number(intraWeight.toFixed(1)),
           stWeight: Number(totalSt.toFixed(1)),
@@ -5552,7 +5687,7 @@
           intradayEvents,
           fibReversals: [],
           afterMarketNews: [],
-          candles: baseRound.candles.map(c => ({ ...c }))
+          candles
         };
       });
     }
@@ -6666,7 +6801,7 @@
       if (eventObj) {
         const trueBull = (eventObj.weight || 0) > 0;
         const trueBear = (eventObj.weight || 0) < 0;
-        const surfaceBull = /漲|多|急單|翻多|買進|創高|歐印|承接/.test(eventObj.title || "");
+        const surfaceBull = /漲|多|急單|翻多|買進|創高|歐印|承接|Hello everyone/i.test(eventObj.title || "");
         if (ai.style === "yolo_bull") return (trueBull || surfaceBull) ? "long_5x" : (Math.random() < 0.5 ? "long_2x" : "cash");
         if (ai.style === "permabear") return trueBear ? "short_2x" : (eventObj.noEffect ? "short_1x" : "cash");
         if (ai.style === "chaichai_fan") return eventObj.roleId === "chaichai" ? "long_5x" : (surfaceBull ? "long_2x" : "long_1x");
@@ -8961,7 +9096,7 @@
 
         // 2. 高檔見頂／空頭年做多虧損（特別抓媒體誇示與過去財報陷阱）
         if (y.mamaRoi <= -0.08 && y.myRoi <= -0.10 && longM >= shortM) {
-          if (meta && (meta.mTop || meta.tr === "趨勢反轉" || meta.pos === "空頭")) {
+          if (meta && (meta.mTop || meta.tr === "趨勢反轉" || meta.tr === "高檔反轉" || meta.tr === "整理破底" || meta.pos === "空頭" || meta.pos === "多翻空" || meta.pos === "中繼轉空")) {
             mistakes.push({
               sev: 70 + Math.abs(y.myRoi) * 60,
               text: `<strong>${tag}高檔套牢（${fmtPct(y.myRoi)}）</strong>：誤信過去好財報／媒體吹捧，忽略「${axesTxt}」轉弱。`
@@ -8977,7 +9112,7 @@
 
         // 3. 多頭或底部翻多年硬空被軋
         if (y.mamaRoi >= 0.10 && y.myRoi <= -0.10 && shortM >= 3) {
-          if (meta && (meta.mBot || (meta.pos === "空頭" && meta.tr === "趨勢反轉"))) {
+          if (meta && (meta.mBot || meta.pos === "空翻多" || meta.tr === "底部反轉" || (meta.pos === "空頭" && meta.tr === "趨勢反轉"))) {
             mistakes.push({
               sev: 72 + Math.abs(y.myRoi) * 60,
               text: `<strong>${tag}低檔被軋（${fmtPct(y.myRoi)}）</strong>：被媒體末日文嚇到放空，錯過「${axesTxt}」見底訊號。`
