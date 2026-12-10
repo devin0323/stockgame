@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我要成為mama首富</title>
-  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.1 角色標籤正名版） -->
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.2 新聞頭條先行版） -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -835,7 +835,7 @@
       color: var(--text-sub);
       line-height: 1.45;
     }
-    /* 盤前第 2、3 步：高影響焦點情報特寫卡 */
+    /* 盤前第 1 步：單則新聞頭條特寫卡（移至早報看板前先出現） */
     .spotlight-feature-card {
       background: var(--bg-card);
       border: 2px solid var(--gold);
@@ -2855,7 +2855,7 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="round-badge" id="host-script-badge">🎲 挑戰劇本</span>
             <span class="round-badge" id="host-pace-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">一般模式 45s</span>
-            <span class="online-mode-tag hidden" id="host-read-badge">⚡ 急速 30s/15s</span>
+            <span class="online-mode-tag hidden" id="host-read-badge">⚡ 急速 15s/30s</span>
             <span class="round-badge tabular" id="host-player-count">已報到 0 人</span>
           </div>
         </div>
@@ -2891,11 +2891,11 @@
               <div class="read-speed-grid">
                 <button type="button" class="read-speed-btn active" data-read-speed="fast">
                   <span class="read-speed-name">⚡ 急速版</span>
-                  <span class="read-speed-meta">早報 30s・焦點/盤中 15s</span>
+                  <span class="read-speed-meta">頭條/盤中 15s・早報 30s</span>
                 </button>
                 <button type="button" class="read-speed-btn" data-read-speed="relax">
                   <span class="read-speed-name">☕ 寬鬆版</span>
-                  <span class="read-speed-meta">早報 60s・焦點/盤中 30s</span>
+                  <span class="read-speed-meta">頭條/盤中 30s・早報 60s</span>
                 </button>
               </div>
             </div>
@@ -3065,18 +3065,18 @@
                 </div>
               </div>
               <p style="font-size:1rem;color:var(--text-sub);margin-bottom:16px;" id="settle-summary-text"></p>
-              <button id="to-aftermarket-btn" class="btn btn-primary" style="width:100%;">查看下一年盤前早報 →</button>
+              <button id="to-aftermarket-btn" class="btn btn-primary" style="width:100%;">查看下一年盤前新聞頭條 →</button>
               <button id="settle-host-skip-btn" type="button" class="btn btn-subtle host-skip-btn hidden">⏭️ 房主直接跳過（強制進入下一步）</button>
             </div>
           </div>
 
-          <!-- 局部遮罩 4：年度開盤前單頁財經早報看板（3~5 則：1 公司 + 1 法人 + 1 投顧/網紅 + 隨機加碼） -->
+          <!-- 局部遮罩 4：年度盤前 2 步驟（Step 0：單則新聞頭條 → Step 1：5 則早報看板） -->
           <div id="overlay-aftermarket" class="chart-overlay hidden">
             <div class="overlay-card briefing-card" id="am-card">
               <div class="briefing-header">
                 <div class="briefing-title">
                   <span>📰</span>
-                  <span id="am-news-title">第 1 年・盤前財經早報</span>
+                  <span id="am-news-title">第 1 年・盤前新聞頭條</span>
                 </div>
                 <div class="briefing-badges">
                   <span class="round-badge" id="am-news-cat">🎲 挑戰劇本</span>
@@ -3412,7 +3412,7 @@
     <div class="start-countdown-card">
       <span class="round-badge" id="start-cd-badge">⚔️ 線上對戰即將開始</span>
       <div class="start-cd-num tabular" id="start-cd-num">3</div>
-      <div class="start-cd-sub" id="start-cd-sub">全員同步就緒，即將進入第 1 年盤前早報！</div>
+      <div class="start-cd-sub" id="start-cd-sub">全員同步就緒，即將進入第 1 年盤前新聞頭條！</div>
       <div class="start-cd-meta" id="start-cd-meta"></div>
     </div>
   </div>
@@ -5103,7 +5103,7 @@
       }, 0.95, 0.05);
     }
 
-    // 每年盤前 3 步驟（5 則早報看板 ＋ 2 則焦點新聞）：統一洗牌袋（鮑爾僅限盤中，不納入盤前）
+    // 每年盤前 2 步驟（1 則新聞頭條先行 → 5 則早報看板）：統一洗牌袋（鮑爾僅限盤中，不納入盤前）
     function generatePremarketBriefing(pos, trend, options = {}) {
       const isReversal = (trend === "趨勢反轉");
       const isConsol = Boolean(options.isConsolidation);
@@ -5111,7 +5111,39 @@
       const usedTopics = new Set();
       const usedRoundRoles = new Set(["company"]);
 
-      // ---- 1. 早報看板（5 則）----
+      // 先為早報看板保留第 2 格長線支柱（孟公／元神／外資法人，連兩年不重複），確保頭條不搶走長線錨點
+      const pillarExcl = new Set(usedRoundRoles);
+      if (scriptCtx.lastPillar) pillarExcl.add(scriptCtx.lastPillar);
+      const pillarRole = scriptCtx.ltPillarBag.draw(pillarExcl);
+      scriptCtx.lastPillar = pillarRole;
+      usedRoundRoles.add(pillarRole);
+
+      // ---- 1. 新聞頭條（唯一 1 則，先於早報看板登場）----
+      let headlineRole = null;
+      if (isReversal && !usedRoundRoles.has("media") && Math.random() < 0.55) {
+        headlineRole = "media";
+      } else if (options.preferredChar && options.preferredChar !== "powell" && options.preferredChar !== "macro" && !usedRoundRoles.has(options.preferredChar) && NEWS_ROLES[options.preferredChar]) {
+        headlineRole = options.preferredChar;
+      } else {
+        headlineRole = scriptCtx.spotlightBag.draw(usedRoundRoles);
+      }
+      usedRoundRoles.add(headlineRole);
+
+      // 盤整年頭條隨機採「中繼-趨勢開始前」或「中繼-趨勢反轉」，早報再補齊反向拉鋸，維持多空平衡
+      const consolHeadlineBull = isConsol ? (Math.random() < 0.5) : false;
+      const hPos = isConsol ? "中繼" : pos;
+      const hTrend = isConsol ? (consolHeadlineBull ? "趨勢開始前" : "趨勢反轉") : trend;
+      const rawHeadline = createSameIndustryNews(headlineRole, hPos, hTrend, { usedTopics, scriptCtx });
+      const headlineItem = {
+        ...rawHeadline,
+        isHeadline: true,
+        isSpotlight: true,
+        topicLabel: `頭條・${rawHeadline.topicLabel || "重點動向"}`,
+        truthTag: `🔥頭條｜${rawHeadline.truthTag}`
+      };
+      const spotlights = [headlineItem];
+
+      // ---- 2. 早報看板（5 則，接在新聞頭條之後出現）----
       const board = [];
       // 第 1 則：固定公司公告（盤整年給出真正 0 分中性觀望基本面）
       const compItem = createSameIndustryNews("company", pos, trend, {
@@ -5128,77 +5160,43 @@
             }
           : options.companyCustom
       });
-      board.push({ ...compItem, isSpotlight: false });
+      board.push({ ...compItem, isHeadline: false, isSpotlight: false });
 
-      // 第 2 則：長線支柱輪替（孟公／元神／外資法人，連兩年不重複）
-      const pillarExcl = new Set(usedRoundRoles);
-      if (scriptCtx.lastPillar) pillarExcl.add(scriptCtx.lastPillar);
-      const pillarRole = scriptCtx.ltPillarBag.draw(pillarExcl);
-      scriptCtx.lastPillar = pillarRole;
-      usedRoundRoles.add(pillarRole);
-      board.push({ ...createSameIndustryNews(pillarRole, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
+      // 第 2 則：長線支柱（孟公／元神／外資法人）
+      board.push({ ...createSameIndustryNews(pillarRole, pos, trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
       // 第 3~4 則：從盤前角色統一洗牌袋抽取 2 位不重複角色
       const r3 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r3);
-      board.push({ ...createSameIndustryNews(r3, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
+      const r3Pos = isConsol ? "中繼" : pos;
+      const r3Trend = isConsol ? (consolHeadlineBull ? "趨勢反轉" : "趨勢開始前") : trend;
+      board.push({ ...createSameIndustryNews(r3, r3Pos, r3Trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
       const r4 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r4);
-      // 盤整年採「中繼-趨勢開始前 vs. 中繼-趨勢反轉」營造箱體多空拉鋸（絕不拉入空頭大跌文案！）
+      // 盤整年維持箱體多空拉鋸（絕不拉入空頭大跌文案！）
       const r4Pos = isConsol ? "中繼" : pos;
       const r4Trend = isConsol ? "趨勢反轉" : trend;
-      board.push({ ...createSameIndustryNews(r4, r4Pos, r4Trend, { usedTopics, scriptCtx }), isSpotlight: false });
+      board.push({ ...createSameIndustryNews(r4, r4Pos, r4Trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
       // 第 5 則：依本回合配額決定是否放「唯一 1 則」跨產業干擾；否則續從統一洗牌袋抽
       const includeNoise = Boolean(options.includeNoise);
       if (includeNoise) {
         const noiseRole = scriptCtx.noiseBag.draw(usedRoundRoles);
         usedRoundRoles.add(noiseRole);
-        board.push({ ...makeCrossIndustryNews(noiseRole, false), isSpotlight: false });
+        board.push({ ...makeCrossIndustryNews(noiseRole, false), isHeadline: false, isSpotlight: false });
       } else {
         const r5 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
         usedRoundRoles.add(r5);
-        board.push({ ...createSameIndustryNews(r5, pos, trend, { usedTopics, scriptCtx }), isSpotlight: false });
+        board.push({ ...createSameIndustryNews(r5, pos, trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
       }
-
-      // ---- 2. 盤前焦點新聞（2 則）：從盤前焦點洗牌袋抽取（嚴格避開早報 5 位角色與鮑爾）----
-      const spotRoles = [];
-      if (isReversal && !usedRoundRoles.has("media") && Math.random() < 0.55) {
-        spotRoles.push("media");
-        usedRoundRoles.add("media");
-      } else if (options.preferredChar && options.preferredChar !== "powell" && options.preferredChar !== "macro" && !usedRoundRoles.has(options.preferredChar) && NEWS_ROLES[options.preferredChar]) {
-        spotRoles.push(options.preferredChar);
-        usedRoundRoles.add(options.preferredChar);
-      }
-      while (spotRoles.length < 2) {
-        const sr = scriptCtx.spotlightBag.draw(usedRoundRoles);
-        usedRoundRoles.add(sr);
-        spotRoles.push(sr);
-      }
-      if (Math.random() < 0.5) spotRoles.reverse();
-
-      const spotlights = spotRoles.map((rid, idx) => {
-        // 盤整年 2 則焦點用「中繼-趨勢開始前」與「中繼-趨勢反轉」一多一空平衡拉鋸
-        let sPos = pos, sTrend = trend;
-        if (isConsol) {
-          sPos = "中繼";
-          sTrend = idx === 0 ? "趨勢開始前" : "趨勢反轉";
-        }
-        const item = createSameIndustryNews(rid, sPos, sTrend, { usedTopics, scriptCtx });
-        return {
-          ...item,
-          isSpotlight: true,
-          topicLabel: `焦點・${item.topicLabel || "重點解析"}`,
-          truthTag: `⭐焦點｜${item.truthTag}`
-        };
-      });
 
       const boardFinal = [board[0], ...board.slice(1).sort(() => Math.random() - 0.5)];
       return {
+        headline: headlineItem,
         board: boardFinal,
         spotlights,
-        all: [...boardFinal, ...spotlights],
+        all: [...spotlights, ...boardFinal],
         usedRoles: usedRoundRoles,
         hasNoise: includeNoise
       };
@@ -6879,8 +6877,8 @@
     }
 
     const ONLINE_READ_SPEEDS = {
-      fast:  { id: "fast",  name: "急速版", badge: "⚡ 急速 30s/15s", boardSec: 30, spotSec: 15, intraNewsSec: 15, settleSec: 10 },
-      relax: { id: "relax", name: "寬鬆版", badge: "☕ 寬鬆 60s/30s", boardSec: 60, spotSec: 30, intraNewsSec: 30, settleSec: 15 }
+      fast:  { id: "fast",  name: "急速版", badge: "⚡ 急速 15s/30s", boardSec: 30, spotSec: 15, intraNewsSec: 15, settleSec: 10 },
+      relax: { id: "relax", name: "寬鬆版", badge: "☕ 寬鬆 30s/60s", boardSec: 60, spotSec: 30, intraNewsSec: 30, settleSec: 15 }
     };
 
     const state = {
@@ -6958,7 +6956,7 @@
       activeTicker: null,
       lastBroadcastTicker: null,
       pendingAiReactions: [],
-      briefingStep: 0,          // 0=5則早報看板, 1=焦點情報1, 2=焦點情報2
+      briefingStep: 0,          // 0=單則新聞頭條, 1=5則早報看板
       openingNewsIdx: 0,
       amNewsIdx: 0,
 
@@ -7177,7 +7175,7 @@
       const digit = Math.max(1, Math.min(3, Math.ceil(Number(secLeft || 3))));
       $("start-cd-badge").textContent = isOnline ? "⚔️ 線上對戰即將開始" : "🖥️ 現場對戰即將開始";
       $("start-cd-sub").textContent = isOnline
-        ? "全員同步就緒，即將進入第 1 年盤前早報！"
+        ? "全員同步就緒，即將進入第 1 年盤前新聞頭條！"
         : "主持人已開啟對戰，請準備好下單！";
       if (metaOverride !== null) {
         $("start-cd-meta").textContent = metaOverride;
@@ -7562,13 +7560,11 @@
       const preSpots = round ? (round.preMarketSpotlights || []) : [];
       let briefHeadline = "";
       if (state.phase === "premarket_news") {
-        if (state.briefingStep === 0) {
-          briefHeadline = `第 ${round ? round.round : 1} 年盤前早報總覽（5 則情報）`;
+        if (state.briefingStep === 0 && preSpots.length > 0) {
+          const sp = preSpots[0];
+          briefHeadline = `【新聞頭條｜${sp.roleName}】${sp.title}`;
         } else {
-          const sp = preSpots[state.briefingStep - 1];
-          briefHeadline = sp
-            ? `【焦點 ${state.briefingStep}/2｜${sp.roleName}】${sp.title}`
-            : `第 ${round ? round.round : 1} 年盤前焦點情報`;
+          briefHeadline = `第 ${round ? round.round : 1} 年盤前早報看板（5 則情報）`;
         }
       }
 
@@ -7647,7 +7643,7 @@
           const sameN = allN.filter(n => n.isSameIndustry && !n.noEffect);
           const mTop = sameN.some(n => (n.roleId === "media" || n.roleId === "qieyun") && n.weight < -0.7);
           const mBot = sameN.some(n => n.roleId === "media" && n.weight > 0.8);
-          const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => (n.topicLabel || "").replace(/^焦點・/, "")))].slice(0, 2);
+          const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => (n.topicLabel || "").replace(/^(頭條|焦點)・/, "")))].slice(0, 2);
           const evs = (r.intradayEvents || []).filter(e => e.isSameIndustry && !e.noEffect).map(e => ({ m: e.afterMonth, dir: e.weight > 0 ? 1 : -1, t: e.topicLabel }));
           return { r: r.round, hy: r.hiddenYear || 0, pos: r.phasePos || "", tr: r.phaseTrend || "", mTop, mBot, axes, evs };
         }) : null,
@@ -8105,8 +8101,9 @@
       if (prevPhase === "premarket_news") {
         const round = getCurrentRound();
         const spots = (round && round.preMarketSpotlights) ? round.preMarketSpotlights : [];
-        if (state.briefingStep < spots.length) {
-          state.briefingStep++;
+        const hasHeadline = spots.length > 0;
+        if (state.briefingStep === 0 && hasHeadline) {
+          state.briefingStep = 1;
           renderPremarketBriefingStep();
         } else {
           startRound(state.roundIdx);
@@ -8951,10 +8948,9 @@
       openPremarketBriefing(0);
     }
 
-    // 每年開盤前 3 步驟情報流程：
-    //   Step 0 (1/3)：統整 5 則財經早報看板
-    //   Step 1 (2/3)：高影響焦點特寫 #1（法人／投顧／網紅）
-    //   Step 2 (3/3)：高影響焦點特寫 #2（法人／投顧／網紅）→ 進入盤前倒數
+    // 每年開盤前 2 步驟情報流程：
+    //   Step 0 (1/2)：單則盤前新聞頭條特寫卡（先行定錨市場焦點）
+    //   Step 1 (2/2)：統整 5 則盤前早報看板（公司＋長線支柱＋多空交叉驗證）→ 進入盤前倒數
     function openPremarketBriefing(rIdx) {
       state.roundIdx = rIdx;
       const round = getCurrentRound();
@@ -8978,7 +8974,7 @@
       updateCooldownUI();
 
       $("top-round-badge").textContent = `第 ${round.round} 年`;
-      $("top-timer").textContent = "早報";
+      $("top-timer").textContent = "頭條";
       $("chart-month-label").textContent = `第 ${round.round} 年 盤前情報`;
 
       hideAllOverlays();
@@ -8998,19 +8994,51 @@
       const round = getCurrentRound();
       const board = round.preMarketBoard || round.preMarketNews || [];
       const spots = round.preMarketSpotlights || [];
+      const hasHeadline = spots.length > 0;
       const step = state.briefingStep;
       const scriptLabel = state.scriptMode === "challenge" ? "🎲 挑戰劇本" : "📘 經典劇本";
       const amCard = $("am-card");
 
-      if (step === 0) {
-        // 第 1 步：5 則統整新聞看板
+      if (step === 0 && hasHeadline) {
+        // 第 1 步：單則新聞頭條特寫卡（先於早報看板登場）
+        const item = spots[0];
+        const rStyle = (item && NEWS_ROLES[item.roleId]) ? NEWS_ROLES[item.roleId] : NEWS_ROLES.institution;
+
+        if (amCard) {
+          amCard.style.borderColor = rStyle.color;
+          amCard.style.boxShadow = `0 0 28px ${rStyle.color}44`;
+        }
+        $("am-news-title").textContent = `第 ${round.round} 年・盤前新聞頭條`;
+        $("am-news-cat").textContent = "🔥 新聞頭條";
+        $("top-timer").textContent = "頭條";
+        $("briefing-intro-bar").classList.toggle("hidden", state.roundIdx !== 0);
+
+        $("briefing-list").innerHTML = item ? `
+          <div class="spotlight-feature-card" style="border-color:${rStyle.color};box-shadow:0 0 22px ${rStyle.color}28;">
+            <div class="briefing-item-top">
+              <div class="briefing-badges">
+                <span class="role-pill" style="background:${rStyle.bg};color:${rStyle.text};border:1px solid ${rStyle.color};">${esc(item.category)}</span>
+                <span class="ind-pill">產業：${esc(item.industryTag || "晶片通路")}</span>
+              </div>
+              <span class="topic-pill">${esc(item.topicLabel || "頭條動向")}</span>
+            </div>
+            <div class="spotlight-feature-title">${esc(item.title)}</div>
+            <div class="spotlight-feature-body">${esc(item.content)}</div>
+            <div class="spotlight-tip-foot">💡 本年度盤前新聞頭條！先看關鍵話題與角色屬性，下一步再搭配 5 則早報看板交叉驗證。</div>
+          </div>
+        ` : "";
+
+        $("am-next-btn").textContent = `新聞頭條看完了，查看早報看板（${board.length} 則）→`;
+      } else {
+        // 第 2 步：5 則統整早報看板
         if (amCard) {
           amCard.style.borderColor = "var(--border-light)";
           amCard.style.boxShadow = "0 18px 40px rgba(0, 0, 0, 0.6)";
         }
-        $("am-news-title").textContent = `第 ${round.round} 年・盤前財經早報`;
+        $("am-news-title").textContent = `第 ${round.round} 年・盤前早報看板`;
         $("am-news-cat").textContent = scriptLabel;
-        $("briefing-intro-bar").classList.toggle("hidden", state.roundIdx !== 0);
+        $("top-timer").textContent = "早報";
+        $("briefing-intro-bar").classList.add("hidden");
 
         $("briefing-list").innerHTML = board.map(item => {
           const rStyle = NEWS_ROLES[item.roleId] || NEWS_ROLES.company;
@@ -9029,46 +9057,12 @@
           `;
         }).join("");
 
-        $("am-next-btn").textContent = spots.length > 0
-          ? `早報看完了，前往焦點新聞（共 ${spots.length} 則）→`
-          : `進入第 ${round.round} 年盤前倒數 →`;
-      } else {
-        // 第 2、3 步：高影響焦點情報特寫卡
-        const spotIdx = step - 1;
-        const item = spots[spotIdx];
-        const rStyle = (item && NEWS_ROLES[item.roleId]) ? NEWS_ROLES[item.roleId] : NEWS_ROLES.institution;
-
-        if (amCard) {
-          amCard.style.borderColor = rStyle.color;
-          amCard.style.boxShadow = `0 0 28px ${rStyle.color}44`;
-        }
-        $("am-news-title").textContent = `第 ${round.round} 年・盤前焦點新聞（第 ${spotIdx + 1} / ${spots.length} 則）`;
-        $("am-news-cat").textContent = "⭐ 重點動向";
-        $("briefing-intro-bar").classList.add("hidden");
-
-        $("briefing-list").innerHTML = item ? `
-          <div class="spotlight-feature-card" style="border-color:${rStyle.color};box-shadow:0 0 22px ${rStyle.color}28;">
-            <div class="briefing-item-top">
-              <div class="briefing-badges">
-                <span class="role-pill" style="background:${rStyle.bg};color:${rStyle.text};border:1px solid ${rStyle.color};">${esc(item.category)}</span>
-                <span class="ind-pill">產業：${esc(item.industryTag || "晶片通路")}</span>
-              </div>
-              <span class="topic-pill">${esc(item.topicLabel || "焦點解析")}</span>
-            </div>
-            <div class="spotlight-feature-title">${esc(item.title)}</div>
-            <div class="spotlight-feature-body">${esc(item.content)}</div>
-            <div class="spotlight-tip-foot">💡 此則為本年度高關注度市場動向，請結合角色特質與稍早 5 則早報綜合判斷！</div>
-          </div>
-        ` : "";
-
-        $("am-next-btn").textContent = (spotIdx < spots.length - 1)
-          ? "繼續看下一則焦點新聞 →"
-          : `進入第 ${round.round} 年盤前倒數 →`;
+        $("am-next-btn").textContent = `進入第 ${round.round} 年盤前倒數 →`;
       }
 
       if (state.role === "online_host") {
         const readCfg = getReadSpeedCfg();
-        state.phaseTimeLeft = (step === 0) ? readCfg.boardSec : readCfg.spotSec;
+        state.phaseTimeLeft = (step === 0 && hasHeadline) ? readCfg.spotSec : readCfg.boardSec;
         state.stepKey = `r${state.roundIdx}_pre${step}`;
         clearReadyButtonStyles();
         updateOnlineReadyUI();
@@ -9079,6 +9073,7 @@
 
       if (amCard) amCard.scrollTop = 0;
       if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: "auto" });
+      updateOrderUI();
       pushHostStateNow();
     }
 
@@ -9610,7 +9605,7 @@
       if (state.roundIdx >= totalRoundsAll - 1) {
         toAmBtn.textContent = "🏆 查看最終結算 →";
       } else {
-        toAmBtn.textContent = `查看第 ${round.round + 1} 年盤前早報 →`;
+        toAmBtn.textContent = `查看第 ${round.round + 1} 年盤前新聞頭條 →`;
       }
 
       if (state.role === "online_host") {
@@ -10085,7 +10080,7 @@
         const sameN = allN.filter(n => n.isSameIndustry && !n.noEffect);
         const mTop = sameN.some(n => (n.roleId === "media" || n.roleId === "qieyun") && n.weight < -0.7);
         const mBot = sameN.some(n => n.roleId === "media" && n.weight > 0.8);
-        const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => (n.topicLabel || "").replace(/^焦點・/, "")))].slice(0, 2);
+        const axes = [...new Set(sameN.filter(n => Math.abs(n.contentScore || 0) >= 1.1).map(n => (n.topicLabel || "").replace(/^(頭條|焦點)・/, "")))].slice(0, 2);
         const evs = (r.intradayEvents || []).filter(e => e.isSameIndustry && !e.noEffect).map(e => ({ m: e.afterMonth, dir: e.weight > 0 ? 1 : -1, t: e.topicLabel }));
         return { r: r.round, hy: r.hiddenYear || 0, pos: r.phasePos || "", tr: r.phaseTrend || "", mTop, mBot, axes, evs };
       });
@@ -10248,7 +10243,7 @@
             ? `🚨 ${n.afterMonth}月新聞(暫停)`
             : (kind === "ticker"
               ? `⚡ ${n.afterMonth}月快訊`
-              : (n.isSpotlight ? "⭐焦點" : "📰早報"));
+              : ((n.isHeadline || n.isSpotlight) ? "🔥頭條" : "📰早報"));
           return `
             <div class="truth-news-row">
               <span><strong>${prefix}｜${esc(n.roleName || n.category)}</strong>（${esc(n.industryTag || "晶片通路")}）：${esc(n.title)}</span>
@@ -10431,7 +10426,7 @@
           }
         }
 
-        // 線上對戰房主：盤前早報 / 焦點 / 盤中新聞 / 年度結算皆採限時倒數 ＋ 全員準備即跳過
+        // 線上對戰房主：盤前頭條 / 早報 / 盤中新聞 / 年度結算皆採限時倒數 ＋ 全員準備即跳過
         if (state.role === "online_host" && (state.phase === "premarket_news" || state.phase === "paused_news" || state.phase === "settle")) {
           state.phaseTimeLeft -= dt;
           if (now - state.lastReadyRenderMs >= 150) {
@@ -10676,7 +10671,7 @@
           ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，請點快報卡按鈕繼續！`
           : "👉 教學實作：請點綠色「做空」或灰色「空手」預約！";
       } else if (state.phase === "premarket_news") {
-        foot.textContent = "📰 盤前早報：請詳閱情報後再進入盤前倒數";
+        foot.textContent = state.briefingStep === 0 ? "🔥 新聞頭條：先抓關鍵風向，再看早報看板驗證" : "📰 早報看板：請綜合情報後再進入盤前倒數";
       } else if (state.phase === "paused_news") {
         foot.textContent = me.queuedPosId
           ? `✅ 已預約「${GAME_DATA.positions[me.queuedPosId].label}」，${isOnlineRole() ? "準備完成或倒數結束後生效" : "繼續後生效"}`
@@ -11551,7 +11546,7 @@
       $("rem-round-badge").textContent = phase === "starting"
         ? "即將開戰"
         : (phase === "premarket_news"
-          ? `第 ${rs.roundNum} 年早報`
+          ? (rs.briefingStep === 0 ? `第 ${rs.roundNum} 年頭條` : `第 ${rs.roundNum} 年早報`)
           : (rs && rs.phase !== "lobby" ? `第 ${rs.roundNum} 年` : "等待開盤"));
       $("rem-price").textContent = Number(liveP).toFixed(1).replace(/\.0$/, "");
 
@@ -11583,10 +11578,12 @@
         bTitle.textContent = `🚀 對戰即將開始（${Math.max(1, Math.ceil(remote.startingTimeLeft || rs.phaseTimeLeft || 3))}s）`;
         bDesc.textContent = "全員同步倒數中，馬上進入第 1 年！";
       } else if (phase === "premarket_news") {
-        bTitle.textContent = `📰 第 ${rs.roundNum} 年盤前早報`;
+        bTitle.textContent = rs.briefingStep === 0
+          ? `🔥 第 ${rs.roundNum} 年盤前新聞頭條`
+          : `📰 第 ${rs.roundNum} 年盤前早報看板`;
         bDesc.textContent = rs.afterMarketHeadline
           ? `${rs.afterMarketHeadline} — 請看大螢幕判讀多空！`
-          : "請抬頭看大螢幕盤前早報，即將進入盤前倒數！";
+          : "請抬頭看大螢幕盤前情報，即將進入盤前倒數！";
       } else if (phase === "premarket") {
         bTitle.textContent = `🚦 第 ${rs.roundNum} 年 盤前倒數（${Math.ceil(rs.phaseTimeLeft)}s）`;
         bDesc.textContent = "現在可以點擊下方按鈕調整開盤部位！";
@@ -12094,8 +12091,9 @@
         if (state.phase === "premarket_news") {
           const round = getCurrentRound();
           const spots = (round && round.preMarketSpotlights) ? round.preMarketSpotlights : [];
-          if (state.briefingStep < spots.length) {
-            state.briefingStep++;
+          const hasHeadline = spots.length > 0;
+          if (state.briefingStep === 0 && hasHeadline) {
+            state.briefingStep = 1;
             renderPremarketBriefingStep();
           } else {
             startRound(state.roundIdx);
