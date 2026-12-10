@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我要成為mama首富</title>
-  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結） -->
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.1 角色標籤正名版） -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4234,7 +4234,7 @@
     ];
 
     /* =========================================================================
-       1.5 雙劇本 v8.5 14 角色統一洗牌袋（雙軌盤中快訊＋重大新聞＋IME 修正） ＋ 盤中限定 FED 鮑爾跳空 ＋ 走勢對齊引擎
+       1.5 雙劇本 v9 14 角色（早報定大方向・盤中專搞洗盤［方案B 78%反轉］・鮑爾放消息→確定落地反吐・年快訊≤3則） ＋ 盤中限定 FED 鮑爾跳空 ＋ 走勢對齊引擎
            ● 盤前長線支柱：🦈 孟公（直白優缺點）、🌟 元神（長線主力）、🏛️ 外資／法人
            ● 盤中限定重磅：🏛️ FED 主席・鮑爾（僅兩種台詞：Good afternoon 向下跳空 ≥5%／Hello everyone 向上跳空 ≥5%）
            ● 全數盤中新聞先算當下真實走勢再依多空順勢／反轉池抽文案，徹底杜絕「大漲卻喊跌很久」
@@ -4246,10 +4246,10 @@
       media:       { id: "media",       cat: "媒體",   name: "財經媒體",     badge: "📰 財經媒體",       color: "#ec4899", bg: "rgba(236, 72, 153, 0.20)", text: "#fbcfe8" },
       powell:      { id: "powell",      cat: "聯準會", name: "FED 主席鮑爾", badge: "🏛️ FED 主席・鮑爾", color: "#eab308", bg: "rgba(234, 179, 8, 0.22)",  text: "#fef08a", intradayOnly: true },
       macro:       { id: "macro",       cat: "盤外重大", name: "盤外重大新聞", badge: "🌍 盤外重大新聞",   color: "#f43f5e", bg: "rgba(244, 63, 94, 0.22)",  text: "#fecdd3", intradayOnly: true },
-      menggong:    { id: "menggong",    cat: "大戶",   name: "孟公",         badge: "🦈 大戶・孟公",     color: "#06b6d4", bg: "rgba(6, 182, 212, 0.20)",  text: "#a5f3fc" },
+      menggong:    { id: "menggong",    cat: "網紅",   name: "孟公",         badge: "🌟 網紅・孟公",     color: "#06b6d4", bg: "rgba(6, 182, 212, 0.20)",  text: "#a5f3fc" },
       yuanshen:    { id: "yuanshen",    cat: "網紅",   name: "元神",         badge: "🌟 網紅・元神",     color: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fed7aa" },
-      ziyouren:    { id: "ziyouren",    cat: "操盤手", name: "自由人",       badge: "⚔️ 操盤手・自由人", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.22)", text: "#bfdbfe" },
-      qieyun:      { id: "qieyun",      cat: "投顧",   name: "且雲",         badge: "🎙️ 投顧・且雲",     color: "#fb7185", bg: "rgba(251, 113, 133, 0.22)", text: "#fecdd3" },
+      ziyouren:    { id: "ziyouren",    cat: "網紅",   name: "自由人",       badge: "🌟 網紅・自由人",   color: "#3b82f6", bg: "rgba(59, 130, 246, 0.22)", text: "#bfdbfe" },
+      qieyun:      { id: "qieyun",      cat: "網紅",   name: "且雲",         badge: "🌟 網紅・且雲",     color: "#fb7185", bg: "rgba(251, 113, 133, 0.22)", text: "#fecdd3" },
       laosan:      { id: "laosan",      cat: "投顧",   name: "老三",         badge: "🎙️ 投顧・老三",     color: "#6366f1", bg: "rgba(99, 102, 241, 0.22)", text: "#c7d2fe" },
       chaichai:    { id: "chaichai",    cat: "投顧",   name: "拆拆",         badge: "🎙️ 投顧・拆拆",     color: "#ef4444", bg: "rgba(239, 68, 68, 0.22)",  text: "#fecaca" },
       weijia:      { id: "weijia",      cat: "投顧",   name: "偉嘉",         badge: "🎙️ 投顧・偉嘉",     color: "#22c55e", bg: "rgba(34, 197, 94, 0.22)",  text: "#bbf7d0" },
@@ -4395,34 +4395,76 @@
       ]
     };
 
-    // ★ FED 主席鮑爾（盤中限定角色：僅有兩種台詞，分別觸發下個月開盤向下／向上跳空至少 5%）
+    // ★ FED 主席鮑爾（第一階段・放消息：盤中暫停，僅有兩種台詞觸發次月跳空 ≥ 5%，後續必再發快訊落地反吐！）
     function buildPowellIntradayNews(afterMonth, targetDir) {
       const isDovish = targetDir > 0;
       const role = NEWS_ROLES.powell;
       if (isDovish) {
         return attachHorizonScores({
           afterMonth,
+          track: "pause",
+          newsKind: "powell",
           roleId: "powell", roleCat: role.cat, roleName: role.name, category: role.badge,
-          industryTag: "總經（利率決議）", isSameIndustry: true, topicLabel: "FED 利率會議",
+          industryTag: "總經（利率風聲）", isSameIndustry: true, topicLabel: "FED 釋出降息風聲",
           title: "FED 主席鮑爾：「Hello everyone.」",
-          content: "聯準會利率會議釋出明確降息與寬鬆訊號，市場流動性預期大幅升溫！",
+          content: "聯準會主席釋出強烈偏鴿降息風聲，市場提前搶跑定價寬鬆預期！（留意後續正式利率決議落地）",
           effect: "多", contentScore: 1.5, roleScore: 0.3,
           effectType: "powell_gap", noEffect: false,
           gapDir: 1, gapMinPct: 0.05,
-          truthTag: "鮑爾「Hello everyone」偏鴿降息（次月向上跳空 ≥ 5%）"
-        }, 0.55, 0.45);
+          truthTag: "鮑爾「Hello everyone」放降息風聲（次月向上跳空 ≥ 5%，後續正式降息落地反吐）"
+        }, 0.70, 0.30);
       }
       return attachHorizonScores({
         afterMonth,
+        track: "pause",
+        newsKind: "powell",
         roleId: "powell", roleCat: role.cat, roleName: role.name, category: role.badge,
-        industryTag: "總經（利率決議）", isSameIndustry: true, topicLabel: "FED 利率會議",
+        industryTag: "總經（利率風聲）", isSameIndustry: true, topicLabel: "FED 釋出升息風聲",
         title: "FED 主席鮑爾：「Good afternoon.」",
-        content: "聯準會利率會議立場偏鷹、暗示升息並維持限制性高利率，資金緊縮衝擊全市場！",
+        content: "聯準會主席釋出強烈偏鷹升息風聲，市場提前反應緊縮預期！（留意後續正式利率決議落地）",
         effect: "空", contentScore: -1.5, roleScore: -0.3,
         effectType: "powell_gap", noEffect: false,
         gapDir: -1, gapMinPct: 0.05,
-        truthTag: "鮑爾「Good afternoon」偏鷹升息（次月向下跳空 ≥ 5%）"
-      }, 0.55, 0.45);
+        truthTag: "鮑爾「Good afternoon」放升息風聲（次月向下跳空 ≥ 5%，後續正式升息落地反吐）"
+      }, 0.70, 0.30);
+    }
+
+    // ★ FED 主席鮑爾（第二階段・確定升／降息落地：盤中快訊不停盤，次月將放消息後那根 K 棒的漲跌幅反向吐回！）
+    function buildPowellConfirmTicker(afterMonth, origDir, origShockRet) {
+      const role = NEWS_ROLES.powell;
+      const shockPctTxt = `${origShockRet >= 0 ? "+" : ""}${(origShockRet * 100).toFixed(1)}%`;
+      const revertRet = clampNum((1 / Math.max(0.55, 1 + origShockRet)) - 1, -0.18, 0.18);
+      const revPctTxt = `${revertRet >= 0 ? "+" : ""}${(revertRet * 100).toFixed(1)}%`;
+      if (origDir < 0) {
+        // 先前 Good afternoon（放升息風聲急跌）→ 正式宣布升息＝利空出盡反向大彈！
+        return attachHorizonScores({
+          afterMonth,
+          track: "ticker",
+          newsKind: "powell_confirm",
+          roleId: "powell", roleCat: role.cat, roleName: "FED 利率決議", category: "🏛️ FED 利率決議",
+          industryTag: "總經（確定升息）", isSameIndustry: true, topicLabel: "升息落地・利空出盡",
+          title: "🏛️ FED 確定升息！聯準會正式宣布升息 1 碼，符合先前鷹派風聲",
+          content: "升息靴子正式落地、利空出盡，市場反向回補先前放消息時急殺的跌幅！",
+          effect: "多", contentScore: 1.4, roleScore: 0.2,
+          effectType: "powell_revert", noEffect: false,
+          revertRet,
+          truthTag: `鮑爾確定升息落地（利空出盡｜反吐先前 ${shockPctTxt} → 反向 ${revPctTxt}）`
+        }, 0.85, 0.15);
+      }
+      // 先前 Hello everyone（放降息風聲急漲）→ 正式宣布降息＝利多出盡反向回吐！
+      return attachHorizonScores({
+        afterMonth,
+        track: "ticker",
+        newsKind: "powell_confirm",
+        roleId: "powell", roleCat: role.cat, roleName: "FED 利率決議", category: "🏛️ FED 利率決議",
+        industryTag: "總經（確定降息）", isSameIndustry: true, topicLabel: "降息落地・利多出盡",
+        title: "🏛️ FED 確定降息！聯準會正式宣布降息 1 碼，符合先前鴿派風聲",
+        content: "降息靴子正式落地、利多出盡，獲利賣壓湧現、反向吐回先前放消息時的漲幅！",
+        effect: "空", contentScore: -1.4, roleScore: -0.2,
+        effectType: "powell_revert", noEffect: false,
+        revertRet,
+        truthTag: `鮑爾確定降息落地（利多出盡｜反吐先前 ${shockPctTxt} → 反向 ${revPctTxt}）`
+      }, 0.85, 0.15);
     }
 
     // ★ 盤外重大新聞事件庫（8 大系統性／地緣／政策事件，固定歸入「盤中新聞・暫停可預約」獎池）
@@ -4926,7 +4968,7 @@
       if (safeId === "menggong") {
         const it = V6_MENGGONG[key] || V6_MENGGONG["多頭-趨勢中"];
         return attachHorizonScores({
-          roleId: "menggong", roleCat: "大戶", roleName: role.name, category: role.badge,
+          roleId: "menggong", roleCat: "網紅", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "產業優缺點",
           title: it.title, content: it.body,
           effect: it.effect, contentScore: it.cS, roleScore: it.rS,
@@ -4950,7 +4992,7 @@
       if (safeId === "ziyouren") {
         const it = V6_ZIYOUREN[key] || V6_ZIYOUREN["多頭-趨勢中"];
         return attachHorizonScores({
-          roleId: "ziyouren", roleCat: "操盤手", roleName: role.name, category: role.badge,
+          roleId: "ziyouren", roleCat: "網紅", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "短線交易",
           title: it.title, content: it.body,
           effect: it.effect, contentScore: it.cS, roleScore: it.rS,
@@ -4962,7 +5004,7 @@
       if (safeId === "qieyun") {
         const it = V6_QIEYUN[key] || V6_QIEYUN["多頭-趨勢中"];
         return attachHorizonScores({
-          roleId: "qieyun", roleCat: "投顧", roleName: role.name, category: role.badge,
+          roleId: "qieyun", roleCat: "網紅", roleName: role.name, category: role.badge,
           industryTag: "晶片通路", isSameIndustry: true, topicLabel: "多軍喊盤",
           title: it.title, content: it.body,
           effect: it.effect, contentScore: it.cS, roleScore: it.rS,
@@ -5353,7 +5395,7 @@
     const FIB_NODES = new Set([2, 3, 5, 8, 13]);
 
     // -------------------------------------------------------------------------
-    // 1.5A 挑戰劇本產生器（v8.5 雙軌分流：盤中新聞 3 大純獎池［鮑爾／盤外重大／3-5-8-11財報分析］＋ 方案A 頂部快訊）
+    // 1.5A 挑戰劇本產生器（v9：早報定大方向・盤中專搞洗盤［方案B 78% 3月內反轉］・盤整6月特例不反轉・鮑爾放風聲→落地反吐・年快訊≤3則）
     // -------------------------------------------------------------------------
     function buildChallengeScript() {
       const CHALLENGE_ROUNDS = 5;
@@ -5368,13 +5410,17 @@
       let bullStreak = 0;
       let bearStreak = 0;
 
-      // 隨機挑 1 ~ 2 個年度作為「前 6 個月狹幅盤整 → 第 6 月新聞引爆突破」劇本年
+      // 隨機挑 1 ~ 2 個年度作為「前 6 個月狹幅盤整 → 第 6 月新聞真突破（不反轉特例）」劇本年
       const consolCount = Math.random() < 0.58 ? 2 : 1;
       const consolYears = new Set(shuffleArr([0, 1, 2, 3, 4]).slice(0, consolCount));
 
-      // 雙層跨年衝擊佇列：shortTerm (1~3根) ＋ longTerm (6~18根，跨年自然延續)
-      const stBuf = Array(TOTAL_BARS + 16).fill(0);
+      // 三層跨年動能佇列：shortTerm (1~3根) ＋ longTerm (早報主趨勢 6~18根) ＋ revertBuf (盤中新聞 3 個月內反轉回吐)
+      const stBuf = Array(TOTAL_BARS + 20).fill(0);
       const ltBuf = Array(TOTAL_BARS + 30).fill(0);
+      const revertBuf = Array(TOTAL_BARS + 20).fill(0);
+
+      // 跨年追蹤「鮑爾放消息後尚未落地確定升／降息」的佇列（保證 100% 在當年或隔年落地反吐！）
+      const pendingPowellConfirms = [];
 
       const injectNewsIntoBuffers = (n, startG, scaleOpts = {}) => {
         if (!n || !n.isSameIndustry || n.noEffect) return;
@@ -5433,6 +5479,7 @@
       for (let rIdx = 0; rIdx < CHALLENGE_ROUNDS; rIdx++) {
         const yearStartG = rIdx * 12;
         const isConsolYear = consolYears.has(rIdx);
+        const isFinalYear = (rIdx === CHALLENGE_ROUNDS - 1);
 
         // 本回合干擾訊息總配額嚴格上限＝1 則（55% 早盤、25% 盤中快訊、20% 零干擾）
         const noiseRoll = Math.random();
@@ -5447,7 +5494,7 @@
         const isBottomReversal = (!isConsolYear && regimeKey === "空頭-趨勢反轉");
         const isTopReversal = (!isConsolYear && regimeKey === "多頭-趨勢反轉");
 
-        // 1. 生成盤前 3 步驟情報（鮑爾與盤外重大事件絕不出現在盤前）
+        // 1. 生成盤前 3 步驟情報（早報定大方向！鮑爾與盤外重大事件絕不出現在盤前）
         const prePack = generatePremarketBriefing(roundPos, roundTrend, {
           includeNoise: preNoise,
           isConsolidation: isConsolYear,
@@ -5457,7 +5504,7 @@
         const preWeight = preNews.reduce((s, n) => s + (n.isSameIndustry ? n.weight : 0), 0);
         const hasRevAlert = preNews.some(n => n.isSameIndustry && (n.roleId === "media" || n.roleId === "qieyun") && n.effectType === "reversal");
 
-        // 跨年反向長線餘波截斷 ＋ 反轉年前 2 個月慣性
+        // 跨年反向長線餘波截斷 ＋ 反轉年前 2 個月慣性（保留上一年 10~11 月跨年來的 revertBuf！）
         if (!isConsolYear) {
           for (let m = 0; m < 12; m++) {
             const g = yearStartG + m;
@@ -5469,6 +5516,8 @@
             const inertiaDir = isBottomReversal ? -1 : 1;
             ltBuf[yearStartG] = 0;
             ltBuf[yearStartG + 1] = 0;
+            revertBuf[yearStartG] = 0;
+            revertBuf[yearStartG + 1] = 0;
             stBuf[yearStartG] = inertiaDir * (0.026 + Math.random() * 0.018);
             stBuf[yearStartG + 1] = inertiaDir * (0.010 + Math.random() * 0.014);
             preNews.forEach(n => injectNewsIntoBuffers(n, yearStartG + 2));
@@ -5479,48 +5528,36 @@
           for (let m = 0; m < 12; m++) {
             stBuf[yearStartG + m] = 0;
             ltBuf[yearStartG + m] = 0;
+            if (m < 6) revertBuf[yearStartG + m] = 0;
           }
         }
 
-        // 2. 排定本年度「盤中新聞（暫停）」與「盤中快訊（方案 A 頂部滑入）」月份表
-        //    ● 盤中新聞獎池嚴格限定 3 類：powell / macro / earnings_analysis(3,5,8,11月)
-        //    ● 盤中快訊獎池：未升級的 3,5,8,11 月純數字財報 ＋ 1~2 則單純網紅/投顧快訊 ＋ 跨產業雜訊快訊
+        // 2. 排定本年度「盤中新聞（暫停｜1~2 則）」與「盤中快訊（方案 A｜硬上限 ≤ 3 則、間隔 ≥ 2 月）」
         let breakoutDir = 0;
         const pauseSchedule = new Map();  // afterMonth -> { kind: "catalyst" | "earnings_analysis" | "macro_or_powell" }
-        const tickerSchedule = new Map(); // afterMonth -> { kind: "earnings_pure" | "kol_ticker" | "noise_ticker" }
+        const tickerSchedule = new Map(); // afterMonth -> { kind: "powell_confirm" | "earnings_pure" | "kol_ticker" | "noise_ticker", confirmObj? }
 
         if (isConsolYear) {
           breakoutDir = Math.random() < 0.54 ? 1 : -1;
-          // 盤整年固定 6 月由「鮑爾 或 盤外重大新聞」引爆大方向（1 則暫停）
+          // 盤整年固定 6 月真突破催化劑（特例：不套用 3 個月反轉！）
           pauseSchedule.set(6, { kind: "catalyst" });
-          // 3, 5, 8, 11 月固定純數字財報快訊
-          EARNINGS_MONTHS.forEach(em => tickerSchedule.set(em, { kind: "earnings_pure" }));
-          // 盤中空檔插 1~2 則單純網紅／投顧快訊（下半年為主）＋ 可選 1 則雜訊快訊
-          const kolSlots = shuffleArr([7, 9, 10]).slice(0, Math.random() < 0.5 ? 1 : 2);
-          kolSlots.forEach(km => tickerSchedule.set(km, { kind: "kol_ticker" }));
-          if (intraNoiseAllowed) {
-            const noiseM = pickOne([2, 4]);
-            if (!tickerSchedule.has(noiseM)) tickerSchedule.set(noiseM, { kind: "noise_ticker" });
-          }
         } else {
-          // 一般年：1 則（35%）或 2 則（65%）盤中暫停新聞
           const pauseCount = Math.random() < 0.65 ? 2 : 1;
-          const upgradeEarnings = Math.random() < 0.55; // 55% 機率將 1 個財報月升級為「財報＋分析」暫停新聞
-
+          const upgradeEarnings = Math.random() < 0.50;
           if (pauseCount === 1) {
             if (upgradeEarnings) {
-              const em = pickOne([3, 5, 8]);
-              pauseSchedule.set(em, { kind: "earnings_analysis" });
+              pauseSchedule.set(pickOne([3, 5, 8]), { kind: "earnings_analysis" });
             } else {
-              const mPool = (isBottomReversal || isTopReversal) ? [4, 6, 7, 9] : [2, 4, 6, 7, 9];
+              const mPool = isFinalYear
+                ? ((isBottomReversal || isTopReversal) ? [4, 6, 7] : [2, 4, 6, 7])
+                : ((isBottomReversal || isTopReversal) ? [4, 6, 7, 9] : [2, 4, 6, 7, 9]);
               pauseSchedule.set(pickOne(mPool), { kind: "macro_or_powell" });
             }
           } else {
             if (upgradeEarnings) {
-              // 上半年與下半年各 1 則：其中 1 則為財報升級，另 1 則為鮑爾／盤外重大新聞
               if (Math.random() < 0.5) {
                 pauseSchedule.set(pickOne([3, 5]), { kind: "earnings_analysis" });
-                pauseSchedule.set(pickOne([7, 9, 10]), { kind: "macro_or_powell" });
+                pauseSchedule.set(pickOne(isFinalYear ? [7, 8] : [7, 9, 10]), { kind: "macro_or_powell" });
               } else {
                 const h1Pool = (isBottomReversal || isTopReversal) ? [4] : [2, 4];
                 pauseSchedule.set(pickOne(h1Pool), { kind: "macro_or_powell" });
@@ -5529,54 +5566,99 @@
             } else {
               const h1Pool = (isBottomReversal || isTopReversal) ? [4, 6] : [2, 4, 6];
               pauseSchedule.set(pickOne(h1Pool), { kind: "macro_or_powell" });
-              pauseSchedule.set(pickOne([7, 9, 10]), { kind: "macro_or_powell" });
+              pauseSchedule.set(pickOne(isFinalYear ? [8, 9] : [7, 9, 10]), { kind: "macro_or_powell" });
             }
-          }
-
-          // 未被升級為暫停的 3, 5, 8, 11 月一律配置「純數字財報快訊」
-          EARNINGS_MONTHS.forEach(em => {
-            if (!pauseSchedule.has(em)) {
-              tickerSchedule.set(em, { kind: "earnings_pure" });
-            }
-          });
-
-          // 剩餘非暫停、非財報月配置 1~2 則單純網紅／投顧快訊 ＋ 可選 1 則跨產業雜訊快訊
-          const freeMonths = [1, 2, 4, 6, 7, 9, 10].filter(m => {
-            if (pauseSchedule.has(m) || tickerSchedule.has(m)) return false;
-            if ((isBottomReversal || isTopReversal) && m < 3) return false;
-            return true;
-          });
-          const pickedFree = shuffleArr(freeMonths);
-          const kolCount = Math.random() < 0.5 ? 1 : 2;
-          for (let i = 0; i < Math.min(kolCount, pickedFree.length); i++) {
-            tickerSchedule.set(pickedFree[i], { kind: "kol_ticker" });
-          }
-          if (intraNoiseAllowed && pickedFree.length > kolCount) {
-            tickerSchedule.set(pickedFree[kolCount], { kind: "noise_ticker" });
           }
         }
 
-        // 3. 逐月合成 12 根月 K 棒 ＋ 即時依真實走勢觸發盤中新聞／盤中快訊
+        // 輔助函式：檢查某月份是否與所有已排定快訊保持至少 2 個月間隔（絕不連月洗版！）
+        const canPlaceTickerAt = (mNum) => {
+          if (mNum < 1 || mNum > 11) return false;
+          if (pauseSchedule.has(mNum) || tickerSchedule.has(mNum)) return false;
+          for (const existingM of tickerSchedule.keys()) {
+            if (Math.abs(existingM - mNum) < 2) return false;
+          }
+          return true;
+        };
+
+        // 優先排入：去年留存至本年必須落地的「鮑爾確定升／降息快訊」（必占 1 格）
+        const dueConfirms = [];
+        for (let i = pendingPowellConfirms.length - 1; i >= 0; i--) {
+          if (pendingPowellConfirms[i].targetYear === rIdx) {
+            dueConfirms.push(pendingPowellConfirms.splice(i, 1)[0]);
+          }
+        }
+        dueConfirms.forEach(conf => {
+          // 盤整年優先安排在下半年（第 8~10 月）以免破壞前 6 月箱體；一般年排在第 2~9 月
+          const prefMonths = isConsolYear ? [8, 9, 10, 7, 11] : [3, 4, 5, 6, 7, 8, 2, 9, 10];
+          const valid = prefMonths.filter(cm => canPlaceTickerAt(cm) && (!isBottomReversal && !isTopReversal || cm >= 3));
+          const chosenM = valid.length > 0 ? pickOne(valid.slice(0, 4)) : prefMonths.find(cm => !pauseSchedule.has(cm) && !tickerSchedule.has(cm));
+          if (chosenM) {
+            tickerSchedule.set(chosenM, { kind: "powell_confirm", confirmObj: conf });
+          }
+        });
+
+        // 每年快訊硬上限：最多 3 則（通常 2~3 則），任兩則間隔 ≥ 2 個月（最後一年若有鮑爾潛在檔期，先預留 1 格給落地快訊）
+        const MAX_TICKERS_PER_YEAR = 3;
+        const hasFinalYrPowellSlot = isFinalYear && Array.from(pauseSchedule.entries()).some(([pm, s]) => s.kind === "macro_or_powell" && pm <= 7);
+        const initCap = hasFinalYrPowellSlot ? 2 : MAX_TICKERS_PER_YEAR;
+        const targetTickerCount = Math.max(tickerSchedule.size, Math.min(initCap, Math.random() < 0.60 ? 3 : 2));
+
+        // 次優先：從 3, 5, 8, 11 月精選 1 則「純數字公司財報快訊」（不再四季全噴）
+        if (tickerSchedule.size < Math.min(MAX_TICKERS_PER_YEAR, targetTickerCount)) {
+          const earnCands = shuffleArr(EARNINGS_MONTHS).filter(em => {
+            if (!canPlaceTickerAt(em)) return false;
+            if ((isBottomReversal || isTopReversal) && em < 3) return false;
+            return true;
+          });
+          if (earnCands.length > 0) {
+            tickerSchedule.set(earnCands[0], { kind: "earnings_pure" });
+          }
+        }
+
+        // 剩餘額度（1~2 格）：配給單純網紅／投顧快訊 ＋ 若配額允許則放 1 則跨產業雜訊
+        const freeTickerMonths = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).filter(m => {
+          if (isConsolYear && m === 6) return false;
+          if ((isBottomReversal || isTopReversal) && m < 3) return false;
+          return true;
+        });
+        let noisePlaced = false;
+        for (const fm of freeTickerMonths) {
+          if (tickerSchedule.size >= Math.min(MAX_TICKERS_PER_YEAR, targetTickerCount)) break;
+          if (!canPlaceTickerAt(fm)) continue;
+          if (intraNoiseAllowed && !noisePlaced) {
+            tickerSchedule.set(fm, { kind: "noise_ticker" });
+            noisePlaced = true;
+          } else {
+            tickerSchedule.set(fm, { kind: "kol_ticker" });
+          }
+        }
+
+        // 3. 逐月合成 12 根月 K 棒 ＋ 即時觸發盤中新聞（方案 B 78% 3月內反轉）與盤中快訊（≤3則）
         const candles = [];
         const fibReversals = [];
-        const intradayEvents = [];  // 暫停型：鮑爾 / 盤外重大 / 財報分析升級
-        const intradayTickers = []; // 方案 A 不停盤：純數字財報 / 單純網紅投顧 / 雜訊
+        const intradayEvents = [];
+        const intradayTickers = [];
         const roundIntraRoles = new Set(prePack.usedRoles);
         let prevClose = Math.round(curPrice);
         const yearOpen = prevClose;
         const consolLo = Math.max(18, Math.round(yearOpen * 0.945));
         const consolHi = Math.min(999, Math.round(yearOpen * 1.055));
         let pendingPowellGap = 0;
+        let pendingPowellMeta = null; // 剛放消息的鮑爾資訊，等下一根 K 棒收盤後記錄實際漲跌幅並排定落地快訊
+        let pendingPowellRevertRet = null; // 確定升／降息落地快訊後，下一根強制反向回吐
+        let pendingWashoutShock = null; // 盤中新聞急衝 1 根（方案 B 78% 洗盤／22% 真趨勢）
         let powellUsedThisYear = false;
         let hadCounterWave = false;
 
         for (let m = 0; m < 12; m++) {
           const g = yearStartG + m;
+          const barPrevClose = prevClose;
           let pOpen = prevClose;
           let powellGapApplied = 0;
           let fibTag = "";
 
-          // 若上個月由 FED 主席鮑爾發表利率談話，本月開盤強制跳空至少 5%！
+          // A. 若上個月由 FED 主席鮑爾「放消息」，本月開盤強制跳空至少 5%！
           if (pendingPowellGap !== 0) {
             const gapMag = 0.055 + Math.random() * 0.03; // 5.5% ~ 8.5%
             if (pendingPowellGap < 0) {
@@ -5586,11 +5668,11 @@
             }
             powellGapApplied = pendingPowellGap;
             pendingPowellGap = 0;
-            fibTag = powellGapApplied > 0 ? "鮑爾跳空向上" : "鮑爾跳空向下";
+            fibTag = powellGapApplied > 0 ? "鮑爾放風聲向上跳空" : "鮑爾放風聲向下跳空";
           }
 
           let pClose;
-          if (isConsolYear && m < 6) {
+          if (isConsolYear && m < 6 && powellGapApplied === 0 && pendingPowellRevertRet === null) {
             const targetFrac = 0.22 + Math.random() * 0.56;
             const rawTarget = consolLo + (consolHi - consolLo) * targetFrac;
             const stepMove = (rawTarget - pOpen) * (0.65 + Math.random() * 0.35);
@@ -5599,17 +5681,38 @@
           } else {
             const stPull = clampNum(stBuf[g], -0.105, 0.105);
             const ltPull = clampNum(ltBuf[g], -0.068, 0.068);
-            let ret = stPull + ltPull + (Math.random() - 0.5) * 0.024;
+            const revPull = clampNum(revertBuf[g], -0.16, 0.16);
+            let ret = stPull + ltPull + revPull + (Math.random() - 0.5) * 0.024;
             let forceRangeBox = false;
 
-            if (powellGapApplied !== 0) {
-              ret = powellGapApplied * (0.025 + Math.random() * 0.055);
+            if (pendingPowellRevertRet !== null) {
+              // 鮑爾確定升／降息落地後下一根：精準把放消息那根 K 棒的漲跌幅反向吐回！
+              ret = clampNum(pendingPowellRevertRet + (Math.random() - 0.5) * 0.014, -0.18, 0.18);
+              fibTag = pendingPowellRevertRet > 0 ? "升息落地利空出盡反彈" : "降息落地利多出盡回吐";
+              pendingPowellRevertRet = null;
+            } else if (powellGapApplied !== 0) {
+              // 鮑爾放消息當月：跳空後再走一段順勢實體
+              ret = powellGapApplied * (0.025 + Math.random() * 0.048);
+            } else if (pendingWashoutShock !== null) {
+              // 盤中新聞觸發後第 1 根：直接打出刺激的急拉／急殺洗盤衝擊波！
+              ret = pendingWashoutShock.shockRet;
+              if (pendingWashoutShock.willRevert) {
+                fibTag = pendingWashoutShock.shockRet > 0 ? "盤中新聞急拉" : "盤中新聞急殺";
+              } else {
+                fibTag = pendingWashoutShock.shockRet > 0 ? "盤中真突破向上" : "盤中真破底向下";
+              }
+              pendingWashoutShock = null;
             } else if (isConsolYear && m === 6) {
+              // 特例：半年盤整年第 6 月催化劑 → 真突破不反轉！
               ret = breakoutDir * (0.095 + Math.random() * 0.055);
-              fibTag = breakoutDir > 0 ? "盤整向上引爆" : "盤整向下引爆";
-              fibReversals.push({ m: 7, from: "半年盤整", streak: 6, to: breakoutDir > 0 ? "向上引爆" : "向下引爆" });
+              fibTag = breakoutDir > 0 ? "盤整向上真突破" : "盤整向下真破底";
+              fibReversals.push({ m: 7, from: "半年盤整", streak: 6, to: breakoutDir > 0 ? "向上真突破" : "向下真破底" });
             } else if ((isBottomReversal || isTopReversal) && m < 2) {
               ret = stPull + (Math.random() - 0.5) * 0.014;
+            } else if (Math.abs(revPull) >= 0.035) {
+              // 本月正在執行盤中新聞 3 個月內反轉回吐，不受費氏洗掉反轉效果
+              ret = clampNum(ltPull * 0.65 + revPull + (Math.random() - 0.5) * 0.016, -0.175, 0.185);
+              fibTag = revPull > 0 ? "盤中洗盤V轉" : "盤中誘多回吐";
             } else if (fibState.trendType && fibState.streak >= 1) {
               const netBias = (stPull + ltPull) >= 0 ? 1 : -1;
               const hasHorizonDivergence = (stPull * ltPull < -0.0002);
@@ -5648,7 +5751,7 @@
               }
             }
 
-            ret = clampNum(ret, -0.165, 0.185);
+            ret = clampNum(ret, -0.175, 0.185);
             if (forceRangeBox) {
               const midLo = Math.max(18, Math.min(fibState.prevLow, pOpen));
               const midHi = Math.min(999, Math.max(fibState.prevHigh, pOpen));
@@ -5671,6 +5774,50 @@
           candles.push({ m: m + 1, o: pOpen, h: pHigh, l: pLow, c: pClose, fibTag, powellGap: powellGapApplied });
 
           if (pHigh > peakPrice) peakPrice = pHigh;
+
+          // 若這根 K 棒正是「鮑爾放消息後那根 K 棒」，立刻記下實際總漲跌幅並排定當年或隔年落地快訊！
+          if (pendingPowellMeta) {
+            const actualShockRet = (pClose - barPrevClose) / Math.max(1, barPrevClose);
+            const confirmObj = {
+              origDir: pendingPowellMeta.origDir,
+              origShockRet: actualShockRet,
+              fromYear: rIdx,
+              fromMonth: pendingPowellMeta.fromMonth
+            };
+            pendingPowellMeta = null;
+
+            // 決定於當年稍晚（間隔 ≥ 2 月且當年快訊未滿 3 則）或隔年落地（最後一年因已預留 1 格，保證 100% 兌現且絕不超 3 則！）
+            const sameYearSlots = [];
+            for (let cm = m + 3; cm <= 11; cm++) {
+              if (!pauseSchedule.has(cm) && intradayTickers.every(t => Math.abs(t.afterMonth - cm) >= 2)) {
+                sameYearSlots.push(cm);
+              }
+            }
+            const canFitSameYear = (intradayTickers.length < MAX_TICKERS_PER_YEAR) && sameYearSlots.length > 0;
+            const placeSameYear = (isFinalYear && canFitSameYear) || (!isFinalYear && canFitSameYear && Math.random() < 0.50);
+            if (placeSameYear) {
+              let chosenM = sameYearSlots.find(cm => canPlaceTickerAt(cm));
+              if (!chosenM) chosenM = sameYearSlots[0];
+              // 清理與 chosenM 距離 < 2 月的所有未發送一般快訊（含 m + 1），並確保總快訊數嚴格 ≤ 3 則
+              for (const [em, spec] of Array.from(tickerSchedule.entries())) {
+                if (em >= m + 1 && spec.kind !== "powell_confirm" && Math.abs(em - chosenM) < 2) {
+                  tickerSchedule.delete(em);
+                }
+              }
+              const usedBefore = intradayTickers.length;
+              const futureNonConfirm = Array.from(tickerSchedule.entries())
+                .filter(([em, spec]) => em >= m + 1 && spec.kind !== "powell_confirm")
+                .sort((a, b) => b[0] - a[0]);
+              while (usedBefore + Array.from(tickerSchedule.keys()).filter(em => em >= m + 1).length >= MAX_TICKERS_PER_YEAR && futureNonConfirm.length > 0) {
+                const [dropM] = futureNonConfirm.shift();
+                tickerSchedule.delete(dropM);
+              }
+              tickerSchedule.set(chosenM, { kind: "powell_confirm", confirmObj });
+            } else if (!isFinalYear) {
+              confirmObj.targetYear = rIdx + 1;
+              pendingPowellConfirms.push(confirmObj);
+            }
+          }
 
           // 更新跨年費氏三態狀態機
           if (isConsolYear && m < 6) {
@@ -5721,27 +5868,32 @@
               if (pSched.kind === "catalyst") {
                 evDir = breakoutDir;
               } else {
-                const followProb = hadCounterWave ? 0.80 : 0.72;
-                const followYear = Math.random() < followProb;
-                evDir = followYear ? yearBias : -yearBias;
-                isCounterWave = !followYear;
+                // 早報定大方向、盤中專搞洗盤：盤中事件以反向洗盤為主（62% 逆向衝擊製造刺激深 V／倒 V，38% 順向過熱甩尾）
+                const counterProb = hadCounterWave ? 0.48 : 0.62;
+                isCounterWave = Math.random() < counterProb;
+                evDir = isCounterWave ? -yearBias : yearBias;
                 if (isCounterWave) hadCounterWave = true;
               }
 
               let ev;
               let isPowell = false;
-              if (pSched.kind === "earnings_analysis") {
+              if (pSched.kind === "catalyst") {
+                // 盤整年第 6 月催化劑特例：使用盤外重大事件直接引爆真突破（絕不反轉！）
+                ev = buildExternalMajorNews(m + 1, evDir, scriptCtx);
+                ev.truthTag = `${ev.truthTag}［盤整6月真突破・不反轉特例］`;
+              } else if (pSched.kind === "earnings_analysis") {
                 ev = buildEarningsAnalysisPauseNews(m + 1, evDir, chartTrend, scriptCtx);
               } else {
-                const powellChance = (pSched.kind === "catalyst") ? 0.30 : (isCounterWave ? 0.16 : 0.28);
-                isPowell = !powellUsedThisYear && scriptCtx.powellGameCount < 2 && Math.random() < powellChance;
+                // 最後一年鮑爾放消息最晚只能在第 8 月前觸發，確保當年有空檔能落地確定升／降息快訊！
+                const powellAllowedHere = !powellUsedThisYear && scriptCtx.powellGameCount < 2 && (!isFinalYear || (m + 1) <= 7);
+                const powellChance = isCounterWave ? 0.24 : 0.36;
+                isPowell = powellAllowedHere && Math.random() < powellChance;
                 if (isPowell) {
                   ev = buildPowellIntradayNews(m + 1, evDir);
-                  ev.track = "pause";
-                  ev.newsKind = "powell";
                   powellUsedThisYear = true;
                   scriptCtx.powellGameCount++;
                   pendingPowellGap = ev.gapDir;
+                  pendingPowellMeta = { origDir: ev.gapDir, fromMonth: m + 1 };
                 } else {
                   ev = buildExternalMajorNews(m + 1, evDir, scriptCtx);
                 }
@@ -5749,9 +5901,11 @@
               intradayEvents.push(ev);
 
               if (pSched.kind === "catalyst") {
+                // 特例：盤整年第 6 月突破催化劑 → 真突破不反轉！
                 for (let k = m + 1; k < 12; k++) {
                   stBuf[yearStartG + k] = 0;
                   ltBuf[yearStartG + k] *= 0.20;
+                  revertBuf[yearStartG + k] = 0;
                 }
                 const boostedCat = {
                   ...ev,
@@ -5760,21 +5914,51 @@
                 };
                 injectNewsIntoBuffers(boostedCat, yearStartG + m + 1);
               } else if (isPowell) {
-                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.25, ltScale: isCounterWave ? 0.55 : 1.15 });
-              } else if (isCounterWave) {
-                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.15, ltScale: 0.22 });
+                // 鮑爾放消息：由跳空機制與後續確定落地快訊負責反吐，不進 3 月反轉佇列
+                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 0.35, ltScale: 0.0 });
               } else {
-                injectNewsIntoBuffers(ev, yearStartG + m + 1, { stScale: 1.25, ltScale: 1.10 });
+                // 方案 B：盤中新聞 78% 機率於 3 個月內反向吐回（洗盤）、22% 機率真趨勢不回頭！
+                const willRevert = Math.random() < 0.78;
+                const shockMag = 0.075 + Math.random() * 0.050; // 單月急衝 7.5% ~ 12.5%
+                const shockRet = evDir * shockMag;
+                pendingWashoutShock = { shockRet, willRevert };
+                ev.washoutRevert = willRevert;
+
+                if (willRevert) {
+                  // 78% 洗盤分支：把這次衝擊在接下來 2~3 個月內（第 m+2、m+3 根）反向吐回（85% ~ 115% 回吐比例）
+                  const revTotal = -shockRet * (0.85 + Math.random() * 0.30);
+                  if (Math.random() < 0.48) {
+                    // 48% 隔月一次 V 轉吐回（第 2 根）
+                    revertBuf[yearStartG + m + 2] += revTotal;
+                  } else {
+                    // 52% 分 2 個月反向吐回（第 2、3 根）
+                    const w1 = 0.42 + Math.random() * 0.22;
+                    revertBuf[yearStartG + m + 2] += revTotal * w1;
+                    revertBuf[yearStartG + m + 3] += revTotal * (1 - w1);
+                  }
+                  ev.truthTag = `${ev.truthTag}［洗盤・3月內反轉］`;
+                } else {
+                  // 22% 真趨勢分支：不反轉，留 2 成真趨勢動能防無腦反手套利！
+                  injectNewsIntoBuffers(ev, yearStartG + m + 2, {
+                    stScale: 0.55,
+                    ltScale: isCounterWave ? 0.30 : 0.85
+                  });
+                  ev.truthTag = `${ev.truthTag}［真趨勢・不反轉］`;
+                }
               }
-            } else if (tSched) {
-              // ---- 軌道 2：盤中快訊（方案 A 頂部滑入｜純數字財報 / 單純網紅投顧 / 雜訊，不停盤）----
+            } else if (tSched && (tSched.kind === "powell_confirm" || intradayTickers.length < MAX_TICKERS_PER_YEAR)) {
+              // ---- 軌道 2：盤中快訊（方案 A 頂部滑入｜嚴格上限 ≤ 3 則／年、間隔 ≥ 2 月）----
               let tk;
-              if (tSched.kind === "noise_ticker") {
+              if (tSched.kind === "powell_confirm") {
+                const conf = tSched.confirmObj;
+                tk = buildPowellConfirmTicker(m + 1, conf.origDir, conf.origShockRet);
+                pendingPowellRevertRet = tk.revertRet;
+              } else if (tSched.kind === "noise_ticker") {
                 tk = makeNoEffectIntradayEvent(m + 1, scriptCtx);
               } else if (tSched.kind === "earnings_pure") {
                 const earnBias = isConsolYear ? (m < 6 ? 0 : breakoutDir) : yearBias;
                 tk = buildPureEarningsTicker(m + 1, earnBias, chartTrend);
-                injectNewsIntoBuffers(tk, yearStartG + m + 1, { stScale: 0.65, ltScale: 0.25 });
+                injectNewsIntoBuffers(tk, yearStartG + m + 1, { stScale: 0.55, ltScale: 0.20 });
               } else {
                 const tkBaseDir = isConsolYear ? (m < 6 ? (Math.random() < 0.5 ? 1 : -1) : breakoutDir) : yearBias;
                 const tkFollow = Math.random() < 0.78;
@@ -5785,10 +5969,9 @@
                   chartTrend
                 });
                 roundIntraRoles.add(tk.roleId);
-                // 單純快訊給予輕～中度短線輔助，不蓋過盤中重大新聞與全年主趨勢
                 injectNewsIntoBuffers(tk, yearStartG + m + 1, {
-                  stScale: tkFollow ? 0.75 : 0.55,
-                  ltScale: tkFollow ? 0.35 : 0.10
+                  stScale: tkFollow ? 0.65 : 0.45,
+                  ltScale: tkFollow ? 0.25 : 0.08
                 });
               }
               intradayTickers.push(tk);
@@ -5875,7 +6058,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1.5B 經典劇本建構器（7 年真實台股 K 棒，同步升級雙軌分流：暫停新聞 3 類 ＋ 3/5/8/11 月純數字財報與網紅快訊）
+    // 1.5B 經典劇本建構器（7 年真實台股 K 棒，同步套用年快訊 ≤ 3 則與間隔 ≥ 2 月）
     // -------------------------------------------------------------------------
     function buildClassicScript() {
       const scriptCtx = createScriptContext();
@@ -5890,7 +6073,7 @@
               title: "【黑天鵝】全球封城！多國突發邊境管制，mama 跨國物流急凍",
               content: "主要製造樞紐緊急停線與海空運受阻，市場恐慌晶片交貨停擺引爆急殺。",
               effect: "空", contentScore: -1.5, roleScore: -0.2, stR: 0.70, ltR: 0.30, effectType: "reversal", noEffect: false,
-              truthTag: "盤外重大｜公衛封城急殺（3 月殺至 71 元，隨即零利率 V 轉）"
+              truthTag: "盤外重大｜公衛封城急殺（3 月殺至 71 元，隨即深 V 反轉）"
             }
           ],
           optionalPause: { prob: 0.70, ev: { ...buildPowellIntradayNews(3, 1), track: "pause", newsKind: "powell" } },
@@ -5990,7 +6173,7 @@
               title: "【資金逃殺】鄰國央行意外大幅升息！套利交易平倉引爆外資狂提款",
               content: "匯市劇震引發全球機構降槓桿，科技股高檔爆量急殺！",
               effect: "空", contentScore: -1.4, roleScore: -0.2, stR: 0.78, ltR: 0.22, effectType: "reversal", noEffect: false,
-              truthTag: "盤外重大｜匯率套利逃殺（8 月殺至 164/176）"
+              truthTag: "盤外重大｜匯率套利逃殺（8 月殺至 164/176，隨即反轉）"
             }
           ],
           optionalPause: {
@@ -6090,16 +6273,23 @@
           .filter(t => !pauseMonths.has(t.afterMonth))
           .map(wrapEvent);
 
-        const tickerMonths = new Set(intradayTickers.map(t => t.afterMonth));
-        // 補齊 3 / 5 / 8 / 11 月固定純數字財報快訊（避開該月已升級暫停之月份）
-        EARNINGS_MONTHS.forEach(em => {
-          if (!pauseMonths.has(em) && !tickerMonths.has(em)) {
-            const c = baseRound.candles[em - 1];
-            const ytd = (c.c - baseRound.candles[0].o) / Math.max(1, baseRound.candles[0].o);
-            const cTrend = ytd >= 0.04 ? "up" : (ytd <= -0.04 ? "down" : "flat");
-            intradayTickers.push(buildPureEarningsTicker(em, prof.yearBias, cTrend));
-          }
-        });
+        // 經典劇本同步嚴守「每年快訊最多 3 則 ＋ 間隔 ≥ 2 個月」：精選 1~2 則不衝突之純數字財報快訊
+        const canPlaceClassicTicker = (mNum) => {
+          if (pauseMonths.has(mNum)) return false;
+          return intradayTickers.every(t => Math.abs(t.afterMonth - mNum) >= 2);
+        };
+        const classicEarnCands = shuffleArr(EARNINGS_MONTHS).filter(canPlaceClassicTicker);
+        const earnLimit = Math.min(2, Math.max(0, 3 - intradayTickers.length));
+        let addedEarn = 0;
+        for (const em of classicEarnCands) {
+          if (addedEarn >= earnLimit || intradayTickers.length >= 3) break;
+          if (!canPlaceClassicTicker(em)) continue;
+          const c = baseRound.candles[em - 1];
+          const ytd = (c.c - baseRound.candles[0].o) / Math.max(1, baseRound.candles[0].o);
+          const cTrend = ytd >= 0.04 ? "up" : (ytd <= -0.04 ? "down" : "flat");
+          intradayTickers.push(buildPureEarningsTicker(em, prof.yearBias, cTrend));
+          addedEarn++;
+        }
         intradayTickers.sort((a, b) => a.afterMonth - b.afterMonth);
 
         const candles = baseRound.candles.map(c => ({ ...c }));
@@ -9043,9 +9233,9 @@
     }
 
     function getTickerDurationMs() {
-      if (state.pace === "expert") return 2600;
-      if (state.pace === "master") return 3600;
-      return 4500;
+      if (state.pace === "expert") return 4000;
+      if (state.pace === "master") return 5000;
+      return 6000;
     }
 
     function hideIntradayTicker() {
@@ -9063,19 +9253,24 @@
       const banner = $("intraday-ticker-banner");
       if (banner) {
         const rStyle = (tk.roleId && NEWS_ROLES[tk.roleId]) ? NEWS_ROLES[tk.roleId] : NEWS_ROLES.company;
-        const accent = tk.newsKind === "earnings_pure" ? "#38bdf8" : rStyle.color;
+        const isPowellConfirm = (tk.newsKind === "powell_confirm");
+        const isEarnPure = (tk.newsKind === "earnings_pure");
+        const accent = isPowellConfirm ? "#f59e0b" : (isEarnPure ? "#38bdf8" : rStyle.color);
         banner.style.borderLeftColor = accent;
+        banner.style.boxShadow = isPowellConfirm
+          ? "0 10px 28px rgba(245, 158, 11, 0.35)"
+          : "0 10px 26px rgba(0, 0, 0, 0.55)";
         const roleEl = $("ticker-role-badge");
         roleEl.textContent = tk.category || rStyle.badge;
-        roleEl.style.background = tk.newsKind === "earnings_pure" ? "rgba(56, 189, 248, 0.2)" : rStyle.bg;
-        roleEl.style.color = tk.newsKind === "earnings_pure" ? "#7dd3fc" : rStyle.text;
-        roleEl.style.border = `1px solid ${accent}88`;
-        $("ticker-ind-pill").textContent = tk.newsKind === "earnings_pure"
-          ? `${tk.afterMonth}月財報數字`
-          : `${tk.afterMonth}月・${tk.industryTag || "晶片通路"}`;
-        $("ticker-kind-tag").textContent = tk.newsKind === "earnings_pure"
-          ? "📊 財報快訊・不停盤"
-          : "⚡ 盤中快訊・不停盤";
+        roleEl.style.background = isPowellConfirm ? "rgba(245, 158, 11, 0.24)" : (isEarnPure ? "rgba(56, 189, 248, 0.2)" : rStyle.bg);
+        roleEl.style.color = isPowellConfirm ? "#fde68a" : (isEarnPure ? "#7dd3fc" : rStyle.text);
+        roleEl.style.border = `1px solid ${accent}99`;
+        $("ticker-ind-pill").textContent = isPowellConfirm
+          ? `${tk.afterMonth}月・${tk.topicLabel || "利率決議落地"}`
+          : (isEarnPure ? `${tk.afterMonth}月財報數字` : `${tk.afterMonth}月・${tk.industryTag || "晶片通路"}`);
+        $("ticker-kind-tag").textContent = isPowellConfirm
+          ? "🏛️ FED 決議落地・不停盤"
+          : (isEarnPure ? "📊 財報快訊・不停盤" : "⚡ 盤中快訊・不停盤");
         $("ticker-title").textContent = tk.title;
         const fill = $("ticker-bar-fill");
         fill.style.background = accent;
@@ -11379,6 +11574,8 @@
 
       const bTitle = $("rem-banner-title");
       const bDesc = $("rem-banner-desc");
+      const remBannerEl = $("rem-status-banner");
+      if (remBannerEl && phase !== "intraday") remBannerEl.classList.remove("is-ticker-flash");
       if (phase === "lobby") {
         bTitle.textContent = "⏳ 等待主持人開始遊戲";
         bDesc.textContent = "報到成功！請看大螢幕，開盤前 5 秒開放下單。";
@@ -11396,7 +11593,7 @@
       } else if (phase === "intraday") {
         const bannerEl = $("rem-status-banner");
         const tk = rs.lastTicker;
-        const freshTicker = tk && tk.seq && (Date.now() - Number(tk.seq) < 5500);
+        const freshTicker = tk && tk.seq && (Date.now() - Number(tk.seq) < 6500);
         if (freshTicker) {
           bTitle.textContent = `⚡ ${tk.afterMonth}月盤中快訊（剩 ${rs.phaseTimeLeft.toFixed(0)}s）`;
           bDesc.textContent = `${tk.category}｜${tk.title}`;
