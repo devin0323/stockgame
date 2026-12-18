@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我要成為mama首富</title>
-  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.2 新聞頭條先行版） -->
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.2.2 新手練習全面防卡死版） -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2823,6 +2823,8 @@
         <button type="button" id="open-cloud-modal-btn" class="footer-text-btn" title="Firebase 雲端連線設定">
           <span class="cloud-dot" id="cloud-dot" style="margin-right:2px;"></span>⚙️ 雲端設定
         </button>
+        <span class="footer-sep">｜</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">v9.2.2</span>
       </div>
     </div>
   </section>
@@ -2989,7 +2991,7 @@
     <!-- 新手互動教學導覽條（僅於練習回合顯示，不遮擋 K 線與下單鍵） -->
     <div id="practice-coach-bar" class="hidden">
       <div class="coach-left">
-        <span class="coach-step-pill" id="coach-step-pill">教學 1/5</span>
+        <span class="coach-step-pill" id="coach-step-pill">UI 導覽 1/6</span>
         <span class="coach-text" id="coach-text"></span>
       </div>
       <button id="coach-next-btn" class="btn btn-primary" style="padding:8px 16px;font-size:0.94rem;">下一步 →</button>
@@ -8646,6 +8648,7 @@
       state.myPlayerId = "";
       state.isPractice = Boolean(withPractice);
       state.practiceStep = 0;
+      clearReadyButtonStyles();
       clearTourSpotlights();
       $("practice-coach-bar").classList.add("hidden");
       $("solo-control-box").classList.remove("hidden");
@@ -8866,7 +8869,7 @@
       $("chart-month-label").textContent = "練習 1 / 6";
       BGM.setTradingIntense(false);
       BGM.play("trading", { restart: false });
-      setPracticeStep(8);
+      setPracticeStep(6);
     }
 
     function finishPracticeRound() {
@@ -8880,6 +8883,7 @@
       state.practiceStep = 9;
       state.cdRemainingMs = 0;
       updateCooldownUI();
+      clearReadyButtonStyles();
       clearTourSpotlights();
       $("practice-coach-bar").classList.add("hidden");
 
@@ -9342,10 +9346,17 @@
       const hint = $("in-reserve-hint");
       const resumeBtn = $("resume-game-btn");
       if (state.isPractice) {
-        hint.innerHTML = "👉 請先點操盤區的綠色<strong>做空</strong>或灰色<strong>空手</strong>預約下單，才能繼續！";
-        resumeBtn.disabled = true;
-        resumeBtn.textContent = "請先點操盤區「做空」或「空手」預約下單";
-        setPracticeStep(6);
+        clearReadyButtonStyles();
+        if (me && me.isLiquidated) {
+          hint.innerHTML = "💥 練習中已體驗斷頭，請直接點擊下方按鈕繼續看結果！";
+          resumeBtn.disabled = false;
+          resumeBtn.textContent = "▶ 繼續看結果";
+        } else {
+          hint.innerHTML = "👉 請先點操盤區的綠色<strong>做空</strong>或灰色<strong>空手</strong>預約下單，才能繼續！";
+          resumeBtn.disabled = true;
+          resumeBtn.textContent = "請先點操盤區「做空」或「空手」預約下單";
+        }
+        setPracticeStep(7);
       } else if (state.role === "online_host") {
         const readCfg = getReadSpeedCfg();
         state.phaseTimeLeft = readCfg.intraNewsSec;
@@ -9417,7 +9428,7 @@
       hideAllOverlays();
       if (state.isPractice) {
         $("chart-month-label").textContent = `練習 ${state.candleIdx + 1} / ${round.candles.length}`;
-        setPracticeStep(7);
+        setPracticeStep(8);
       } else {
         $("chart-month-label").textContent = `${state.candleIdx + 1} / 12 月`;
       }
@@ -10624,7 +10635,7 @@
       if (!me) return;
 
       const isPracticeLongStep = (state.isPractice && state.phase === "practice_wait_long");
-      const isPracticeReserveStep = (state.isPractice && state.phase === "paused_news" && state.practiceStep === 7);
+      const isPracticeReserveStep = (state.isPractice && state.phase === "paused_news");
       const isTradeable = (state.phase === "premarket" || state.phase === "intraday");
       const isReserve = (state.phase === "paused_news");
       const baseLocked = me.isLiquidated || (!isTradeable && !isReserve && !isPracticeLongStep) || (isTradeable && state.cdRemainingMs > 0);
@@ -10691,7 +10702,7 @@
       const me = getMe();
       if (!me || me.isLiquidated || state.helpPaused) return;
 
-      // 新手教學步驟 4：玩家點選做多即開倉並啟動練習走勢
+      // 新手教學步驟 5：玩家點選做多即開倉並啟動練習走勢
       if (state.isPractice && state.phase === "practice_wait_long") {
         if (!posId.startsWith("long_")) return;
         setParticipantPosition(me, posId, PRACTICE_ROUND.candles[0].o, true);
@@ -10700,15 +10711,17 @@
       }
 
       if (state.phase === "paused_news") {
-        if (state.isPractice && state.practiceStep === 7 && posId.startsWith("long_")) return;
+        if (state.isPractice && posId.startsWith("long_")) return;
         me.queuedPosId = posId;
-        if (state.isPractice && state.practiceStep === 7) {
+        if (state.isPractice) {
           const posLabel = GAME_DATA.positions[posId].label;
           const resumeBtn = $("resume-game-btn");
           resumeBtn.disabled = false;
+          resumeBtn.classList.remove("btn-ready-done");
           resumeBtn.textContent = `✅ 已預約「${posLabel}」！點我繼續看結果 ▶`;
           $("coach-text").textContent = `✅ 預約成功！現在請點快報卡的「繼續」按鈕，預約單會立刻成交！`;
           clearTourSpotlights();
+          resumeBtn.classList.add("guide-pulse-btn");
         }
         if (isOnlineRole()) pushOnlineSelfSnapshot();
         updateOrderUI();
