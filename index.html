@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我要成為mama首富</title>
-  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.3.0 雙劇本5年制・移除盤中快訊・每年固定1則盤中新聞） -->
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.3.1 早報頭條以公司公告／法人報告為主，排除網紅與投顧） -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2824,7 +2824,7 @@
           <span class="cloud-dot" id="cloud-dot" style="margin-right:2px;"></span>⚙️ 雲端設定
         </button>
         <span class="footer-sep">｜</span>
-        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">v9.3.0</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">v9.3.1</span>
       </div>
     </div>
   </section>
@@ -4090,7 +4090,9 @@
 
     const ALL_ROLE_IDS = Object.keys(NEWS_ROLES);
     const PREMARKET_ROLE_IDS = ALL_ROLE_IDS.filter(id => id !== "company" && id !== "powell" && id !== "macro");
-    const SPOTLIGHT_ROLE_IDS = ALL_ROLE_IDS.filter(id => id !== "powell" && id !== "macro");
+    // 早報頭條限定池：以公司公告（40%）與外資／法人（40%）為主，少量財經媒體（20%），嚴格排除所有網紅與投顧
+    const SPOTLIGHT_ROLE_IDS = ["company", "institution", "company", "institution", "media"];
+    const SPOTLIGHT_ALLOWED_SET = new Set(["company", "institution", "media"]);
     const LONG_PILLAR_IDS = ["menggong", "yuanshen", "institution"];
     const NOISE_ELIGIBLE_ROLES = ALL_ROLE_IDS.filter(id => id !== "company" && id !== "powell" && id !== "macro");
     const EARNINGS_MONTHS = [3, 5, 8, 11];
@@ -4644,6 +4646,7 @@
         usedIntradayTitles: new Set(),
         usedMacroIds: new Set(),
         lastPillar: null,
+        lastHeadlineRole: null,
         powellGameCount: 0
       };
     }
@@ -4934,37 +4937,54 @@
       }, 0.95, 0.05);
     }
 
-    // 每年盤前 2 步驟（1 則新聞頭條先行 → 5 則早報看板）：統一洗牌袋（鮑爾僅限盤中，不納入盤前）
+    // 每年盤前 2 步驟（1 則新聞頭條先行 → 5 則早報看板）：
+    // 頭條以公司公告（40%）與外資／法人（40%）為主、少量財經媒體（20%），嚴格排除網紅與投顧！
     function generatePremarketBriefing(pos, trend, options = {}) {
       const isReversal = (trend === "趨勢反轉");
       const isConsol = Boolean(options.isConsolidation);
       const scriptCtx = options.scriptCtx || createScriptContext();
       const usedTopics = new Set();
-      const usedRoundRoles = new Set(["company"]);
+      const usedRoundRoles = new Set();
 
-      // 先為早報看板保留第 2 格長線支柱（孟公／元神／外資法人，連兩年不重複），確保頭條不搶走長線錨點
-      const pillarExcl = new Set(usedRoundRoles);
-      if (scriptCtx.lastPillar) pillarExcl.add(scriptCtx.lastPillar);
-      const pillarRole = scriptCtx.ltPillarBag.draw(pillarExcl);
-      scriptCtx.lastPillar = pillarRole;
-      usedRoundRoles.add(pillarRole);
+      const companyCustomPayload = isConsol
+        ? {
+            topic: "營運現況",
+            title: "mama 法說：本季接單與庫存大致持平，靜待新產品定案",
+            body: "目前舊品出貨穩健、新平台仍在驗證期，市場正觀望上半年後續變化。",
+            cScore: 0.0,
+            effect: "中性",
+            truthTag: "盤整年公司中性觀望（0 分）"
+          }
+        : options.companyCustom;
 
-      // ---- 1. 新聞頭條（唯一 1 則，先於早報看板登場）----
+      // ---- 1. 新聞頭條（唯一 1 則，先於早報看板登場；嚴格僅限公司公告／外資法人／財經媒體）----
       let headlineRole = null;
-      if (isReversal && !usedRoundRoles.has("media") && Math.random() < 0.55) {
-        headlineRole = "media";
-      } else if (options.preferredChar && options.preferredChar !== "powell" && options.preferredChar !== "macro" && !usedRoundRoles.has(options.preferredChar) && NEWS_ROLES[options.preferredChar]) {
+      if (options.preferredChar && SPOTLIGHT_ALLOWED_SET.has(options.preferredChar)) {
         headlineRole = options.preferredChar;
       } else {
-        headlineRole = scriptCtx.spotlightBag.draw(usedRoundRoles);
+        let prefSet = null;
+        if (isReversal && Math.random() < 0.65) {
+          prefSet = new Set(["media"]);
+        } else if (scriptCtx.lastHeadlineRole) {
+          prefSet = new Set(["company", "institution", "media"].filter(r => r !== scriptCtx.lastHeadlineRole));
+        }
+        headlineRole = scriptCtx.spotlightBag.draw(null, prefSet);
+        if (!SPOTLIGHT_ALLOWED_SET.has(headlineRole)) headlineRole = "company";
       }
+      scriptCtx.lastHeadlineRole = headlineRole;
       usedRoundRoles.add(headlineRole);
 
-      // 盤整年頭條隨機採「中繼-趨勢開始前」或「中繼-趨勢反轉」，早報再補齊反向拉鋸，維持多空平衡
+      // 盤整年頭條若為公司公告則呈中性觀望（0 分），若為法人／媒體則與早報做多空平衡拉鋸
       const consolHeadlineBull = isConsol ? (Math.random() < 0.5) : false;
       const hPos = isConsol ? "中繼" : pos;
-      const hTrend = isConsol ? (consolHeadlineBull ? "趨勢開始前" : "趨勢反轉") : trend;
-      const rawHeadline = createSameIndustryNews(headlineRole, hPos, hTrend, { usedTopics, scriptCtx });
+      const hTrend = (isConsol && headlineRole !== "company")
+        ? (consolHeadlineBull ? "趨勢開始前" : "趨勢反轉")
+        : trend;
+      const rawHeadline = createSameIndustryNews(headlineRole, hPos, hTrend, {
+        usedTopics,
+        scriptCtx,
+        companyCustom: headlineRole === "company" ? companyCustomPayload : undefined
+      });
       const headlineItem = {
         ...rawHeadline,
         isHeadline: true,
@@ -4974,40 +4994,54 @@
       };
       const spotlights = [headlineItem];
 
-      // ---- 2. 早報看板（5 則，接在新聞頭條之後出現）----
+      // ---- 2. 早報看板（5 則，接在新聞頭條之後出現；網紅與投顧專責在早報看板解盤）----
       const board = [];
-      // 第 1 則：固定公司公告（盤整年給出真正 0 分中性觀望基本面）
-      const compItem = createSameIndustryNews("company", pos, trend, {
-        usedTopics,
-        scriptCtx,
-        companyCustom: isConsol
-          ? {
-              topic: "營運現況",
-              title: "mama 法說：本季接單與庫存大致持平，靜待新產品定案",
-              body: "目前舊品出貨穩健、新平台仍在驗證期，市場正觀望上半年後續變化。",
-              cScore: 0.0,
-              effect: "中性",
-              truthTag: "盤整年公司中性觀望（0 分）"
-            }
-          : options.companyCustom
-      });
-      board.push({ ...compItem, isHeadline: false, isSpotlight: false });
+      // 第 1 則：若頭條已是公司公告，早報首則改由外資／法人接棒；否則固定為公司公告
+      if (headlineRole === "company") {
+        usedRoundRoles.add("institution");
+        const instTrend = isConsol ? (consolHeadlineBull ? "趨勢開始前" : "趨勢反轉") : trend;
+        const instItem = createSameIndustryNews("institution", isConsol ? "中繼" : pos, instTrend, { usedTopics, scriptCtx });
+        board.push({ ...instItem, isHeadline: false, isSpotlight: false });
+      } else {
+        usedRoundRoles.add("company");
+        const compItem = createSameIndustryNews("company", pos, trend, {
+          usedTopics,
+          scriptCtx,
+          companyCustom: companyCustomPayload
+        });
+        board.push({ ...compItem, isHeadline: false, isSpotlight: false });
+      }
 
-      // 第 2 則：長線支柱（孟公／元神／外資法人）
-      board.push({ ...createSameIndustryNews(pillarRole, pos, trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
+      // 第 2 則：長線支柱（孟公／元神／外資法人，自動避開頭條與首則已用角色，連兩年不重複）
+      const pillarExcl = new Set(usedRoundRoles);
+      if (scriptCtx.lastPillar) pillarExcl.add(scriptCtx.lastPillar);
+      let pillarRole = scriptCtx.ltPillarBag.draw(pillarExcl);
+      if (usedRoundRoles.has(pillarRole)) {
+        pillarRole = scriptCtx.ltPillarBag.draw(usedRoundRoles);
+      }
+      scriptCtx.lastPillar = pillarRole;
+      usedRoundRoles.add(pillarRole);
+      const pillarTrend = (isConsol && headlineRole === "company")
+        ? (consolHeadlineBull ? "趨勢反轉" : "趨勢開始前")
+        : trend;
+      board.push({ ...createSameIndustryNews(pillarRole, isConsol ? "中繼" : pos, pillarTrend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
-      // 第 3~4 則：從盤前角色統一洗牌袋抽取 2 位不重複角色
+      // 第 3~4 則：從盤前角色統一洗牌袋抽取 2 位不重複角色（網紅／投顧／媒體）
       const r3 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r3);
       const r3Pos = isConsol ? "中繼" : pos;
-      const r3Trend = isConsol ? (consolHeadlineBull ? "趨勢反轉" : "趨勢開始前") : trend;
+      const r3Trend = isConsol
+        ? (headlineRole === "company" ? (consolHeadlineBull ? "趨勢開始前" : "趨勢反轉") : (consolHeadlineBull ? "趨勢反轉" : "趨勢開始前"))
+        : trend;
       board.push({ ...createSameIndustryNews(r3, r3Pos, r3Trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
       const r4 = scriptCtx.globalRoleBag.draw(usedRoundRoles);
       usedRoundRoles.add(r4);
       // 盤整年維持箱體多空拉鋸（絕不拉入空頭大跌文案！）
       const r4Pos = isConsol ? "中繼" : pos;
-      const r4Trend = isConsol ? "趨勢反轉" : trend;
+      const r4Trend = isConsol
+        ? (headlineRole === "company" ? (consolHeadlineBull ? "趨勢反轉" : "趨勢開始前") : "趨勢反轉")
+        : trend;
       board.push({ ...createSameIndustryNews(r4, r4Pos, r4Trend, { usedTopics, scriptCtx }), isHeadline: false, isSpotlight: false });
 
       // 第 5 則：依本回合配額決定是否放「唯一 1 則」跨產業干擾；否則續從統一洗牌袋抽
