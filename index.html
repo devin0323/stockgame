@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我要成為mama首富</title>
-  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.3.1 早報頭條以公司公告／法人報告為主，排除網紅與投顧） -->
+  <!-- 輕量級 QR Code 生成器（供講座大螢幕自動產出掃碼連結｜v9.3.2 換倉無冷卻版） -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1906,8 +1906,8 @@
       /* 鎖死盤中 K 線區動態視窗高度，並讓畫布一律脫離文件流，絕不反撐高度擠掉下單列 */
       .chart-canvas-wrap {
         flex: none;
-        height: clamp(190px, calc(100vh - 285px), 310px);
-        height: clamp(190px, calc(100dvh - 285px), 310px);
+        height: clamp(210px, calc(100vh - 248px), 340px);
+        height: clamp(210px, calc(100dvh - 248px), 340px);
         overflow: hidden;
       }
       #kline-canvas {
@@ -1917,8 +1917,8 @@
         height: 100%;
       }
       #game-screen.mob-has-coach:not(.mob-auto-overlay) .chart-canvas-wrap {
-        height: clamp(170px, calc(100vh - 355px), 255px);
-        height: clamp(170px, calc(100dvh - 355px), 255px);
+        height: clamp(190px, calc(100vh - 318px), 285px);
+        height: clamp(190px, calc(100dvh - 318px), 285px);
       }
       #overlay-premarket {
         padding: 10px;
@@ -2824,7 +2824,7 @@
           <span class="cloud-dot" id="cloud-dot" style="margin-right:2px;"></span>⚙️ 雲端設定
         </button>
         <span class="footer-sep">｜</span>
-        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">v9.3.1</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">v9.3.2</span>
       </div>
     </div>
   </section>
@@ -2941,7 +2941,7 @@
         </div>
         <div class="tut-card">
           <h3>⏰ 下單時機與盤中新聞</h3>
-          <p>① <strong>盤前倒數</strong>先卡位、② <strong>盤中隨時換倉</strong>（冷卻 1 秒）、③ <strong>盤中新聞暫停</strong>（每年 1 則：鮑爾／盤外大事／財報聯動分析）時先點按鈕<strong>預約</strong>。</p>
+          <p>① <strong>盤前倒數</strong>先卡位、② <strong>盤中隨時換倉</strong>（無冷卻限制）、③ <strong>盤中新聞暫停</strong>（每年 1 則：鮑爾／盤外大事／財報聯動分析）時先點按鈕<strong>預約</strong>。</p>
         </div>
         <div class="tut-card">
           <h3>⚡ 槓桿與紓困</h3>
@@ -3122,10 +3122,10 @@
             <button type="button" class="order-btn btn-s1" data-pos="short_1x"><span>做空</span><span class="kbd">D</span></button>
           </div>
 
-          <!-- 固定高度冷卻條（置於按鈕下方，防跳動） -->
-          <div id="cd-bar-wrap" class="cd-bar-wrap">
+          <!-- 換倉冷卻條（無冷卻版預設隱藏） -->
+          <div id="cd-bar-wrap" class="cd-bar-wrap hidden">
             <div class="cd-bar-top">
-              <span id="cd-label-text">✓ 就緒（換倉冷卻 1s）</span>
+              <span id="cd-label-text">✓ 就緒（無換倉冷卻）</span>
               <span class="tabular" id="cd-time-text">就緒</span>
             </div>
             <div class="cd-bar-track">
@@ -3304,9 +3304,9 @@
           <button type="button" class="order-btn btn-s1" data-pos="short_1x"><span>做空</span></button>
         </div>
 
-        <div id="rem-cd-wrap" class="cd-bar-wrap">
+        <div id="rem-cd-wrap" class="cd-bar-wrap hidden">
           <div class="cd-bar-top">
-            <span id="rem-cd-label">✓ 就緒（換倉冷卻 1s）</span>
+            <span id="rem-cd-label">✓ 就緒（無換倉冷卻）</span>
             <span class="tabular" id="rem-cd-time">就緒</span>
           </div>
           <div class="cd-bar-track">
@@ -3399,7 +3399,7 @@
         </div>
         <div class="tut-card">
           <h3>⚡ 槓桿與紓困</h3>
-          <p>1X/2X/5X 放大盈虧。歸 0 斷頭，下回合發 <strong>20 萬紓困</strong>。換倉冷卻 <strong>1 秒</strong>。</p>
+          <p>1X/2X/5X 放大盈虧。歸 0 斷頭，下回合發 <strong>20 萬紓困</strong>。盤中換倉<strong>無冷卻限制</strong>。</p>
         </div>
         <div class="tut-card">
           <h3>⌨️ 快捷鍵</h3>
@@ -3859,7 +3859,7 @@
         initialCash: 1000000,
         bailoutCash: 200000,
         maxNameLength: 8,
-        cooldownMs: 1000,
+        cooldownMs: 0,
         paces: {
           normal: { id: "normal", name: "一般模式", short: "一般", preSec: 5, intraSec: 45 },
           master: { id: "master", name: "高手模式", short: "高手", preSec: 5, intraSec: 30 },
@@ -6529,7 +6529,7 @@
       openingNewsIdx: 0,
       amNewsIdx: 0,
 
-      // 換倉冷卻（1 秒）
+      // 換倉冷卻（無冷卻：0ms）
       cdRemainingMs: 0,
 
       // 玩法彈窗暫停與手機版面板折疊展開狀態
@@ -6887,7 +6887,7 @@
       if (p.isMe && changed && !state.isPractice) {
         state.myTradeCount++;
       }
-      if (p.isMe && changed && triggerCooldown) {
+      if (p.isMe && changed && triggerCooldown && GAME_DATA.config.cooldownMs > 0) {
         state.cdRemainingMs = GAME_DATA.config.cooldownMs;
         updateCooldownUI();
       }
@@ -6910,6 +6910,14 @@
 
     function updateCooldownUI() {
       const wrap = $("cd-bar-wrap");
+      if (!wrap) return;
+      if (GAME_DATA.config.cooldownMs <= 0) {
+        state.cdRemainingMs = 0;
+        wrap.classList.add("hidden");
+        wrap.classList.remove("is-cooling");
+        return;
+      }
+      wrap.classList.remove("hidden");
       const label = $("cd-label-text");
       const timeText = $("cd-time-text");
       const fill = $("cd-bar-fill");
@@ -6920,7 +6928,7 @@
         fill.style.width = `${(state.cdRemainingMs / GAME_DATA.config.cooldownMs) * 100}%`;
       } else {
         wrap.classList.remove("is-cooling");
-        label.textContent = "✓ 就緒（換倉冷卻 1s）";
+        label.textContent = `✓ 就緒（換倉冷卻 ${(GAME_DATA.config.cooldownMs / 1000).toFixed(0)}s）`;
         timeText.textContent = "就緒";
         fill.style.width = "0%";
       }
@@ -8391,7 +8399,7 @@
       } else if (step === 4) {
         state.phase = "practice_tour";
         pill.textContent = "下單時機 4/6";
-        txt.textContent = "⏰ 可點下單的 3 個時機：①「盤前倒數」先卡位開盤倉、②「盤中交易中」隨時換倉（每次冷卻 1 秒）、③「盤中新聞暫停」可先按鍵預約！看早報、收盤結算或已斷頭時按鈕會自動變灰鎖定。";
+        txt.textContent = "⏰ 可點下單的 3 個時機：①「盤前倒數」先卡位開盤倉、②「盤中交易中」隨時自由換倉（無冷卻限制）、③「盤中新聞暫停」可先按鍵預約！看早報、收盤結算或已斷頭時按鈕會自動變灰鎖定。";
         nextBtn.textContent = "開始實作：試試下單 →";
         nextBtn.classList.remove("hidden");
         applyTourSpotlight("#solo-control-box");
@@ -8404,7 +8412,7 @@
         document.querySelectorAll('#order-grid .order-btn[data-pos^="long_"]').forEach(b => b.classList.add("guide-pulse-btn"));
       } else if (step === 6) {
         pill.textContent = "行情觀察中";
-        txt.textContent = "📈 下單成功！股價正在上漲，注意操盤區的總資產增加，以及按鈕下方 1 秒換倉冷卻條。";
+        txt.textContent = "📈 下單成功！股價正在上漲，注意操盤區的總資產與部位損益變化，盤中可隨時無冷卻切換部位！";
         nextBtn.classList.add("hidden");
         clearTourSpotlights();
       } else if (step === 7) {
@@ -11013,6 +11021,14 @@
 
     function updateRemoteCooldownUI() {
       const wrap = $("rem-cd-wrap");
+      if (!wrap) return;
+      if (GAME_DATA.config.cooldownMs <= 0) {
+        remote.cdRemainingMs = 0;
+        wrap.classList.add("hidden");
+        wrap.classList.remove("is-cooling");
+        return;
+      }
+      wrap.classList.remove("hidden");
       const label = $("rem-cd-label");
       const timeText = $("rem-cd-time");
       const fill = $("rem-cd-fill");
@@ -11023,7 +11039,7 @@
         fill.style.width = `${(remote.cdRemainingMs / GAME_DATA.config.cooldownMs) * 100}%`;
       } else {
         wrap.classList.remove("is-cooling");
-        label.textContent = "✓ 就緒（換倉冷卻 1s）";
+        label.textContent = `✓ 就緒（換倉冷卻 ${(GAME_DATA.config.cooldownMs / 1000).toFixed(0)}s）`;
         timeText.textContent = "就緒";
         fill.style.width = "0%";
       }
